@@ -5,6 +5,7 @@ export const XP_PER_LEVEL = 500;
 export const DEFAULT_DAILY_GOAL = 20;
 export const MAX_SESSION_STARS = 100;      // firestore.rules bilan mos
 export const REWARD_COOLDOWN_SEC = 45;     // firestore.rules bilan mos
+export const SESSION_COOLDOWN_SEC = 10;    // firestore.rules (sessionCooldownOk) bilan mos
 export const AI_GEN_ITEM = { id: 'ai-generator-premium', price: 100, uses: 20 };
 export const STREAK_FREEZE_ITEM = { id: 'streak-freeze', price: 50, freezes: 1 };
 
@@ -148,6 +149,13 @@ export function achievementValue(a, u = {}) {
 }
 export function achievementReady(a, u) {
   return !!ACH_TYPES[a.type] && achievementValue(a, u) >= (Number(a.threshold) || 0);
+}
+
+/* O'zlashtirilgan so'z kaliti (users/{uid}/mastered/{key}) — bir so'z faqat bir marta yulduz beradi */
+export function masteredKey(en) {
+  const norm = String(en || '').toLowerCase().trim().replace(/\s+/g, ' ').slice(0, 120);
+  if (!norm) return '';
+  return encodeURIComponent(norm).replace(/\./g, '%2E');
 }
 
 /* So'zni solishtirish uchun normallashtirish */

@@ -97,31 +97,59 @@ const fsNumber = (doc, f) => {
   return Number(v.integerValue ?? v.doubleValue ?? 0);
 };
 
+const fsEmails = (doc, f) => {
+  const v = doc && doc.fields && doc.fields[f];
+  return (v && v.arrayValue && v.arrayValue.values || []).map(x => x.stringValue).filter(Boolean);
+};
+/* firestore.rules dagi isAdmin() bilan bir xil: email tasdiqlangan bo'lishi shart */
 async function isAdmin(user) {
+  if (!user.emailVerified || !user.email) return false;
   if (user.email === OWNER_EMAIL) return true;
-  if (!user.emailVerified) return false;
   try {
+    /* settings/admins faqat adminlarga ochiq — oddiy foydalanuvchi uchun 403 → false */
+    const a = await fsGet('settings/admins', user.token).catch(() => null);
+    if (fsEmails(a, 'emails').includes(user.email)) return true;
     const s = await fsGet('settings/main', user.token);
-    const arr = s && s.fields && s.fields.admins && s.fields.admins.arrayValue && s.fields.admins.arrayValue.values || [];
-    return arr.some(v => v.stringValue === user.email);
+    return fsEmails(s, 'admins').includes(user.email);
   } catch (e) { return false; }
 }
 
+const noCredits = () => new HttpError(402, "AI generator urinishlari tugagan. Do'kondan sotib oling.", 'no-credits');
+async function fsPost(path, token, body) {
+  return fetch(`${FS_BASE}${path}`, {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  });
+}
 async function consumeGeneratorUse(user) {
-  const doc = await fsGet(`users/${user.uid}`, user.token);
-  const uses = fsNumber(doc, 'aiGeneratorUses');
-  if (uses <= 0) throw new HttpError(402, "AI generator urinishlari tugagan. Do'kondan sotib oling.", 'no-credits');
+  const first = await fsGet(`users/${user.uid}`, user.token);
+  if (fsNumber(first, 'aiGeneratorUses') <= 0) throw noCredits();
   return {
-    uses,
+    /* Atomik kamaytirish (increment -1). firestore.rules natija 0 dan kam bo'lishiga yo'l
+       qo'ymaydi, shuning uchun bir vaqtda yuborilgan so'rovlar bitta urinishni ikki marta
+       ishlata olmaydi. */
     async commit() {
-      const url = `${FS_BASE}/users/${user.uid}?updateMask.fieldPaths=aiGeneratorUses&currentDocument.exists=true`;
-      const r = await fetch(url, {
-        method: 'PATCH',
-        headers: { Authorization: 'Bearer ' + user.token, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ fields: { aiGeneratorUses: { integerValue: String(uses - 1) } } })
+      const name = `projects/${PROJECT}/databases/(default)/documents/users/${user.uid}`;
+      const c = await fsPost(':commit', user.token, {
+        writes: [{
+          update: { name, fields: {} },
+          updateMask: { fieldPaths: [] },
+          updateTransforms: [{ fieldPath: 'aiGeneratorUses', increment: { integerValue: '-1' } }],
+          currentDocument: { exists: true }
+        }]
       });
-      if (!r.ok) { console.warn('[api/ai] credit commit failed', r.status, (await r.text()).slice(0, 300)); throw new HttpError(409, "Urinishni hisobga olib bo'lmadi. Qayta urinib ko'ring.", 'credit-conflict'); }
-      return uses - 1;
+      if (c.ok) {
+        const data = await c.json().catch(() => ({}));
+        const t = data.writeResults && data.writeResults[0] && data.writeResults[0].transformResults && data.writeResults[0].transformResults[0];
+        return t ? Number(t.integerValue ?? t.doubleValue ?? 0) : Math.max(0, fsNumber(first, 'aiGeneratorUses') - 1);
+      }
+      const text = (await c.text()).slice(0, 300);
+      /* Rad etildi — urinishlar boshqa so'rov tomonidan tugatilgan bo'lishi mumkin */
+      const now = await fsGet(`users/${user.uid}`, user.token).catch(() => null);
+      if (now && fsNumber(now, 'aiGeneratorUses') <= 0) throw noCredits();
+      console.warn('[api/ai] credit commit failed', c.status, text);
+      throw new HttpError(409, "Urinishni hisobga olib bo'lmadi. Qayta urinib ko'ring.", 'credit-conflict');
     }
   };
 }
@@ -323,7 +351,10 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
   try {
-    const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
+    let body;
+    try { body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {}); }
+    catch (e) { throw new HttpError(400, "So'rov formati noto'g'ri", 'bad-request'); }
+    if (!body || typeof body !== 'object') throw new HttpError(400, "So'rov formati noto'g'ri", 'bad-request');
     const task = TASKS[body.task] ? body.task : null;
     if (!task) throw new HttpError(400, "Noma'lum vazifa", 'bad-task');
     const user = await verifyToken(req);

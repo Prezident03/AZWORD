@@ -5,7 +5,7 @@ import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/fireba
 import {
   getAuth, onAuthStateChanged, signOut, signInWithEmailAndPassword,
   createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup,
-  updateProfile, sendPasswordResetEmail, connectAuthEmulator
+  updateProfile, sendPasswordResetEmail, sendEmailVerification, connectAuthEmulator
 } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
 import {
   initializeFirestore, persistentLocalCache, persistentMultipleTabManager, memoryLocalCache,
@@ -47,7 +47,7 @@ if (EMU) {
 
 export {
   onAuthStateChanged, signOut, signInWithEmailAndPassword, createUserWithEmailAndPassword,
-  GoogleAuthProvider, signInWithPopup, updateProfile, sendPasswordResetEmail,
+  GoogleAuthProvider, signInWithPopup, updateProfile, sendPasswordResetEmail, sendEmailVerification,
   collection, doc, getDoc, getDocs, getDocFromServer, setDoc, updateDoc, addDoc, deleteDoc,
   query, where, orderBy, limit, startAfter, serverTimestamp, increment, arrayUnion,
   writeBatch, runTransaction, Timestamp, documentId, getCountFromServer, deleteField

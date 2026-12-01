@@ -1,5 +1,5 @@
 import { initPage, logout } from '../core.js';
-import { auth, db, updateProfile, sendPasswordResetEmail, doc, setDoc } from '../firebase.js';
+import { auth, db, updateProfile, sendPasswordResetEmail, sendEmailVerification, doc, setDoc } from '../firebase.js';
 import { updateProfileDoc, listMyFolders, listShop, leaderboardData } from '../data.js';
 import { levelInfo, streakState } from '../game.js';
 import { icon, iconName, starIcon } from '../icons.js';
@@ -70,6 +70,17 @@ async function renderStats() {
 setHTML('edit-title', html`${ic('user', 18)} Hisob ma'lumotlari`);
 $('#name').value = u.displayName || user.displayName || '';
 $('#email').textContent = user.email || '';
+/* Tasdiqlanmagan email: admin huquqlari va ba'zi amallar faqat tasdiqlangan email bilan ishlaydi */
+if (user.email && !user.emailVerified) {
+  const row = document.createElement('div');
+  row.className = 'setting-row';
+  setHTML(row, html`<div class="setting-info"><div class="setting-name">Email tasdiqlanmagan</div><div class="setting-desc">Tasdiqlash havolasini oching, so'ng hisobdan chiqib qayta kiring</div></div><button class="btn btn-sm" id="verify-email">Tasdiqlash</button>`);
+  $('#email').closest('.setting-row').after(row);
+  $('#verify-email').onclick = (e) => withLoading(e.currentTarget, async () => {
+    try { await sendEmailVerification(auth.currentUser); toast('Tasdiqlash havolasi emailingizga yuborildi'); }
+    catch (err) { toastError("Yuborib bo'lmadi. Keyinroq urinib ko'ring."); }
+  });
+}
 $('#name-form').onsubmit = (e) => {
   e.preventDefault();
   const name = $('#name').value.trim();
