@@ -7,7 +7,7 @@ import {
   deleteContainerDeep, deleteTopicDeep, OWNER_EMAIL
 } from '../data.js';
 import {
-  counts, listUsers, adminUpdateUser, saveContainer, saveTopic, recount, listCol, saveDoc, removeDoc,
+  counts, listUsers, adminUpdateUser, saveContainer, saveTopic, recount, validateBookFile, importBook, listCol, saveDoc, removeDoc,
   saveSettings, saveAdmins, readSettings, serverTimestamp, migrateUsers, leaderboardCount, checkRules } from '../admin-data.js';
 import { ACH_TYPES, levelInfo, streakState } from '../game.js';
 import { icon, iconName, PICKER_ICONS } from '../icons.js';
@@ -299,6 +299,7 @@ async function containerView(kind, id) {
         <div class="row wrap mt-3">
           <button class="btn btn-sm" id="c-edit">${ic('edit', 15)} Tahrirlash</button>
           <button class="btn btn-sm" id="c-recount">${ic('refresh', 15)} Hisoblagichlarni tuzatish</button>
+          <button class="btn btn-sm" id="c-import">${ic('upload', 15)} Kitobni fayldan import</button>
           <a class="btn btn-sm" href="${kind === 'book' ? 'book.html?id=' : 'folder.html?id='}${encodeURIComponent(id)}" target="_blank">${ic('external', 15)} Ko'rish</a>
           <button class="btn btn-sm btn-danger" id="c-del">${ic('trash-2', 15)} O'chirish</button>
         </div></div></div>
@@ -315,6 +316,7 @@ async function containerView(kind, id) {
       ${topics.length && direct.length ? html`<div class="alert alert-warning">${ic('alert-triangle', 18)}<div>Bo'limda mavzular bor — foydalanuvchilar faqat mavzularni ko'radi. Mavzusiz so'zlarni mavzuga ko'chiring yoki o'chiring.</div></div>` : ''}</section>` : ''}`);
   $('#c-edit').onclick = () => containerForm(kind, c);
   $('#c-recount').onclick = (e) => withLoading(e.currentTarget, async () => { const r = await recount(kind, id); toast(`${r.topics} mavzu, ${r.words} so'z`); route(); });
+  $('#c-import').onclick = () => bookImportDialog(kind, id, c);
   $('#c-del').onclick = async () => {
     if (!await confirmDialog({ title: `${L.one}ni o'chirish`, message: `"${c.title || c.name}" va undagi barcha mavzu hamda so'zlar butunlay o'chiriladi.`, confirmText: "O'chirish", danger: true })) return;
     try { await deleteContainerDeep(kind, id); toast("O'chirildi"); location.hash = '#' + L.sec; } catch (e) { toastError("O'chirib bo'lmadi"); }
@@ -333,6 +335,52 @@ async function containerView(kind, id) {
     const t = topics.find(x => x.id === b.dataset.tDel);
     if (!await confirmDialog({ title: "Mavzuni o'chirish", message: `"${t.title}" va undagi ${t.wordCount || 0} ta so'z o'chiriladi.`, confirmText: "O'chirish", danger: true })) return;
     try { await deleteTopicDeep(kind, id, t.id); toast("O'chirildi"); route(); } catch (e) { toastError("O'chirib bo'lmadi"); }
+  });
+}
+
+/* Butun kitobni (unitlar va so'zlar) bitta JSON fayldan import qilish */
+function bookImportDialog(kind, id, c) {
+  let parsed = null;
+  const m = openModal({
+    title: 'Kitobni fayldan import qilish', size: 'lg',
+    body: html`<p class="small muted">AzWord kitob fayli (<b>.json</b>) ni tanlang. Unitlar raqami bo'yicha mavjud mavzularga qo'shiladi, yo'qlari yaratiladi. Mavzuda bor so'zlar takrorlanmaydi.</p>
+      <div class="row mt-3"><label class="btn" for="bi-file">${ic('upload', 16)} Fayl tanlash</label><input type="file" id="bi-file" accept=".json,application/json" hidden><span class="small muted" id="bi-name"></span></div>
+      <div id="bi-preview" class="mt-3"></div>
+      <label class="row mt-3" style="gap:8px"><input type="checkbox" id="bi-fill" checked> <span class="small">Mavjud so'zlarning bo'sh tarjima, misol va turkumini to'ldirish</span></label>
+      <div class="row mt-4" style="justify-content:flex-end"><button class="btn btn-primary" id="bi-go" disabled>${ic('upload', 16)} Import qilish</button></div>`
+  });
+  m.$('#bi-file').onchange = async (e) => {
+    const f = e.target.files[0];
+    if (!f) return;
+    m.$('#bi-name').textContent = f.name;
+    try {
+      parsed = validateBookFile(JSON.parse(await f.text()));
+      setHTML(m.$('#bi-preview'), html`<div class="alert alert-success">${ic('check', 18)}<div><b>${parsed.title || 'Kitob'}</b>: ${parsed.units.length} ta unit, ${fmtNum(parsed.total)} ta so'z.
+        <div class="xs muted mt-1">${parsed.units.slice(0, 6).map(u => `${u.title} (${u.words.length})`).join(', ')}${parsed.units.length > 6 ? ' ...' : ''}</div></div></div>`);
+      m.$('#bi-go').disabled = false;
+    } catch (err) {
+      parsed = null;
+      m.$('#bi-go').disabled = true;
+      setHTML(m.$('#bi-preview'), html`<div class="alert alert-danger">${ic('alert-triangle', 18)}<div>${err.message || "Faylni o'qib bo'lmadi"}</div></div>`);
+    }
+  };
+  m.$('#bi-go').onclick = (e) => withLoading(e.currentTarget, async () => {
+    if (!parsed) return;
+    const btn = m.$('#bi-go');
+    try {
+      const s = await importBook(kind, id, parsed, {
+        fillEmpty: m.$('#bi-fill').checked,
+        onProgress: (d, t) => { btn.lastChild.textContent = ` ${d}/${t} unit`; }
+      });
+      m.close();
+      toast(`Tayyor: ${s.added} ta so'z qo'shildi, ${s.updated} ta to'ldirildi, ${s.topicsCreated} ta yangi unit`);
+      route();
+    } catch (err) {
+      const msg = "Import to'xtadi: " + (err.message || 'xato') + ". Qayta urinsangiz, qo'shilganlar takrorlanmaydi.";
+      toastError(msg);
+      setHTML(m.$('#bi-preview'), html`<div class="alert alert-danger">${ic('alert-triangle', 18)}<div>${msg}</div></div>`);
+      btn.lastChild.textContent = ' Qayta urinish';
+    }
   });
 }
 

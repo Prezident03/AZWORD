@@ -549,3 +549,49 @@ export async function nullish({ newPage, base, settle, shot, env, signUp }) {
   if (!lb || lb.stars !== u.stars) throw new Error('nullish leaderboard ' + JSON.stringify(lb));
   await context.close();
 }
+
+/* Admin: butun kitobni JSON fayldan import qilish (mavjud unitlarga qo'shadi, yo'qlarini yaratadi, takrorlamaydi) */
+export async function bookImport({ newPage, base, settle, shot, env }) {
+  const { page, context } = await newPage();
+  await page.goto(base + 'index.html');
+  await page.fill('#login-email', 'abdurasul1406z@gmail.com');
+  await page.fill('#login-password', 'secret123');
+  await page.click('#form-login button[type=submit]');
+  await page.waitForURL(/dashboard\.html/);
+  const file = new URL('../data/books/eew-1.json', import.meta.url).pathname;
+  const runImport = async () => {
+    await page.goto(base + 'admin.html#books/b1');
+    await page.waitForSelector('#c-import');
+    await page.click('#c-import');
+    await page.setInputFiles('#bi-file', file);
+    await page.waitForSelector('#bi-go:not([disabled])');
+    await shot(page, 'admin-book-import');
+    await page.click('#bi-go');
+    try { await page.waitForSelector('.modal', { state: 'detached', timeout: 60000 }); }
+    catch (e) { await shot(page, 'admin-book-import-fail'); throw new Error('import modal stuck: ' + (await page.$$eval('.toast', ts => ts.map(t => t.textContent).join(' / ')))); }
+    await page.waitForTimeout(1500);
+  };
+  await runImport();
+  await runImport(); // qayta import — hech narsa takrorlanmasligi kerak
+  const { getDocs, collection, getDoc, doc } = await import('firebase/firestore');
+  let topics = 0, words = 0, unit1 = 0, bookCount = 0, withPos = 0;
+  await env.withSecurityRulesDisabled(async (c) => {
+    const fdb = c.firestore();
+    const ts = await getDocs(collection(fdb, 'books/b1/topics'));
+    topics = ts.size;
+    for (const t of ts.docs) {
+      const ws = await getDocs(collection(fdb, `books/b1/topics/${t.id}/words`));
+      words += ws.size;
+      ws.forEach(w => { if (w.data().pos) withPos++; });
+      if (t.data().title === 'Unit 1') unit1 = ws.size;
+    }
+    bookCount = (await getDoc(doc(fdb, 'books/b1'))).data().wordCount;
+  });
+  await shot(page, 'admin-book-imported');
+  await context.close();
+  if (topics !== 30) throw new Error('expected 30 units, got ' + topics);
+  if (words !== 610) throw new Error('expected 610 words (10 seed + 600), got ' + words);
+  if (unit1 !== 26) throw new Error('Unit 1 expected 26 words, got ' + unit1);
+  if (bookCount !== 610) throw new Error('book wordCount not recounted: ' + bookCount);
+  if (withPos !== 600) throw new Error('pos missing: ' + withPos);
+}
