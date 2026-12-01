@@ -1,6 +1,7 @@
 import { initPage } from '../core.js';
-import { listAchievements, claimAchievements, listTopics, flushPending, pendingCount } from '../data.js';
-import { sourceQuery, achievementReady } from '../game.js';
+import { listAchievements, claimAchievements, listTopics, listProgress, flushPending, pendingCount } from '../data.js';
+import { sourceQuery, achievementReady, UNIT_PASS_PCT } from '../game.js';
+import { unitStates } from '../widgets.js';
 import { iconName, starIcon } from '../icons.js';
 import { $, html, raw, ic, setHTML, ring, animateRings, emptyState, withLoading, toast, toastError } from '../ui.js';
 import { readResult } from '../session.js';
@@ -65,8 +66,9 @@ function render() {
     : mode === 'quiz' ? `quick-quiz.html?${q}` : mode === 'listening' ? `quick-quiz.html?${q}&mode=listen`
     : mode === 'dictation' ? `dictation.html?${q}`
     : mode === 'flashcards' ? `flashcards.html?${q}` : `study.html?${q}`;
+  const unitFlow = mode === 'study' && data.src && data.src.topicId;
   setHTML('actions', html`
-    <a class="btn btn-lg" href="${retryHref}">${ic('rotate-ccw', 18)} Qayta</a>
+    ${unitFlow ? '' : html`<a class="btn btn-lg" href="${retryHref}">${ic('rotate-ccw', 18)} Qayta</a>`}
     ${data.home ? html`<a class="btn btn-lg" href="${data.home}">${ic('list', 18)} Mavzular</a>` : ''}
     <span id="next-slot"></span>
     <a class="btn btn-lg btn-ghost" href="dashboard.html">${ic('home', 18)} Bosh sahifa</a>
@@ -96,19 +98,56 @@ function render() {
   checkAchievements(res);
 }
 
-/* Kitob/bo'limdagi keyingi mavzu */
+/* Unit bo'yicha keyingi qadam: unit tugamagan bo'lsa — davom ettirish, o'tilgan bo'lsa — keyingi unit.
+   Kitoblarda unitlar ketma-ket ochiladi (UNIT_PASS_PCT% o'zlashtirilganda). */
 async function nextTopic() {
   const s = data.src;
   if (!s || !s.topicId || data.mode !== 'study') return;
+  const same = `study.html?${sourceQuery(s)}`;
+  const fallback = () => setHTML('next-slot', html`<a class="btn btn-primary btn-lg" href="${same}">${ic('play', 18)} Davom ettirish</a>`);
   try {
-    const topics = await listTopics(s.kind, s.containerId);
-    const i = topics.findIndex(t => t.id === s.topicId);
-    const nx = topics[i + 1];
-    if (!nx) return;
-    const q = sourceQuery({ ...s, topicId: nx.id });
-    setHTML('next-slot', html`<a class="btn btn-primary btn-lg" href="study.html?${raw(q)}">Keyingi mavzu ${ic('arrow-right', 18)}</a>`);
-    try { localStorage.setItem('az:last', JSON.stringify({ ...s, topicId: nx.id, title: nx.title, subtitle: data.subtitle || '', at: Date.now() })); } catch (e) { /* ignore */ }
-  } catch (e) { /* ignore */ }
+    const [topics, progress] = await Promise.all([listTopics(s.kind, s.containerId), listProgress(ctx.user.uid)]);
+    const states = unitStates(s.kind, s.containerId, topics, progress, { locking: s.kind === 'book' && !ctx.isAdmin });
+    const i = states.findIndex(x => x.t.id === s.topicId);
+    if (i < 0) return fallback();
+    const me = states[i];
+    const nx = states[i + 1] || null;
+    const left = Math.max(0, me.total - me.mastered);
+    const res = data.res || {};
+    const crossed = typeof res.unitBefore === 'number' && typeof res.unitMastered === 'number' && res.unitSize
+      && res.unitBefore * 100 < UNIT_PASS_PCT * res.unitSize && res.unitMastered * 100 >= UNIT_PASS_PCT * res.unitSize;
+    const unitName = me.t.title || 'Unit';
+    const nextName = nx ? (nx.t.title || 'Keyingi unit') : '';
+    const btns = [];
+    let note = '';
+    const nextOpen = nx && (me.passed || nx.unlocked);
+    const stat = html`<div class="xs dim mt-3">${unitName}: ${me.mastered}/${me.total} so'z o'zlashtirildi</div>`;
+    if (!me.passed) {
+      btns.push(html`<a class="btn btn-primary btn-lg" href="${same}">${ic('play', 18)} Davom ettirish · ${left} ta so'z</a>`);
+      if (nextOpen) btns.push(html`<a class="btn btn-lg" href="study.html?${raw(sourceQuery(nx.src))}">${nextName} ${ic('arrow-right', 18)}</a>`);
+      note = nx && !nextOpen
+        ? html`<div class="alert alert-info mt-4">${ic('lock', 18)}<div><b>${nextName}</b> ochilishi uchun ${unitName}da yana <b>${me.needed}</b> ta so'zni o'zlashtiring (${me.mastered}/${me.total}).</div></div>`
+        : stat;
+    } else if (nx) {
+      btns.push(html`<a class="btn btn-primary btn-lg" href="study.html?${raw(sourceQuery(nx.src))}">${nextName} ${ic('arrow-right', 18)}</a>`);
+      if (left) btns.push(html`<a class="btn btn-lg" href="${same}">${ic('rotate-ccw', 18)} Qolgan ${left} ta so'z</a>`);
+      note = crossed
+        ? html`<div class="alert alert-success mt-4">${ic('unlock', 18)}<div><b>${nextName} ochildi!</b> ${unitName}ning ${me.pct}% so'zini o'zlashtirdingiz.</div></div>`
+        : stat;
+      try { localStorage.setItem('az:last', JSON.stringify({ ...s, topicId: nx.t.id, title: nx.t.title, subtitle: data.subtitle || '', at: Date.now() })); } catch (e) { /* ignore */ }
+    } else {
+      if (left) btns.push(html`<a class="btn btn-primary btn-lg" href="${same}">${ic('play', 18)} Qolgan ${left} ta so'z</a>`);
+      note = states.every(x => x.done)
+        ? html`<div class="alert alert-success mt-4">${ic('trophy', 18)}<div><b>Tabriklaymiz!</b> Barcha unitlarni to'liq o'zlashtirdingiz.</div></div>`
+        : stat;
+    }
+    setHTML('next-slot', html`${btns}`);
+    const box = document.createElement('div');
+    box.id = 'unit-note';
+    setHTML(box, note);
+    $('#hero').appendChild(box);
+    if (crossed) setTimeout(() => { confetti({ count: 140 }); playSound('victory'); }, 1600);
+  } catch (e) { fallback(); }
 }
 
 /* Yangi bajarilgan yutuqlarni avtomatik olish */

@@ -533,7 +533,8 @@ export async function nullish({ newPage, base, settle, shot, env, signUp }) {
   await page.fill('#login-password', 'secret123');
   await page.click('#form-login button[type=submit]');
   await page.waitForURL(/dashboard\.html/);
-  await page.goto(base + 'study.html?book=b1&topic=t2');
+  /* 2-unit yangi foydalanuvchi uchun yopiq — 1-unitdan boshlaymiz */
+  await page.goto(base + 'study.html?book=b1&topic=t1');
   await settle(page);
   await playStudy(page);
   await settle(page);
@@ -594,4 +595,38 @@ export async function bookImport({ newPage, base, settle, shot, env }) {
   if (unit1 !== 26) throw new Error('Unit 1 expected 26 words, got ' + unit1);
   if (bookCount !== 610) throw new Error('book wordCount not recounted: ' + bookCount);
   if (withPos !== 600) throw new Error('pos missing: ' + withPos);
+}
+
+/* Kitob unitlari ketma-ket ochiladi: 2-unit yopiq → 1-unit o'tilgach ochiladi */
+export async function unitLock({ newPage, base, settle, shot, signUp }) {
+  await signUp('lock@test.uz');
+  const { page, context } = await newPage();
+  await page.goto(base + 'index.html');
+  await page.fill('#login-email', 'lock@test.uz');
+  await page.fill('#login-password', 'secret123');
+  await page.click('#form-login button[type=submit]');
+  await page.waitForURL(/dashboard\.html/);
+  await page.goto(base + 'book.html?id=b1');
+  await settle(page);
+  await shot(page, 'unit-lock-before');
+  if (await page.$('[data-start="t2"]')) throw new Error('unit 2 should be locked');
+  if (!(await page.$('.topic-card.current [data-start="t1"]'))) throw new Error('unit 1 should be marked current');
+  await page.goto(base + 'study.html?book=b1&topic=t2');
+  await settle(page);
+  if (!/hali yopiq/.test(await page.textContent('#card'))) throw new Error('locked screen not shown');
+  await page.goto(base + 'study.html?book=b1&topic=t1');
+  await settle(page);
+  await playStudy(page);
+  await page.waitForURL(/results\.html/, { timeout: 15000 });
+  await settle(page);
+  await page.waitForSelector('#unit-note');
+  await shot(page, 'unit-lock-results');
+  const note = await page.textContent('#unit-note');
+  if (!/ochildi/.test(note)) throw new Error('unlock note missing: ' + note);
+  if (!(await page.$('#next-slot a.btn-primary[href*="topic=t2"]'))) throw new Error('next unit button missing');
+  await page.goto(base + 'book.html?id=b1');
+  await settle(page);
+  await shot(page, 'unit-lock-after');
+  if (!(await page.$('[data-start="t2"]'))) throw new Error('unit 2 should be unlocked now');
+  await context.close();
 }

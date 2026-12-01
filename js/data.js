@@ -2,7 +2,8 @@
    Sahifalar Firestore yo'llarini bilishi shart emas — hammasi shu yerda. */
 import {
   db, collection, doc, getDoc, getDocs, getDocFromServer, setDoc, updateDoc, addDoc,
-  query, where, orderBy, limit, serverTimestamp, increment, writeBatch, runTransaction, Timestamp, deleteField
+  query, where, orderBy, limit, serverTimestamp, increment, writeBatch, runTransaction, Timestamp, deleteField,
+  getCountFromServer
 } from './firebase.js';
 import {
   dateKey, weekKey, nextStreak, computeRewards, nextBox, dueDate, sourceKey, wordStatKey,
@@ -284,6 +285,17 @@ export async function listProgress(uid) {
   snap.forEach(d => { map[d.id] = d.data(); });
   return map;
 }
+/* Eski progress hujjatlari uchun: unitdagi o'zlashtirilgan so'zlarni wordStats'dan sanab yozish (bir marta) */
+export async function backfillUnitMastered(uid, src, unitSize = 0) {
+  const q = query(collection(db, 'users', uid, 'wordStats'),
+    where('srcKind', '==', src.kind), where('srcId', '==', src.containerId),
+    where('srcTopic', '==', src.topicId || null), where('mastered', '==', true));
+  const n = (await getCountFromServer(q)).data().count;
+  const data = { masteredWords: n };
+  if (unitSize) { data.unitSize = unitSize; data.masteredPct = Math.min(100, Math.round((n / unitSize) * 100)); }
+  await setDoc(doc(db, 'users', uid, 'progress', sourceKey(src)), data, { merge: true });
+  return n;
+}
 export async function recentLogs(uid, n = 30) {
   const snap = await getDocs(query(collection(db, 'users', uid, 'studyLog'), orderBy('studiedAt', 'desc'), limit(n)));
   return snapList(snap);
@@ -430,6 +442,8 @@ async function sessionTx(uid, payload) {
     const statRefs = list.map(w => doc(db, 'users', uid, 'wordStats', wordStatKey(src, w.id)));
     const statSnaps = [];
     for (const r of statRefs) statSnaps.push(await tx.get(r));
+    const pRef = doc(db, 'users', uid, 'progress', sourceKey(src));
+    const pSnap = mode === 'study' ? await tx.get(pRef) : null;
 
     /* Mashg'ulotlar orasidagi cooldown (firestore.rules: 10 soniya) — tugashini kutamiz */
     const lastSession = u.lastSessionAt && u.lastSessionAt.toMillis ? u.lastSessionAt.toMillis() : 0;
@@ -520,15 +534,32 @@ async function sessionTx(uid, payload) {
 
     /* Mavzu/bo'lim progressi */
     const pct = list.length ? Math.round((perfect / list.length) * 100) : 0;
-    const pRef = doc(db, 'users', uid, 'progress', sourceKey(src));
+    let unitMastered = null, unitBefore = null;
+    const unitSize = Math.max(0, Math.round(Number(payload.unitSize) || 0));
     if (mode === 'study') {
       const mastered = list.filter((w, i) => (statSnaps[i].exists() && statSnaps[i].data().mastered) || masterIds.includes(w.id) || knownIds.includes(w.id)).length;
-      tx.set(pRef, {
+      /* Unit bo'yicha jami o'zlashtirilgan so'zlar (barcha mashg'ulotlar). Eski progress hujjatida bu
+         maydon yo'q bo'lsa, kitob sahifasi uni wordStats'dan bir marta hisoblab yozadi. */
+      const prev = pSnap && pSnap.exists() ? pSnap.data() : null;
+      const newly = list.filter((w, i) => !(statSnaps[i].exists() && statSnaps[i].data().mastered) && (masterIds.includes(w.id) || knownIds.includes(w.id))).length;
+      const known = !prev || typeof prev.masteredWords === 'number';
+      const pData = {
         kind: src.kind, containerId: src.containerId, topicId: src.topicId || null, title: String(src.title || '').slice(0, 80),
         total: list.length, lastPerfect: perfect, lastPct: pct, mastered,
         masteredPct: list.length ? Math.round((mastered / list.length) * 100) : 0,
         lastStudied: serverTimestamp(), sessions: increment(1)
-      }, { merge: true });
+      };
+      if (known) {
+        unitBefore = prev ? prev.masteredWords : 0;
+        unitMastered = unitBefore + newly;
+        pData.masteredWords = unitMastered;
+        if (unitSize) {
+          unitMastered = Math.min(unitMastered, unitSize);
+          pData.unitSize = unitSize;
+          pData.masteredPct = Math.min(100, Math.round((unitMastered / unitSize) * 100));
+        }
+      }
+      tx.set(pRef, pData, { merge: true });
     }
 
     /* Tarix */
@@ -541,7 +572,7 @@ async function sessionTx(uid, payload) {
 
     return {
       pending: false, stars: rewards.stars, coins: rewards.coins, newlyMastered: masterIds.length,
-      perfect, total: list.length, pct, streak: st.streakDays, streakUp: !stale && u.lastStudyDate !== today,
+      perfect, total: list.length, pct, streak: st.streakDays, unitMastered, unitBefore, unitSize, streakUp: !stale && u.lastStudyDate !== today,
       usedFreeze: st.usedFreeze, cooldown: mode === 'study' && !cooldownOk, user: after
     };
   });

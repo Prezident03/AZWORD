@@ -52,9 +52,10 @@ export async function loadReview(uid, n = 20) {
   }));
 }
 
-export function finishPayload({ src, words, results, startedAt, mode, countSession = true }) {
+export function finishPayload({ src, words, results, startedAt, mode, countSession = true, unitSize = 0 }) {
   return {
     countSession,
+    unitSize,
     src,
     words: words.map(w => ({ id: w.id, en: w.en, uz: w.uz, example: w.example || '' })),
     results,

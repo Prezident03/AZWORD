@@ -2,7 +2,7 @@
 import { icon, iconName, PICKER_ICONS } from './icons.js';
 import { html, raw, esc, ic, openModal, toast, toastError, withLoading, progressBar, safeImg, fmtNum } from './ui.js';
 import { createFolder, updateFolder } from './data.js';
-import { sourceKey, sourceQuery } from './game.js';
+import { sourceKey, sourceQuery, UNIT_PASS_PCT } from './game.js';
 
 /* Oxirgi o'qilgan manba ("Davom ettirish" uchun) */
 export function saveLast(src, title, subtitle = '') {
@@ -77,7 +77,7 @@ export function bookProgress(book, progressMap) {
   const prefix = `book_${book.id}_`;
   for (const [k, p] of Object.entries(progressMap || {})) {
     if (k.startsWith(prefix)) {
-      mastered += p.mastered || 0;
+      mastered += typeof p.masteredWords === 'number' ? p.masteredWords : (p.mastered || 0);
       if ((p.masteredPct || 0) >= 100) topicsDone++;
     }
   }
@@ -86,6 +86,29 @@ export function bookProgress(book, progressMap) {
 }
 export function topicProgress(src, progressMap) {
   return (progressMap || {})[sourceKey(src)] || null;
+}
+
+/* Kitob unitlarining holati: o'zlashtirish foizi, ochiq/qulflangan, joriy unit.
+   Qoidalar: 1-unit doim ochiq; keyingisi oldingi unitda UNIT_PASS_PCT% so'z o'zlashtirilganda ochiladi;
+   foydalanuvchi allaqachon boshlagan unit qulflanmaydi; admin uchun qulf yo'q. */
+export function unitStates(kind, containerId, topics, progressMap, { locking = true } = {}) {
+  let prevPassed = true;
+  let current = null;
+  const out = topics.map((t, i) => {
+    const src = { kind, containerId, topicId: t.id };
+    const prog = topicProgress(src, progressMap);
+    const total = Number(t.wordCount) || 0;
+    const exact = prog && typeof prog.masteredWords === 'number';
+    const mastered = prog ? Math.min(total || Infinity, exact ? prog.masteredWords : (prog.mastered || 0)) : 0;
+    const pct = total ? Math.min(100, Math.round((mastered / total) * 100)) : (prog ? prog.masteredPct || 0 : 0);
+    const passed = pct >= UNIT_PASS_PCT;
+    const unlocked = !locking || i === 0 || prevPassed || !!prog;
+    prevPassed = passed;
+    return { t, i, src, prog, exact, total, mastered, pct, passed, done: pct >= 100, unlocked, needed: Math.max(0, Math.ceil(total * UNIT_PASS_PCT / 100) - mastered) };
+  });
+  current = out.find(u => u.unlocked && !u.passed) || out.find(u => u.unlocked && !u.done) || null;
+  if (current) current.current = true;
+  return out;
 }
 
 export function coverHtml(url, fallbackIcon = 'book', title = '') {
@@ -163,13 +186,29 @@ export function popMenu(anchor, items) {
 }
 
 /* Mavzu kartasi (kitob yoki umumiy bo'lim ichidagi) */
-export function topicCard(src, t, prog, index) {
+export function topicCard(src, t, prog, index, state = null) {
   const q = sourceQuery(src);
-  const pct = prog ? prog.masteredPct || 0 : 0;
+  const pct = state ? state.pct : (prog ? prog.masteredPct || 0 : 0);
   const done = pct >= 100;
-  return html`<div class="card topic-card${done ? ' done' : ''}">
+  if (state && !state.unlocked) {
+    return html`<div class="card topic-card locked" aria-disabled="true">
+    <div class="row-between">
+      <span class="topic-num">${ic('lock', 16)}</span>
+      <button class="icon-btn" data-peek="${t.id}" aria-label="So'zlarni ko'rish" title="So'zlarni ko'rish">${ic('eye', 18)}</button>
+    </div>
+    <div>
+      <div class="card-title">${t.title || 'Mavzu ' + (index + 1)}</div>
+      <div class="xs muted mt-1">${fmtNum(t.wordCount || 0)} ta so'z · yopiq</div>
+    </div>
+    ${progressBar(0, 'progress-sm')}
+    <div class="xs dim mt-1">${ic('lock', 12)} Oldingi unitda kamida ${UNIT_PASS_PCT}% so'zni o'zlashtiring</div>
+  </div>`;
+  }
+  const cur = state && state.current;
+  return html`<div class="card topic-card${done ? ' done' : ''}${cur ? ' current' : ''}">
     <div class="row-between">
       <span class="topic-num">${done ? ic('check', 18) : index + 1}</span>
+      ${cur ? html`<span class="badge badge-primary">${ic('play', 11)} Shu yerdan davom eting</span>` : ''}
       <button class="icon-btn" data-peek="${t.id}" aria-label="So'zlarni ko'rish" title="So'zlarni ko'rish">${ic('eye', 18)}</button>
     </div>
     <div>

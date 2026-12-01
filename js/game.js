@@ -5,7 +5,8 @@ export const XP_PER_LEVEL = 500;
 export const DEFAULT_DAILY_GOAL = 20;
 export const MAX_SESSION_STARS = 100;      // firestore.rules bilan mos
 export const REWARD_COOLDOWN_SEC = 45;     // firestore.rules bilan mos
-export const SESSION_COOLDOWN_SEC = 10;    // firestore.rules (sessionCooldownOk) bilan mos
+export const SESSION_COOLDOWN_SEC = 10;
+export const UNIT_PASS_PCT = 80;          // kitobda keyingi unit ochilishi uchun o'zlashtirish foizi    // firestore.rules (sessionCooldownOk) bilan mos
 export const AI_GEN_ITEM = { id: 'ai-generator-premium', price: 100, uses: 20 };
 export const STREAK_FREEZE_ITEM = { id: 'streak-freeze', price: 50, freezes: 1 };
 
