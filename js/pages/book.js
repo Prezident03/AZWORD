@@ -1,11 +1,12 @@
 import { initPage } from '../core.js';
-import { getBook, listTopics, listProgress, listWords } from '../data.js';
+import { getBook, listTopics, listProgress, listWords, backfillUnitMastered } from '../data.js';
 import { $, html, raw, ic, setHTML, emptyState, errorState, skeletonCards, progressBar, fmtNum, params } from '../ui.js';
-import { coverHtml, bookProgress, topicCard, topicProgress, peekWords, saveLast } from '../widgets.js';
+import { coverHtml, bookProgress, topicCard, peekWords, saveLast, unitStates } from '../widgets.js';
+import { sourceKey } from '../game.js';
 
 const bookId = params().get('id');
 if (!bookId) { location.replace('folders.html'); await new Promise(() => {}); }
-const { user } = await initPage({ title: 'Kitob', active: 'learn', back: 'folders.html' });
+const { user, isAdmin } = await initPage({ title: 'Kitob', active: 'learn', back: 'folders.html' });
 setHTML('topics-title', html`${ic('list', 18)} Mavzular`);
 
 async function load() {
@@ -20,9 +21,22 @@ async function load() {
     setHTML('topics', html`<div class="card" style="grid-column:1/-1">${emptyState({ iconName: 'book', title: 'Kitob topilmadi', sub: "Kitob o'chirilgan yoki havola noto'g'ri.", action: html`<a class="btn" href="folders.html">Kitoblarga qaytish</a>` })}</div>`);
     return;
   }
+  /* Eski progress hujjatlari: unitdagi o'zlashtirilgan so'zlarni bir marta aniq sanab olish */
+  const legacy = topics.filter(t => { const p = progress[`book_${bookId}_${t.id}`]; return p && typeof p.masteredWords !== 'number'; });
+  if (legacy.length) {
+    await Promise.all(legacy.map(async t => {
+      const src = { kind: 'book', containerId: bookId, topicId: t.id };
+      try {
+        const n = await backfillUnitMastered(user.uid, src, Number(t.wordCount) || 0);
+        progress[sourceKey(src)] = { ...progress[sourceKey(src)], masteredWords: n };
+      } catch (e) { /* indeks yoki tarmoq — eski qiymat bilan davom etamiz */ }
+    }));
+  }
+  const states = unitStates('book', bookId, topics, progress, { locking: !isAdmin });
   document.title = `${book.title || 'Kitob'} · AzWord`;
   document.getElementById('topbar-title').textContent = book.title || 'Kitob';
   const prog = bookProgress(book, progress);
+  prog.topicsDone = states.filter(s => s.done).length;
   const totalWords = book.wordCount || topics.reduce((s, t) => s + (t.wordCount || 0), 0);
   setHTML('head', html`<div class="card card-lg card-glow fade-up" style="display:grid;grid-template-columns:140px 1fr;gap:24px;align-items:center">
     <div class="book-cover" style="width:140px">${coverHtml(book.imageUrl, 'book')}</div>
@@ -44,10 +58,9 @@ async function load() {
     setHTML('topics', html`<div class="card" style="grid-column:1/-1">${emptyState({ iconName: 'list', title: "Hozircha mavzular yo'q", sub: "Bu kitobga tez orada mavzular qo'shiladi." })}</div>`);
     return;
   }
-  setHTML('topics', raw(topics.map((t, i) => {
-    const src = { kind: 'book', containerId: bookId, topicId: t.id };
-    return topicCard(src, t, topicProgress(src, progress), i).value;
-  }).join('')));
+  setHTML('topics', raw(states.map(s => topicCard(s.src, s.t, s.prog, s.i, s).value).join('')));
+  const cur = document.querySelector('.topic-card.current');
+  if (cur && states.findIndex(s => s.current) > 2) setTimeout(() => cur.scrollIntoView({ behavior: 'smooth', block: 'center' }), 300);
   const box = $('#topics');
   box.querySelectorAll('[data-start]').forEach(a => a.addEventListener('click', () => {
     const t = topics.find(x => x.id === a.dataset.start);

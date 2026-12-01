@@ -3,15 +3,27 @@
    Xato qilingan so'zlar oxirida qisqa "mustahkamlash" bosqichidan o'tadi
    (natija o'zgarmaydi — xato xato bo'lib qoladi). */
 import { initPage } from '../core.js';
-import { completeSession, saveErrorText } from '../data.js';
-import { sourceFromParams, sourceHome, normalizeAnswer } from '../game.js';
+import { completeSession, saveErrorText, listTopics, listProgress } from '../data.js';
+import { sourceFromParams, sourceHome, sourceQuery, normalizeAnswer, UNIT_PASS_PCT } from '../game.js';
 import { icon } from '../icons.js';
 import { $, html, raw, ic, setHTML, esc, params, shuffle, confirmDialog, toastError, withLoading, errorState, emptyState } from '../ui.js';
 import { playSound, confetti, speak, canSpeak, vibrate, preloadSpeech } from '../fx.js';
 import { getPrefs } from '../prefs.js';
 import { aiTranslate } from '../ai.js';
 import { resolveSource, loadSession, finishPayload, storeResult } from '../session.js';
-import { saveLast } from '../widgets.js';
+import { saveLast, unitStates } from '../widgets.js';
+
+/* Kitob unitlari ketma-ket ochiladi: qulflangan unit bo'lsa — joriy unitni taklif qilamiz */
+async function lockedUnit(src) {
+  if (isAdmin || src.kind !== 'book' || !src.topicId) return null;
+  try {
+    const [topics, progress] = await Promise.all([listTopics('book', src.containerId), listProgress(user.uid)]);
+    const states = unitStates('book', src.containerId, topics, progress);
+    const me = states.find(s => s.t.id === src.topicId);
+    if (!me || me.unlocked) return null;
+    return { me, current: states.find(s => s.current) || states[0] };
+  } catch (e) { return null; }
+}
 
 const STAGES = [
   { id: 1, name: 'Tanishish', icon: 'book-marked' },
@@ -24,7 +36,7 @@ const MATCH_CHUNK = 6;
 
 const src0 = resolveSource(params(), sourceFromParams);
 if (!src0) { location.replace('folders.html'); await new Promise(() => {}); }
-const { user } = await initPage({ title: "O'rganish", shell: false });
+const { user, isAdmin } = await initPage({ title: "O'rganish", shell: false });
 
 $('#exit').innerHTML = icon('x', 22);
 let session, words = [], src, home;
@@ -35,6 +47,21 @@ let busy = false;
 let leaving = false;
 
 async function start() {
+  const lock = await lockedUnit(src0);
+  if (lock) {
+    const back = `book.html?id=${encodeURIComponent(src0.containerId)}`;
+    home = back;
+    $('#meta-title').textContent = lock.me.t.title || 'Unit';
+    setHTML('card', emptyState({
+      iconName: 'lock', title: `${lock.me.t.title || 'Bu unit'} hali yopiq`,
+      sub: `Unitlar ketma-ket ochiladi: oldingi unitda kamida ${UNIT_PASS_PCT}% so'zni o'zlashtiring.`,
+      action: html`<div class="row wrap" style="justify-content:center">
+        ${lock.current ? html`<a class="btn btn-primary" href="study.html?${raw(sourceQuery(lock.current.src))}">${ic('play', 16)} ${lock.current.t.title || 'Joriy unit'}ni davom ettirish</a>` : ''}
+        <a class="btn" href="${back}">Kitobga qaytish</a></div>`
+    }));
+    $('#actions').innerHTML = '';
+    return;
+  }
   try {
     const size = Number(getPrefs().sessionSize) || 12;
     session = await loadSession(user.uid, src0, { size });
@@ -394,7 +421,7 @@ async function finish() {
   $('#bar').style.width = '100%';
   card(html`<div class="spinner"></div><p class="muted">Natijalar saqlanmoqda...</p>`);
   setActions('');
-  const payload = finishPayload({ src, words, results, startedAt, mode: 'study' });
+  const payload = finishPayload({ src, words, results, startedAt, mode: 'study', unitSize: src.topicId ? (session.all || words).length : 0 });
   let res;
   try { res = await completeSession(user.uid, payload); }
   catch (e) {

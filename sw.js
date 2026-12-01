@@ -5,7 +5,7 @@
    - Firebase SDK va shriftlar (versiyali URL): kesh birinchi
    - /api/* va Firestore so'rovlari keshlanmaydi
    Yangi versiya chiqarganda VERSION ni oshiring. */
-const VERSION = 'azword-v10';
+const VERSION = 'azword-v11';
 const SHELL = [
   'index.html', 'dashboard.html', 'folders.html', 'folder.html', 'book.html', 'study.html', 'results.html',
   'flashcards.html', 'quick-quiz.html', 'dictation.html', 'quiz.html', 'review.html', 'vocabulary.html', 'stats.html', 'streak.html',
