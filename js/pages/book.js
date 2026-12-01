@@ -38,8 +38,8 @@ async function load() {
   const prog = bookProgress(book, progress);
   prog.topicsDone = states.filter(s => s.done).length;
   const totalWords = book.wordCount || topics.reduce((s, t) => s + (t.wordCount || 0), 0);
-  setHTML('head', html`<div class="card card-lg card-glow fade-up" style="display:grid;grid-template-columns:140px 1fr;gap:24px;align-items:center">
-    <div class="book-cover" style="width:140px">${coverHtml(book.imageUrl, 'book')}</div>
+  setHTML('head', html`<div class="card card-lg card-glow fade-up book-hero">
+    <div class="book-cover">${coverHtml(book.imageUrl, 'book')}</div>
     <div>
       <span class="badge badge-primary">${ic('book', 12)} Kitob</span>
       <h1 class="page-title mt-2">${book.title || 'Kitob'}</h1>
@@ -49,10 +49,9 @@ async function load() {
         <span class="row" style="gap:6px">${ic('book-open', 16)} ${fmtNum(totalWords)} so'z</span>
         <span class="row" style="gap:6px">${ic('graduation-cap', 16)} ${fmtNum(prog.mastered)} o'zlashtirildi</span>
       </div>
-      <div class="mt-3" style="max-width:420px">${progressBar(prog.pct)}<div class="xs dim mt-1">${prog.pct}% · ${prog.topicsDone}/${topics.length} mavzu to'liq</div></div>
+      <div class="mt-3 book-hero-progress">${progressBar(prog.pct)}<div class="xs dim mt-1">${prog.pct}% · ${prog.topicsDone}/${topics.length} mavzu to'liq</div></div>
     </div>
   </div>`);
-  if (innerWidth < 600) $('#head .card').style.gridTemplateColumns = '96px 1fr';
 
   if (!topics.length) {
     setHTML('topics', html`<div class="card" style="grid-column:1/-1">${emptyState({ iconName: 'list', title: "Hozircha mavzular yo'q", sub: "Bu kitobga tez orada mavzular qo'shiladi." })}</div>`);

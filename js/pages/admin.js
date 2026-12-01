@@ -292,7 +292,7 @@ async function containerView(kind, id) {
   const direct = kind === 'folder' ? await listWords({ kind, containerId: id, topicId: null }) : [];
   setHTML(view, html`
     <div class="crumbs mb-3"><a href="#${L.sec}">${L.many}</a>${ic('chevron-right', 14)}<span>${c.title || c.name}</span></div>
-    <div class="card card-lg row wrap mb-4" style="gap:20px;align-items:flex-start">
+    <div class="card card-lg row wrap mb-4 admin-hero" style="gap:20px;align-items:flex-start">
       <div class="book-cover" style="width:110px;${kind === 'folder' ? 'aspect-ratio:1' : ''}">${coverHtml(c.imageUrl, kind === 'book' ? 'book' : iconName(c.emoji, 'library'))}</div>
       <div class="grow"><h2>${c.title || c.name}</h2>${c.description ? html`<p class="muted mt-1">${c.description}</p>` : ''}
         <div class="small muted mt-2">${topics.length} mavzu · ${fmtNum(c.wordCount || 0)} so'z · tartib #${c.order || 0}</div>

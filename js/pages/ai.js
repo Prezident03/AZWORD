@@ -23,6 +23,7 @@ const topbar = document.querySelector('.topbar-spacer');
 if (topbar) {
   const btn = document.createElement('button');
   btn.className = 'btn btn-ghost btn-sm';
+  btn.setAttribute('aria-label', 'Suhbatni tozalash');
   btn.innerHTML = icon('trash-2', 15) + '<span>Tozalash</span>';
   btn.onclick = async () => {
     if (!messages.length) return;

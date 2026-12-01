@@ -993,3 +993,50 @@ mark { background: rgba(167, 139, 250, 0.28); color: inherit; border-radius: 3px
 
 /* Error page */
 .center-screen { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 24px; text-align: center; }
+
+/* ── Mobil sayqal ─────────────────────────────────────────── */
+/* Kitob sahifasi: muqova + ma'lumot */
+.book-hero { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 24px; align-items: center; }
+.book-hero .book-cover { width: 100%; }
+.book-hero .page-title { overflow-wrap: anywhere; }
+.book-hero-progress { max-width: 420px; }
+/* Unit kartalari tugmalari uchun keng ustun kerak */
+.grid-auto:has(> .topic-card) { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.topic-card { min-width: 0; }
+.topic-card .row-between { flex-wrap: nowrap; }
+.topic-card .row-between .badge { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Yuqori panel: sarlavha qisqaradi, tugmalar siqilmaydi */
+.topbar-title { min-width: 0; }
+.topbar-search, .topbar-stats, .stat-pill, .topbar .btn { flex-shrink: 0; }
+/* Kichik havolalar — bosish maydonini kattalashtirish (ko'rinish o'zgarmaydi) */
+#forgot-link { padding: 8px 0; margin: -8px 0; }
+
+@media (max-width: 600px) {
+  .book-hero { grid-template-columns: 92px minmax(0, 1fr); gap: 16px; align-items: start; }
+  .book-hero .page-title { font-size: 1.25rem; }
+  .book-hero p { font-size: 0.88rem; }
+  .grid-auto:has(> .topic-card) { grid-template-columns: 1fr; }
+  /* Profil: avatar va daraja yonma-yon, ism to'liq kenglikda */
+  .profile-head { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; }
+  .profile-head > .grow { grid-column: 1 / -1; grid-row: 2; }
+  .profile-head > :last-child { justify-self: end; }
+  .profile-head .page-title { word-break: normal !important; overflow-wrap: anywhere; }
+  /* Tablar ekran kengligiga moslashadi */
+  .page .tabs { display: flex; width: 100%; }
+  .page .tabs .tab { flex: 1 0 auto; justify-content: center; padding: 0 10px; font-size: 0.82rem; }
+  /* Admin: kitob/bo'lim sarlavhasi — muqova tepada, tugmalar to'liq kenglikda */
+  .admin-hero { flex-direction: column; align-items: stretch !important; }
+  .admin-hero > .book-cover { width: 88px !important; }
+  .admin-hero .row.wrap .btn { flex: 1 1 auto; justify-content: center; }
+  /* Topbar'dagi qo'shimcha tugmalar — faqat belgi */
+  .topbar .btn > span { display: none; }
+  .topbar .btn { width: 38px; padding: 0; justify-content: center; }
+}
+@media (max-width: 600px) {
+  /* Kitob/bo'lim kartalari telefonda doim 2 ustun (360px ekranda ham bitta ulkan karta bo'lib qolmasin) */
+  .grid-auto-sm { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+}
+@media (max-width: 380px) {
+  .page .tabs .tab { padding: 0 8px; font-size: 0.78rem; }
+  .book-hero { grid-template-columns: 76px minmax(0, 1fr); gap: 14px; }
+}

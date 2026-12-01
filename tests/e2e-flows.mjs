@@ -630,3 +630,92 @@ export async function unitLock({ newPage, base, settle, shot, signUp }) {
   if (!(await page.$('[data-start="t2"]'))) throw new Error('unit 2 should be unlocked now');
   await context.close();
 }
+
+/* Mobil tekshiruv: barcha sahifalar telefon o'lchamida — gorizontal siljish, ekrandan chiqib ketgan
+   elementlar va juda kichik bosiladigan joylar. Natija: screenshots/mobile-audit.json */
+export async function mobileAudit({ newPage, base, settle, shot }) {
+  const { writeFileSync } = await import('node:fs');
+  const q = 'book=b1&topic=t1';
+  const PAGES = ['dashboard', 'folders', 'book?id=b1', 'folder?id=pub1', 'quiz', 'review', 'vocabulary', 'stats', 'streak',
+    'achievements', 'leaderboard', 'shop', 'profile', 'settings', 'ai', 'upload', `study?${q}`, `flashcards?${q}`,
+    `quick-quiz?${q}`, `dictation?${q}`, '404'];
+  const report = {};
+  const audit = (page) => page.evaluate(() => {
+    const W = innerWidth;
+    const out = { scrollW: document.documentElement.scrollWidth, W, offenders: [], small: [] };
+    const name = (el) => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/).slice(0, 2).join('.') : '');
+    for (const el of document.querySelectorAll('body *')) {
+      const r = el.getBoundingClientRect();
+      if (!r.width || !r.height) continue;
+      const cs = getComputedStyle(el);
+      if (cs.visibility === 'hidden' || cs.display === 'none' || cs.position === 'fixed' && r.right <= 0) continue;
+      if (r.right > W + 1 && !el.closest('.hscroll, .table-wrap, .swipe-row, [data-hscroll]')) {
+        let p = el.parentElement, clipped = false;
+        while (p && p !== document.body) { const o = getComputedStyle(p).overflowX; if (o === 'auto' || o === 'scroll' || o === 'hidden') { clipped = true; break; } p = p.parentElement; }
+        if (!clipped) out.offenders.push(name(el) + ' →' + Math.round(r.right));
+      }
+      if (el.matches('a, button, input, select, [role=button], [data-href]') && (r.width < 32 || r.height < 32) && r.top < document.documentElement.scrollHeight)
+        out.small.push(name(el) + ` ${Math.round(r.width)}x${Math.round(r.height)}`);
+    }
+    out.offenders = out.offenders.slice(0, 12);
+    out.small = [...new Set(out.small)].slice(0, 15);
+    return out;
+  });
+  for (const vp of [{ width: 390, height: 844, tag: '390' }, { width: 360, height: 740, tag: '360' }]) {
+    const { page, context } = await newPage({ width: vp.width, height: vp.height }, { isMobile: true, hasTouch: true, deviceScaleFactor: 1 });
+    await page.goto(base + 'index.html');
+    await settle(page).catch(() => {});
+    await shot(page, `mob-${vp.tag}-index`);
+    report[`${vp.tag}/index`] = await audit(page);
+    await page.fill('#login-email', 'student@test.uz');
+    await page.fill('#login-password', 'secret123');
+    await page.click('#form-login button[type=submit]');
+    await page.waitForURL(/dashboard\.html/);
+    for (const p of PAGES) {
+      const [name, qs] = p.split('?');
+      await page.goto(base + name + '.html' + (qs ? '?' + qs : ''));
+      await settle(page).catch(() => {});
+      await page.waitForTimeout(600);
+      await shot(page, `mob-${vp.tag}-${name}`);
+      report[`${vp.tag}/${name}`] = await audit(page);
+    }
+    await context.close();
+  }
+  /* Oynalar, qidiruv va admin panel (360px) */
+  {
+    const { page, context } = await newPage({ width: 360, height: 740 }, { isMobile: true, hasTouch: true, deviceScaleFactor: 1 });
+    await page.goto(base + 'index.html');
+    await page.fill('#login-email', 'student@test.uz');
+    await page.fill('#login-password', 'secret123');
+    await page.click('#form-login button[type=submit]');
+    await page.waitForURL(/dashboard\.html/);
+    await settle(page);
+    await page.click('#open-search');
+    await page.waitForTimeout(700);
+    await shot(page, 'mob-360-x-search');
+    report['360/x-search'] = await audit(page);
+    await page.goto(base + 'folders.html');
+    await settle(page);
+    await page.click('#new-folder').catch(() => page.click('text=Yangi bo\'lim'));
+    await page.waitForTimeout(700);
+    await shot(page, 'mob-360-x-modal');
+    report['360/x-modal'] = await audit(page);
+    await context.close();
+    const a = await newPage({ width: 360, height: 740 }, { isMobile: true, hasTouch: true, deviceScaleFactor: 1 });
+    await a.page.goto(base + 'index.html');
+    await a.page.fill('#login-email', 'abdurasul1406z@gmail.com');
+    await a.page.fill('#login-password', 'secret123');
+    await a.page.click('#form-login button[type=submit]');
+    await a.page.waitForURL(/dashboard\.html/);
+    for (const h of ['', '#users', '#books', '#books/b1', '#books/b1/t1', '#shop', '#settings']) {
+      await a.page.goto(base + 'admin.html' + h);
+      await settle(a.page).catch(() => {});
+      await a.page.waitForTimeout(900);
+      const nm = 'admin' + (h.replace(/[#/]/g, '-') || '');
+      await shot(a.page, 'mob-360-x-' + nm);
+      report['360/x-' + nm] = await audit(a.page);
+    }
+    await a.context.close();
+  }
+  writeFileSync(new URL('./screenshots/mobile-audit.json', import.meta.url), JSON.stringify(report, null, 1));
+}

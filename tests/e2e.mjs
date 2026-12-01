@@ -109,8 +109,8 @@ await fetch(`http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/projects/${
 /* ── Brauzer ── */
 const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 const problems = [];
-async function newPage(viewport = { width: 1366, height: 860 }) {
-  const context = await browser.newContext({ viewport, locale: 'uz-UZ' });
+async function newPage(viewport = { width: 1366, height: 860 }, extra = {}) {
+  const context = await browser.newContext({ viewport, locale: 'uz-UZ', ...extra });
   await context.addInitScript(() => { window.__AZ_EMULATOR__ = { host: '127.0.0.1', auth: 9099, firestore: 8080 }; });
   await context.route('https://www.gstatic.com/firebasejs/10.12.0/*', (route) => {
     const name = route.request().url().split('/').pop();

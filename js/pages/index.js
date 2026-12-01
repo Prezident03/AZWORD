@@ -70,7 +70,15 @@ function switchTab(tab) {
   $('#auth-title').textContent = tab === 'login' ? 'Xush kelibsiz!' : 'Hisob yaratish';
   $('#auth-sub').textContent = tab === 'login' ? 'Davom etish uchun hisobingizga kiring' : "Bepul ro'yxatdan o'ting va o'rganishni boshlang";
   showError('');
-  setTimeout(() => (tab === 'login' ? $('#login-email') : $('#reg-name')).focus(), 30);
+  /* Avtofokus faqat kompyuterda (telefonda klaviaturani kutilmaganda ochmaydi) va foydalanuvchi
+     shu orada boshqa maydonni tanlamagan bo'lsa (aks holda yozilgan matn noto'g'ri maydonga tushardi) */
+  if (matchMedia('(pointer: fine)').matches) {
+    setTimeout(() => {
+      const form = tab === 'login' ? $('#form-login') : $('#form-register');
+      if (form.contains(document.activeElement)) return;
+      (tab === 'login' ? $('#login-email') : $('#reg-name')).focus();
+    }, 30);
+  }
 }
 $$('.tab[data-tab]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
 if (location.hash === '#register') switchTab('register');
