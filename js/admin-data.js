@@ -66,10 +66,95 @@ export async function recount(kind, id) {
     total += n;
     b.update(t.ref, { wordCount: n });
   }
-  const direct = (await getCountFromServer(collection(db, col(kind), id, 'words'))).data().count;
+  /* Mavzusiz so'zlar faqat bo'limlarda bo'ladi (kitoblarda bu kolleksiya yo'q va qoidalar uni o'qishga ruxsat bermaydi) */
+  const direct = kind === 'book' ? 0 : (await getCountFromServer(collection(db, col(kind), id, 'words'))).data().count;
   b.update(doc(db, col(kind), id), { wordCount: total + direct, topicCount: topics.size });
   await b.commit();
   return { words: total + direct, topics: topics.size };
+}
+
+/* ── Kitobni JSON fayldan to'liq import qilish ─────────────
+   Fayl: { format: 'azword-book@1', book: { title }, units: [{ number, title, words: [{ en, uz, pos, example }] }] }
+   - Mavzu unit raqami bo'yicha topiladi (nomidagi yoki tartibidagi raqam), yo'q bo'lsa yaratiladi
+   - Mavzuda bor so'zlar (inglizchasi bo'yicha) qayta qo'shilmaydi
+   - fillEmpty: mavjud so'zning bo'sh tarjima/misol/turkum maydonlari fayldagi qiymat bilan to'ldiriladi */
+const POS_NAMES = { n: 'noun', v: 'verb', adj: 'adjective', adv: 'adverb', pron: 'pronoun', prep: 'preposition', conj: 'conjunction', phr: 'phrase' };
+const normEn = (s) => String(s || '').toLowerCase().replace(/\s+/g, ' ').trim();
+export function validateBookFile(data) {
+  if (!data || typeof data !== 'object' || !Array.isArray(data.units)) throw new Error("Fayl formati noto'g'ri: \"units\" ro'yxati topilmadi");
+  const units = data.units.map((u, i) => {
+    const number = Number(u.number) || i + 1;
+    const words = (Array.isArray(u.words) ? u.words : []).map(w => ({
+      en: String(w.en || '').trim().slice(0, 120),
+      uz: String(w.uz || '').trim().slice(0, 200),
+      example: String(w.example || '').trim().slice(0, 400),
+      pos: POS_NAMES[w.pos] || (Object.values(POS_NAMES).includes(w.pos) ? w.pos : '')
+    })).filter(w => w.en && w.uz);
+    return { number, title: String(u.title || `Unit ${number}`).trim().slice(0, 80), words };
+  }).filter(u => u.words.length);
+  if (!units.length) throw new Error("Faylda so'z topilmadi");
+  return { title: String(data.book && data.book.title || ''), units, total: units.reduce((s, u) => s + u.words.length, 0) };
+}
+const unitNumber = (t) => {
+  const m = String(t.title || '').match(/\d+/);
+  return m ? Number(m[0]) : (Number(t.order) || null);
+};
+export async function importBook(kind, id, parsed, { fillEmpty = true, onProgress } = {}) {
+  const stats = { topicsCreated: 0, added: 0, updated: 0, skipped: 0 };
+  const topicsSnap = await getDocs(collection(db, col(kind), id, 'topics'));
+  const byNum = new Map();
+  const topicCounts = new Map(); // topicId -> so'zlar soni (hisoblagichlar uchun)
+  topicsSnap.docs.forEach(d => {
+    topicCounts.set(d.id, Number(d.data().wordCount) || 0);
+    const n = unitNumber(d.data());
+    if (n && !byNum.has(n)) byNum.set(n, d.id);
+  });
+  let done = 0;
+  for (const unit of parsed.units) {
+    let topicId = byNum.get(unit.number);
+    if (!topicId) {
+      const ref = doc(collection(db, col(kind), id, 'topics'));
+      await setDoc(ref, { title: unit.title, order: unit.number, wordCount: 0, createdAt: serverTimestamp() });
+      topicId = ref.id;
+      byNum.set(unit.number, topicId);
+      stats.topicsCreated++;
+    }
+    const wordsCol = collection(db, col(kind), id, 'topics', topicId, 'words');
+    const existing = new Map();
+    (await getDocs(wordsCol)).docs.forEach(d => existing.set(normEn(d.data().en), d));
+    const b = writeBatch(db);
+    const base = Date.now();
+    unit.words.forEach((w, i) => {
+      const cur = existing.get(normEn(w.en));
+      if (!cur) {
+        const data = { en: w.en, uz: w.uz, example: w.example, createdAt: Timestamp.fromMillis(base + i) };
+        if (w.pos) data.pos = w.pos;
+        b.set(doc(wordsCol), data);
+        existing.set(normEn(w.en), true);
+        stats.added++;
+        return;
+      }
+      if (cur === true) { stats.skipped++; return; }
+      const old = cur.data();
+      const patch = {};
+      if (fillEmpty) {
+        if (!String(old.uz || '').trim() && w.uz) patch.uz = w.uz;
+        if (!String(old.example || '').trim() && w.example) patch.example = w.example;
+        if (!old.pos && w.pos) patch.pos = w.pos;
+      }
+      if (Object.keys(patch).length) { b.update(cur.ref, patch); stats.updated++; } else stats.skipped++;
+    });
+    b.update(doc(db, col(kind), id, 'topics', topicId), { wordCount: existing.size });
+    topicCounts.set(topicId, existing.size);
+    await b.commit();
+    done++;
+    if (onProgress) onProgress(done, parsed.units.length);
+  }
+  const direct = kind === 'book' ? 0 : (await getDocs(collection(db, col(kind), id, 'words'))).size;
+  let total = direct;
+  topicCounts.forEach(n => { total += n; });
+  await updateDoc(doc(db, col(kind), id), { wordCount: total, topicCount: topicCounts.size });
+  return stats;
 }
 
 /* Oddiy kolleksiyalar: shop, achievements, announcements */

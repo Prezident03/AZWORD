@@ -1,0 +1,3789 @@
+{
+ "format": "azword-book@1",
+ "book": {
+  "title": "4000 Essential English Words 1",
+  "level": "A1-A2"
+ },
+ "units": [
+  {
+   "number": 1,
+   "title": "Unit 1",
+   "words": [
+    {
+     "en": "afraid",
+     "uz": "qo'rqqan, cho'chigan",
+     "example": "My little sister is afraid of big dogs.",
+     "pos": "adj"
+    },
+    {
+     "en": "agree",
+     "uz": "rozi bo'lmoq, kelishmoq",
+     "example": "I agree with you about the new plan.",
+     "pos": "v"
+    },
+    {
+     "en": "angry",
+     "uz": "jahli chiqqan, g'azablangan",
+     "example": "Mom was angry when I broke the window.",
+     "pos": "adj"
+    },
+    {
+     "en": "arrive",
+     "uz": "yetib kelmoq",
+     "example": "Our train will arrive at six o'clock.",
+     "pos": "v"
+    },
+    {
+     "en": "attack",
+     "uz": "hujum qilmoq",
+     "example": "The lion attacked the young zebra.",
+     "pos": "v"
+    },
+    {
+     "en": "bottom",
+     "uz": "tag, ost, pastki qism",
+     "example": "There is a coin at the bottom of the cup.",
+     "pos": "n"
+    },
+    {
+     "en": "clever",
+     "uz": "aqlli, zukko",
+     "example": "The clever girl found the answer quickly.",
+     "pos": "adj"
+    },
+    {
+     "en": "cruel",
+     "uz": "shafqatsiz, berahm",
+     "example": "It is cruel to hit animals.",
+     "pos": "adj"
+    },
+    {
+     "en": "finally",
+     "uz": "nihoyat, oxiri",
+     "example": "After a long wait, the bus finally came.",
+     "pos": "adv"
+    },
+    {
+     "en": "hide",
+     "uz": "yashirinmoq, yashirmoq",
+     "example": "The cat likes to hide under the bed.",
+     "pos": "v"
+    },
+    {
+     "en": "hunt",
+     "uz": "ov qilmoq",
+     "example": "Wolves hunt in groups at night.",
+     "pos": "v"
+    },
+    {
+     "en": "lot",
+     "uz": "ko'p, talay (a lot of)",
+     "example": "We have a lot of homework today.",
+     "pos": "n"
+    },
+    {
+     "en": "middle",
+     "uz": "o'rta, markaz",
+     "example": "He sat in the middle of the room.",
+     "pos": "n"
+    },
+    {
+     "en": "moment",
+     "uz": "lahza, on",
+     "example": "Please wait a moment, I am coming.",
+     "pos": "n"
+    },
+    {
+     "en": "pleased",
+     "uz": "mamnun, xursand",
+     "example": "The teacher was pleased with our work.",
+     "pos": "adj"
+    },
+    {
+     "en": "promise",
+     "uz": "va'da bermoq",
+     "example": "I promise to call you tomorrow.",
+     "pos": "v"
+    },
+    {
+     "en": "reply",
+     "uz": "javob bermoq",
+     "example": "She did not reply to my message.",
+     "pos": "v"
+    },
+    {
+     "en": "safe",
+     "uz": "xavfsiz, omon",
+     "example": "The children are safe at home.",
+     "pos": "adj"
+    },
+    {
+     "en": "trick",
+     "uz": "hiyla, nayrang, fokus",
+     "example": "The fox used a trick to get the cheese.",
+     "pos": "n"
+    },
+    {
+     "en": "well",
+     "uz": "yaxshi, durust",
+     "example": "She speaks English very well.",
+     "pos": "adv"
+    }
+   ]
+  },
+  {
+   "number": 2,
+   "title": "Unit 2",
+   "words": [
+    {
+     "en": "adventure",
+     "uz": "sarguzasht",
+     "example": "Our trip to the mountains was a great adventure.",
+     "pos": "n"
+    },
+    {
+     "en": "approach",
+     "uz": "yaqinlashmoq",
+     "example": "A big dog approached us in the park.",
+     "pos": "v"
+    },
+    {
+     "en": "carefully",
+     "uz": "ehtiyotkorlik bilan, diqqat bilan",
+     "example": "Read the questions carefully before you answer.",
+     "pos": "adv"
+    },
+    {
+     "en": "chemical",
+     "uz": "kimyoviy modda",
+     "example": "Do not touch that chemical with your hands.",
+     "pos": "n"
+    },
+    {
+     "en": "create",
+     "uz": "yaratmoq, barpo etmoq",
+     "example": "The children created a picture together.",
+     "pos": "v"
+    },
+    {
+     "en": "evil",
+     "uz": "yovuz, yomon",
+     "example": "The evil king took all the people's food.",
+     "pos": "adj"
+    },
+    {
+     "en": "experiment",
+     "uz": "tajriba, sinov",
+     "example": "We did a fun experiment in science class.",
+     "pos": "n"
+    },
+    {
+     "en": "kill",
+     "uz": "o'ldirmoq",
+     "example": "Too much sun can kill the flowers.",
+     "pos": "v"
+    },
+    {
+     "en": "laboratory",
+     "uz": "laboratoriya",
+     "example": "The scientist works in a laboratory.",
+     "pos": "n"
+    },
+    {
+     "en": "laugh",
+     "uz": "kulgi",
+     "example": "We heard a loud laugh from the next room.",
+     "pos": "n"
+    },
+    {
+     "en": "loud",
+     "uz": "baland (ovoz), shovqinli",
+     "example": "The music at the party was very loud.",
+     "pos": "adj"
+    },
+    {
+     "en": "nervous",
+     "uz": "asabiy, hayajonlangan",
+     "example": "I feel nervous before every exam.",
+     "pos": "adj"
+    },
+    {
+     "en": "noise",
+     "uz": "shovqin",
+     "example": "What is that strange noise outside?",
+     "pos": "n"
+    },
+    {
+     "en": "project",
+     "uz": "loyiha",
+     "example": "Our class project is about the sea.",
+     "pos": "n"
+    },
+    {
+     "en": "scare",
+     "uz": "qo'rqitmoq",
+     "example": "The thunder scared the baby.",
+     "pos": "v"
+    },
+    {
+     "en": "secret",
+     "uz": "sir",
+     "example": "Can you keep a secret?",
+     "pos": "n"
+    },
+    {
+     "en": "shout",
+     "uz": "baqirmoq, qichqirmoq",
+     "example": "Don't shout, I can hear you.",
+     "pos": "v"
+    },
+    {
+     "en": "smell",
+     "uz": "hidlamoq, hidi kelmoq",
+     "example": "The bread smells wonderful.",
+     "pos": "v"
+    },
+    {
+     "en": "terrible",
+     "uz": "dahshatli, juda yomon",
+     "example": "The weather was terrible yesterday.",
+     "pos": "adj"
+    },
+    {
+     "en": "worse",
+     "uz": "yomonroq",
+     "example": "My cold is worse today than yesterday.",
+     "pos": "adj"
+    }
+   ]
+  },
+  {
+   "number": 3,
+   "title": "Unit 3",
+   "words": [
+    {
+     "en": "alien",
+     "uz": "o'zga sayyoralik",
+     "example": "The movie is about an alien from Mars.",
+     "pos": "n"
+    },
+    {
+     "en": "among",
+     "uz": "orasida, o'rtasida",
+     "example": "The house stands among tall trees.",
+     "pos": "prep"
+    },
+    {
+     "en": "chart",
+     "uz": "jadval, diagramma",
+     "example": "The chart shows our test results.",
+     "pos": "n"
+    },
+    {
+     "en": "cloud",
+     "uz": "bulut",
+     "example": "A dark cloud covered the sun.",
+     "pos": "n"
+    },
+    {
+     "en": "comprehend",
+     "uz": "tushunmoq, anglamoq",
+     "example": "I could not comprehend the long text.",
+     "pos": "v"
+    },
+    {
+     "en": "describe",
+     "uz": "tasvirlamoq, ta'riflamoq",
+     "example": "Can you describe your new teacher?",
+     "pos": "v"
+    },
+    {
+     "en": "ever",
+     "uz": "hech qachon, biror marta",
+     "example": "Have you ever seen the ocean?",
+     "pos": "adv"
+    },
+    {
+     "en": "fail",
+     "uz": "muvaffaqiyatsizlikka uchramoq, yiqilmoq (imtihondan)",
+     "example": "He failed the test because he didn't study.",
+     "pos": "v"
+    },
+    {
+     "en": "friendly",
+     "uz": "do'stona, xushmuomala",
+     "example": "Our neighbors are very friendly.",
+     "pos": "adj"
+    },
+    {
+     "en": "grade",
+     "uz": "baho; sinf",
+     "example": "She got a good grade in math.",
+     "pos": "n"
+    },
+    {
+     "en": "instead",
+     "uz": "o'rniga",
+     "example": "Let's drink tea instead of coffee.",
+     "pos": "adv"
+    },
+    {
+     "en": "library",
+     "uz": "kutubxona",
+     "example": "I borrowed two books from the library.",
+     "pos": "n"
+    },
+    {
+     "en": "planet",
+     "uz": "sayyora",
+     "example": "Earth is the planet we live on.",
+     "pos": "n"
+    },
+    {
+     "en": "report",
+     "uz": "hisobot, ma'ruza",
+     "example": "I wrote a report about my summer trip.",
+     "pos": "n"
+    },
+    {
+     "en": "several",
+     "uz": "bir nechta",
+     "example": "I have read this book several times.",
+     "pos": "adj"
+    },
+    {
+     "en": "solve",
+     "uz": "hal qilmoq, yechmoq",
+     "example": "Can you solve this math problem?",
+     "pos": "v"
+    },
+    {
+     "en": "suddenly",
+     "uz": "to'satdan, birdan",
+     "example": "Suddenly, the lights went out.",
+     "pos": "adv"
+    },
+    {
+     "en": "suppose",
+     "uz": "taxmin qilmoq, deb o'ylamoq",
+     "example": "I suppose he is still at work.",
+     "pos": "v"
+    },
+    {
+     "en": "universe",
+     "uz": "olam, koinot",
+     "example": "There are billions of stars in the universe.",
+     "pos": "n"
+    },
+    {
+     "en": "view",
+     "uz": "ko'rmoq, tomosha qilmoq",
+     "example": "Many people came to view the paintings.",
+     "pos": "v"
+    }
+   ]
+  },
+  {
+   "number": 4,
+   "title": "Unit 4",
+   "words": [
+    {
+     "en": "appropriate",
+     "uz": "mos, munosib",
+     "example": "Jeans are not appropriate for the wedding.",
+     "pos": "adj"
+    },
+    {
+     "en": "avoid",
+     "uz": "chetlab o'tmoq, qochmoq",
+     "example": "Try to avoid sweet drinks.",
+     "pos": "v"
+    },
+    {
+     "en": "behave",
+     "uz": "o'zini tutmoq",
+     "example": "The children behaved well at the museum.",
+     "pos": "v"
+    },
+    {
+     "en": "calm",
+     "uz": "xotirjam, sokin",
+     "example": "The sea is calm this morning.",
+     "pos": "adj"
+    },
+    {
+     "en": "concern",
+     "uz": "tashvish, xavotir",
+     "example": "Her health is our main concern.",
+     "pos": "n"
+    },
+    {
+     "en": "content",
+     "uz": "mamnun, qanoatlangan",
+     "example": "He is content with his small house.",
+     "pos": "adj"
+    },
+    {
+     "en": "expect",
+     "uz": "kutmoq (bo'lishini), umid qilmoq",
+     "example": "I expect a letter from my friend.",
+     "pos": "v"
+    },
+    {
+     "en": "frequently",
+     "uz": "tez-tez",
+     "example": "She frequently visits her grandmother.",
+     "pos": "adv"
+    },
+    {
+     "en": "habit",
+     "uz": "odat",
+     "example": "Reading before bed is a good habit.",
+     "pos": "n"
+    },
+    {
+     "en": "instruct",
+     "uz": "ko'rsatma bermoq, o'rgatmoq",
+     "example": "The coach instructed us to run faster.",
+     "pos": "v"
+    },
+    {
+     "en": "issue",
+     "uz": "masala, muammo",
+     "example": "Pollution is an important issue today.",
+     "pos": "n"
+    },
+    {
+     "en": "none",
+     "uz": "hech biri, hech kim",
+     "example": "None of my friends were at home.",
+     "pos": "pron"
+    },
+    {
+     "en": "patient",
+     "uz": "sabrli",
+     "example": "Be patient, the doctor will see you soon.",
+     "pos": "adj"
+    },
+    {
+     "en": "positive",
+     "uz": "ijobiy, ishonchli",
+     "example": "Try to keep a positive attitude.",
+     "pos": "adj"
+    },
+    {
+     "en": "punish",
+     "uz": "jazolamoq",
+     "example": "The teacher punished the boy for cheating.",
+     "pos": "v"
+    },
+    {
+     "en": "represent",
+     "uz": "vakillik qilmoq, ifodalamoq",
+     "example": "The red color on the map represents hot areas.",
+     "pos": "v"
+    },
+    {
+     "en": "shake",
+     "uz": "silkitmoq, titramoq",
+     "example": "Shake the bottle before you open it.",
+     "pos": "v"
+    },
+    {
+     "en": "spread",
+     "uz": "tarqalmoq, yoymoq",
+     "example": "The news spread quickly around the town.",
+     "pos": "v"
+    },
+    {
+     "en": "stroll",
+     "uz": "sayr qilmoq",
+     "example": "We strolled along the river after dinner.",
+     "pos": "v"
+    },
+    {
+     "en": "village",
+     "uz": "qishloq",
+     "example": "My grandparents live in a small village.",
+     "pos": "n"
+    }
+   ]
+  },
+  {
+   "number": 5,
+   "title": "Unit 5",
+   "words": [
+    {
+     "en": "aware",
+     "uz": "xabardor, bilgan",
+     "example": "Are you aware of the new rules?",
+     "pos": "adj"
+    },
+    {
+     "en": "badly",
+     "uz": "yomon, qattiq",
+     "example": "He sang badly at the concert.",
+     "pos": "adv"
+    },
+    {
+     "en": "belong",
+     "uz": "tegishli bo'lmoq",
+     "example": "This bag belongs to my brother.",
+     "pos": "v"
+    },
+    {
+     "en": "continue",
+     "uz": "davom ettirmoq",
+     "example": "Please continue reading the story.",
+     "pos": "v"
+    },
+    {
+     "en": "error",
+     "uz": "xato",
+     "example": "There is an error in your answer.",
+     "pos": "n"
+    },
+    {
+     "en": "experience",
+     "uz": "tajriba",
+     "example": "She has a lot of experience with children.",
+     "pos": "n"
+    },
+    {
+     "en": "field",
+     "uz": "dala, maydon",
+     "example": "The cows are eating grass in the field.",
+     "pos": "n"
+    },
+    {
+     "en": "hurt",
+     "uz": "og'ritmoq, shikastlamoq",
+     "example": "I hurt my leg playing football.",
+     "pos": "v"
+    },
+    {
+     "en": "judgment",
+     "uz": "fikr, mulohaza, hukm",
+     "example": "Use your judgment to choose the best answer.",
+     "pos": "n"
+    },
+    {
+     "en": "likely",
+     "uz": "ehtimol, ehtimoli katta",
+     "example": "It will likely rain this afternoon.",
+     "pos": "adv"
+    },
+    {
+     "en": "normal",
+     "uz": "oddiy, odatiy",
+     "example": "It is normal to feel tired after work.",
+     "pos": "adj"
+    },
+    {
+     "en": "rare",
+     "uz": "kamyob, noyob",
+     "example": "This is a rare bird in our country.",
+     "pos": "adj"
+    },
+    {
+     "en": "relax",
+     "uz": "dam olmoq, bo'shashmoq",
+     "example": "I like to relax on the sofa after school.",
+     "pos": "v"
+    },
+    {
+     "en": "request",
+     "uz": "so'ramoq, iltimos qilmoq",
+     "example": "He requested a glass of water.",
+     "pos": "v"
+    },
+    {
+     "en": "reside",
+     "uz": "yashamoq, istiqomat qilmoq",
+     "example": "They reside in a big city.",
+     "pos": "v"
+    },
+    {
+     "en": "result",
+     "uz": "natija",
+     "example": "The test results will be ready on Monday.",
+     "pos": "n"
+    },
+    {
+     "en": "roll",
+     "uz": "dumalamoq, dumalatmoq",
+     "example": "The ball rolled down the hill.",
+     "pos": "v"
+    },
+    {
+     "en": "since",
+     "uz": "-dan beri",
+     "example": "I have lived here since 2015.",
+     "pos": "prep"
+    },
+    {
+     "en": "visible",
+     "uz": "ko'rinadigan",
+     "example": "The moon is visible tonight.",
+     "pos": "adj"
+    },
+    {
+     "en": "wild",
+     "uz": "yovvoyi",
+     "example": "Wild animals live in the forest.",
+     "pos": "adj"
+    }
+   ]
+  },
+  {
+   "number": 6,
+   "title": "Unit 6",
+   "words": [
+    {
+     "en": "advantage",
+     "uz": "ustunlik, afzallik",
+     "example": "Being tall is an advantage in basketball.",
+     "pos": "n"
+    },
+    {
+     "en": "cause",
+     "uz": "sabab bo'lmoq, keltirib chiqarmoq",
+     "example": "The heavy rain caused a flood.",
+     "pos": "v"
+    },
+    {
+     "en": "choice",
+     "uz": "tanlov",
+     "example": "You have a choice between tea and juice.",
+     "pos": "n"
+    },
+    {
+     "en": "community",
+     "uz": "jamoa, mahalla, jamiyat",
+     "example": "Our community cleaned the park together.",
+     "pos": "n"
+    },
+    {
+     "en": "dead",
+     "uz": "o'lik, qurigan",
+     "example": "The plant is dead because nobody watered it.",
+     "pos": "adj"
+    },
+    {
+     "en": "distance",
+     "uz": "masofa",
+     "example": "The distance from my home to school is two kilometers.",
+     "pos": "n"
+    },
+    {
+     "en": "escape",
+     "uz": "qochmoq, qutulmoq",
+     "example": "The bird escaped from its cage.",
+     "pos": "v"
+    },
+    {
+     "en": "face",
+     "uz": "duch kelmoq, yuzma-yuz turmoq",
+     "example": "You must face your fears.",
+     "pos": "v"
+    },
+    {
+     "en": "follow",
+     "uz": "ergashmoq, ortidan bormoq",
+     "example": "Follow me, I will show you the way.",
+     "pos": "v"
+    },
+    {
+     "en": "fright",
+     "uz": "qo'rquv, cho'chish",
+     "example": "The loud bang gave me a fright.",
+     "pos": "n"
+    },
+    {
+     "en": "ghost",
+     "uz": "arvoh",
+     "example": "Do you believe in ghosts?",
+     "pos": "n"
+    },
+    {
+     "en": "individual",
+     "uz": "shaxs, alohida inson",
+     "example": "Every individual has the right to learn.",
+     "pos": "n"
+    },
+    {
+     "en": "pet",
+     "uz": "uy hayvoni",
+     "example": "My pet is a small white rabbit.",
+     "pos": "n"
+    },
+    {
+     "en": "reach",
+     "uz": "yetmoq, yetib bormoq",
+     "example": "I can't reach the top shelf.",
+     "pos": "v"
+    },
+    {
+     "en": "return",
+     "uz": "qaytmoq, qaytarmoq",
+     "example": "Please return the book next week.",
+     "pos": "v"
+    },
+    {
+     "en": "survive",
+     "uz": "omon qolmoq",
+     "example": "Camels can survive without water for days.",
+     "pos": "v"
+    },
+    {
+     "en": "upset",
+     "uz": "xafa, ranjigan",
+     "example": "She was upset because she lost her phone.",
+     "pos": "adj"
+    },
+    {
+     "en": "voice",
+     "uz": "ovoz",
+     "example": "He has a beautiful singing voice.",
+     "pos": "n"
+    },
+    {
+     "en": "weather",
+     "uz": "ob-havo",
+     "example": "The weather is sunny today.",
+     "pos": "n"
+    },
+    {
+     "en": "wise",
+     "uz": "dono, oqil",
+     "example": "My grandfather is a wise man.",
+     "pos": "adj"
+    }
+   ]
+  },
+  {
+   "number": 7,
+   "title": "Unit 7",
+   "words": [
+    {
+     "en": "allow",
+     "uz": "ruxsat bermoq",
+     "example": "My parents allow me to watch TV on weekends.",
+     "pos": "v"
+    },
+    {
+     "en": "announce",
+     "uz": "e'lon qilmoq",
+     "example": "The principal announced the winners.",
+     "pos": "v"
+    },
+    {
+     "en": "beside",
+     "uz": "yonida",
+     "example": "Come and sit beside me.",
+     "pos": "prep"
+    },
+    {
+     "en": "challenge",
+     "uz": "qiyin vazifa, sinov",
+     "example": "Learning a new language is a big challenge.",
+     "pos": "n"
+    },
+    {
+     "en": "claim",
+     "uz": "da'vo qilmoq, ta'kidlamoq",
+     "example": "He claims that he saw a UFO.",
+     "pos": "v"
+    },
+    {
+     "en": "condition",
+     "uz": "holat, ahvol",
+     "example": "The old car is still in good condition.",
+     "pos": "n"
+    },
+    {
+     "en": "contribute",
+     "uz": "hissa qo'shmoq",
+     "example": "Everyone contributed some money for the gift.",
+     "pos": "v"
+    },
+    {
+     "en": "difference",
+     "uz": "farq",
+     "example": "Can you see the difference between these two pictures?",
+     "pos": "n"
+    },
+    {
+     "en": "divide",
+     "uz": "bo'lmoq, taqsimlamoq",
+     "example": "Divide the cake into eight pieces.",
+     "pos": "v"
+    },
+    {
+     "en": "expert",
+     "uz": "mutaxassis",
+     "example": "She is an expert in computers.",
+     "pos": "n"
+    },
+    {
+     "en": "famous",
+     "uz": "mashhur",
+     "example": "He wants to be a famous singer.",
+     "pos": "adj"
+    },
+    {
+     "en": "force",
+     "uz": "kuch",
+     "example": "The force of the wind broke the tree.",
+     "pos": "n"
+    },
+    {
+     "en": "harm",
+     "uz": "zarar",
+     "example": "Too much sugar can do harm to your teeth.",
+     "pos": "n"
+    },
+    {
+     "en": "lay",
+     "uz": "qo'ymoq, yotqizmoq",
+     "example": "Lay the map on the table.",
+     "pos": "v"
+    },
+    {
+     "en": "peace",
+     "uz": "tinchlik",
+     "example": "The two countries finally made peace.",
+     "pos": "n"
+    },
+    {
+     "en": "prince",
+     "uz": "shahzoda",
+     "example": "The prince lived in a large castle.",
+     "pos": "n"
+    },
+    {
+     "en": "protect",
+     "uz": "himoya qilmoq",
+     "example": "Sunglasses protect your eyes from the sun.",
+     "pos": "v"
+    },
+    {
+     "en": "sense",
+     "uz": "sezmoq, his qilmoq",
+     "example": "Dogs can sense when you are sad.",
+     "pos": "v"
+    },
+    {
+     "en": "sudden",
+     "uz": "kutilmagan, to'satdan bo'lgan",
+     "example": "There was a sudden change in the weather.",
+     "pos": "adj"
+    },
+    {
+     "en": "therefore",
+     "uz": "shuning uchun, demak",
+     "example": "It was raining; therefore, we stayed at home.",
+     "pos": "adv"
+    }
+   ]
+  },
+  {
+   "number": 8,
+   "title": "Unit 8",
+   "words": [
+    {
+     "en": "accept",
+     "uz": "qabul qilmoq",
+     "example": "Please accept this small gift.",
+     "pos": "v"
+    },
+    {
+     "en": "arrange",
+     "uz": "tartibga solmoq, tashkil qilmoq",
+     "example": "She arranged the books on the shelf.",
+     "pos": "v"
+    },
+    {
+     "en": "attend",
+     "uz": "qatnashmoq, borib turmoq",
+     "example": "I attend English classes twice a week.",
+     "pos": "v"
+    },
+    {
+     "en": "balance",
+     "uz": "muvozanat saqlamoq",
+     "example": "It is hard to balance on one foot.",
+     "pos": "v"
+    },
+    {
+     "en": "contrast",
+     "uz": "qarama-qarshilik, farq",
+     "example": "There is a big contrast between summer and winter here.",
+     "pos": "n"
+    },
+    {
+     "en": "encourage",
+     "uz": "ruhlantirmoq, dalda bermoq",
+     "example": "My teacher encouraged me to read more.",
+     "pos": "v"
+    },
+    {
+     "en": "familiar",
+     "uz": "tanish",
+     "example": "Your face looks familiar.",
+     "pos": "adj"
+    },
+    {
+     "en": "grab",
+     "uz": "ushlab olmoq, tutib olmoq",
+     "example": "He grabbed his coat and ran outside.",
+     "pos": "v"
+    },
+    {
+     "en": "hang",
+     "uz": "osmoq, osilib turmoq",
+     "example": "Hang your jacket on the hook.",
+     "pos": "v"
+    },
+    {
+     "en": "huge",
+     "uz": "ulkan, juda katta",
+     "example": "An elephant is a huge animal.",
+     "pos": "adj"
+    },
+    {
+     "en": "necessary",
+     "uz": "zarur, kerakli",
+     "example": "Water is necessary for life.",
+     "pos": "adj"
+    },
+    {
+     "en": "pattern",
+     "uz": "naqsh, andaza",
+     "example": "I like the flower pattern on your dress.",
+     "pos": "n"
+    },
+    {
+     "en": "propose",
+     "uz": "taklif qilmoq",
+     "example": "I propose that we meet on Friday.",
+     "pos": "v"
+    },
+    {
+     "en": "purpose",
+     "uz": "maqsad",
+     "example": "What is the purpose of your visit?",
+     "pos": "n"
+    },
+    {
+     "en": "release",
+     "uz": "qo'yib yubormoq, ozod qilmoq",
+     "example": "They released the fish back into the river.",
+     "pos": "v"
+    },
+    {
+     "en": "require",
+     "uz": "talab qilmoq, kerak bo'lmoq",
+     "example": "This job requires a lot of patience.",
+     "pos": "v"
+    },
+    {
+     "en": "single",
+     "uz": "yagona, bitta",
+     "example": "There was not a single cloud in the sky.",
+     "pos": "adj"
+    },
+    {
+     "en": "success",
+     "uz": "muvaffaqiyat",
+     "example": "Hard work is the key to success.",
+     "pos": "n"
+    },
+    {
+     "en": "tear",
+     "uz": "yirtmoq",
+     "example": "Be careful not to tear the paper.",
+     "pos": "v"
+    },
+    {
+     "en": "theory",
+     "uz": "nazariya",
+     "example": "Scientists tested the new theory.",
+     "pos": "n"
+    }
+   ]
+  },
+  {
+   "number": 9,
+   "title": "Unit 9",
+   "words": [
+    {
+     "en": "against",
+     "uz": "qarshi",
+     "example": "Our team played against a strong team.",
+     "pos": "prep"
+    },
+    {
+     "en": "beach",
+     "uz": "plyaj, sohil",
+     "example": "We built a sandcastle on the beach.",
+     "pos": "n"
+    },
+    {
+     "en": "damage",
+     "uz": "shikast yetkazmoq, buzmoq",
+     "example": "The storm damaged many houses.",
+     "pos": "v"
+    },
+    {
+     "en": "discover",
+     "uz": "kashf qilmoq, topmoq",
+     "example": "I discovered a nice cafe near my house.",
+     "pos": "v"
+    },
+    {
+     "en": "emotion",
+     "uz": "his-tuyg'u",
+     "example": "Love and anger are strong emotions.",
+     "pos": "n"
+    },
+    {
+     "en": "fix",
+     "uz": "tuzatmoq, ta'mirlamoq",
+     "example": "My father fixed my bike.",
+     "pos": "v"
+    },
+    {
+     "en": "frank",
+     "uz": "ochiq, samimiy",
+     "example": "To be frank, I don't like this movie.",
+     "pos": "adj"
+    },
+    {
+     "en": "identify",
+     "uz": "aniqlamoq, tanimoq",
+     "example": "Can you identify this bird?",
+     "pos": "v"
+    },
+    {
+     "en": "island",
+     "uz": "orol",
+     "example": "They live on a small island.",
+     "pos": "n"
+    },
+    {
+     "en": "ocean",
+     "uz": "okean",
+     "example": "The Pacific is the largest ocean.",
+     "pos": "n"
+    },
+    {
+     "en": "perhaps",
+     "uz": "balki, ehtimol",
+     "example": "Perhaps we will go to the zoo tomorrow.",
+     "pos": "adv"
+    },
+    {
+     "en": "pleasant",
+     "uz": "yoqimli, xush",
+     "example": "We had a pleasant evening with friends.",
+     "pos": "adj"
+    },
+    {
+     "en": "prevent",
+     "uz": "oldini olmoq",
+     "example": "Washing your hands prevents illness.",
+     "pos": "v"
+    },
+    {
+     "en": "rock",
+     "uz": "tosh, qoya",
+     "example": "He sat on a big rock by the river.",
+     "pos": "n"
+    },
+    {
+     "en": "save",
+     "uz": "qutqarmoq; tejamoq",
+     "example": "The firefighter saved the little girl.",
+     "pos": "v"
+    },
+    {
+     "en": "step",
+     "uz": "qadam bosmoq",
+     "example": "Please step back from the door.",
+     "pos": "v"
+    },
+    {
+     "en": "still",
+     "uz": "hali ham, hamon",
+     "example": "Are you still hungry?",
+     "pos": "adv"
+    },
+    {
+     "en": "taste",
+     "uz": "ta'm, maza",
+     "example": "This soup has a salty taste.",
+     "pos": "n"
+    },
+    {
+     "en": "throw",
+     "uz": "otmoq, uloqtirmoq",
+     "example": "Throw the ball to me!",
+     "pos": "v"
+    },
+    {
+     "en": "wave",
+     "uz": "to'lqin",
+     "example": "The waves were very high today.",
+     "pos": "n"
+    }
+   ]
+  },
+  {
+   "number": 10,
+   "title": "Unit 10",
+   "words": [
+    {
+     "en": "benefit",
+     "uz": "foyda, naf",
+     "example": "Exercise has many health benefits.",
+     "pos": "n"
+    },
+    {
+     "en": "certain",
+     "uz": "ishonchli, aniq",
+     "example": "I am certain that I locked the door.",
+     "pos": "adj"
+    },
+    {
+     "en": "chance",
+     "uz": "imkoniyat, ehtimol",
+     "example": "This is your last chance to win.",
+     "pos": "n"
+    },
+    {
+     "en": "effect",
+     "uz": "ta'sir, natija",
+     "example": "The medicine had a good effect.",
+     "pos": "n"
+    },
+    {
+     "en": "essential",
+     "uz": "juda zarur, asosiy",
+     "example": "Sleep is essential for good health.",
+     "pos": "adj"
+    },
+    {
+     "en": "far",
+     "uz": "uzoq",
+     "example": "The station is not far from here.",
+     "pos": "adj"
+    },
+    {
+     "en": "focus",
+     "uz": "diqqatni jamlamoq",
+     "example": "Turn off the TV and focus on your homework.",
+     "pos": "v"
+    },
+    {
+     "en": "function",
+     "uz": "vazifa, funksiya",
+     "example": "The function of the heart is to pump blood.",
+     "pos": "n"
+    },
+    {
+     "en": "grass",
+     "uz": "o't, maysa",
+     "example": "The children are playing on the grass.",
+     "pos": "n"
+    },
+    {
+     "en": "guard",
+     "uz": "qo'riqlamoq",
+     "example": "Two dogs guard the house at night.",
+     "pos": "v"
+    },
+    {
+     "en": "image",
+     "uz": "rasm, tasvir",
+     "example": "The image on the screen was not clear.",
+     "pos": "n"
+    },
+    {
+     "en": "immediate",
+     "uz": "zudlik bilan, darhol bo'ladigan",
+     "example": "We need an immediate answer.",
+     "pos": "adj"
+    },
+    {
+     "en": "primary",
+     "uz": "asosiy, birlamchi",
+     "example": "The primary reason I came is to see you.",
+     "pos": "adj"
+    },
+    {
+     "en": "proud",
+     "uz": "faxrlangan, mag'rur",
+     "example": "My parents are proud of me.",
+     "pos": "adj"
+    },
+    {
+     "en": "remain",
+     "uz": "qolmoq",
+     "example": "Please remain in your seats.",
+     "pos": "v"
+    },
+    {
+     "en": "rest",
+     "uz": "dam olmoq",
+     "example": "You should rest after a long walk.",
+     "pos": "v"
+    },
+    {
+     "en": "separate",
+     "uz": "alohida",
+     "example": "Keep the meat and vegetables on separate plates.",
+     "pos": "adj"
+    },
+    {
+     "en": "site",
+     "uz": "joy, hudud, maydon",
+     "example": "This is the site of the new hospital.",
+     "pos": "n"
+    },
+    {
+     "en": "tail",
+     "uz": "dum",
+     "example": "The dog is wagging its tail.",
+     "pos": "n"
+    },
+    {
+     "en": "trouble",
+     "uz": "muammo, tashvish",
+     "example": "He is in trouble because he lied.",
+     "pos": "n"
+    }
+   ]
+  },
+  {
+   "number": 11,
+   "title": "Unit 11",
+   "words": [
+    {
+     "en": "anymore",
+     "uz": "endi (boshqa) emas",
+     "example": "I don't live in that city anymore.",
+     "pos": "adv"
+    },
+    {
+     "en": "asleep",
+     "uz": "uxlab yotgan",
+     "example": "The baby is asleep in her bed.",
+     "pos": "adj"
+    },
+    {
+     "en": "berry",
+     "uz": "rezavor meva",
+     "example": "We picked berries in the forest.",
+     "pos": "n"
+    },
+    {
+     "en": "collect",
+     "uz": "yig'moq, to'plamoq",
+     "example": "My brother collects old coins.",
+     "pos": "v"
+    },
+    {
+     "en": "compete",
+     "uz": "musobaqalashmoq, raqobatlashmoq",
+     "example": "Ten runners will compete in the race.",
+     "pos": "v"
+    },
+    {
+     "en": "conversation",
+     "uz": "suhbat",
+     "example": "We had a long conversation on the phone.",
+     "pos": "n"
+    },
+    {
+     "en": "creature",
+     "uz": "maxluq, jonzot",
+     "example": "Strange creatures live at the bottom of the sea.",
+     "pos": "n"
+    },
+    {
+     "en": "decision",
+     "uz": "qaror",
+     "example": "It was a difficult decision to make.",
+     "pos": "n"
+    },
+    {
+     "en": "either",
+     "uz": "yoki (either ... or)",
+     "example": "You can have either juice or milk.",
+     "pos": "conj"
+    },
+    {
+     "en": "forest",
+     "uz": "o'rmon",
+     "example": "Many animals live in the forest.",
+     "pos": "n"
+    },
+    {
+     "en": "ground",
+     "uz": "yer, zamin",
+     "example": "The leaves fell to the ground.",
+     "pos": "n"
+    },
+    {
+     "en": "introduce",
+     "uz": "tanishtirmoq",
+     "example": "Let me introduce my friend Ali.",
+     "pos": "v"
+    },
+    {
+     "en": "marry",
+     "uz": "turmush qurmoq, uylanmoq",
+     "example": "They plan to marry next summer.",
+     "pos": "v"
+    },
+    {
+     "en": "prepare",
+     "uz": "tayyorlamoq, tayyorlanmoq",
+     "example": "Mom is preparing dinner in the kitchen.",
+     "pos": "v"
+    },
+    {
+     "en": "sail",
+     "uz": "suzmoq (kemada)",
+     "example": "We sailed across the lake.",
+     "pos": "v"
+    },
+    {
+     "en": "serious",
+     "uz": "jiddiy",
+     "example": "This is a serious problem.",
+     "pos": "adj"
+    },
+    {
+     "en": "spend",
+     "uz": "sarflamoq; o'tkazmoq (vaqt)",
+     "example": "I spend a lot of time reading.",
+     "pos": "v"
+    },
+    {
+     "en": "strange",
+     "uz": "g'alati",
+     "example": "I heard a strange sound at night.",
+     "pos": "adj"
+    },
+    {
+     "en": "truth",
+     "uz": "haqiqat, rost",
+     "example": "Always tell the truth.",
+     "pos": "n"
+    },
+    {
+     "en": "wake",
+     "uz": "uyg'onmoq, uyg'otmoq",
+     "example": "I wake up at seven every morning.",
+     "pos": "v"
+    }
+   ]
+  },
+  {
+   "number": 12,
+   "title": "Unit 12",
+   "words": [
+    {
+     "en": "alone",
+     "uz": "yolg'iz",
+     "example": "She lives alone in a small flat.",
+     "pos": "adj"
+    },
+    {
+     "en": "apartment",
+     "uz": "kvartira",
+     "example": "Our apartment is on the fifth floor.",
+     "pos": "n"
+    },
+    {
+     "en": "article",
+     "uz": "maqola",
+     "example": "I read an interesting article in the newspaper.",
+     "pos": "n"
+    },
+    {
+     "en": "artist",
+     "uz": "rassom, san'atkor",
+     "example": "The artist painted a beautiful picture.",
+     "pos": "n"
+    },
+    {
+     "en": "attitude",
+     "uz": "munosabat, nuqtai nazar",
+     "example": "He has a good attitude toward work.",
+     "pos": "n"
+    },
+    {
+     "en": "compare",
+     "uz": "taqqoslamoq",
+     "example": "Compare your answers with your partner.",
+     "pos": "v"
+    },
+    {
+     "en": "judge",
+     "uz": "baho bermoq, hukm qilmoq",
+     "example": "Don't judge people by their clothes.",
+     "pos": "v"
+    },
+    {
+     "en": "magazine",
+     "uz": "jurnal",
+     "example": "She buys a fashion magazine every month.",
+     "pos": "n"
+    },
+    {
+     "en": "material",
+     "uz": "material, xomashyo",
+     "example": "Wood is a good building material.",
+     "pos": "n"
+    },
+    {
+     "en": "meal",
+     "uz": "ovqat, taom",
+     "example": "Breakfast is the most important meal of the day.",
+     "pos": "n"
+    },
+    {
+     "en": "method",
+     "uz": "usul, metod",
+     "example": "This is a new method of teaching math.",
+     "pos": "n"
+    },
+    {
+     "en": "neighbor",
+     "uz": "qo'shni",
+     "example": "Our neighbor has three cats.",
+     "pos": "n"
+    },
+    {
+     "en": "professional",
+     "uz": "professional, kasbiy",
+     "example": "She is a professional photographer.",
+     "pos": "adj"
+    },
+    {
+     "en": "profit",
+     "uz": "foyda, daromad",
+     "example": "The shop made a big profit this year.",
+     "pos": "n"
+    },
+    {
+     "en": "quality",
+     "uz": "sifat",
+     "example": "These shoes are of high quality.",
+     "pos": "n"
+    },
+    {
+     "en": "shape",
+     "uz": "shakl",
+     "example": "The cake was in the shape of a heart.",
+     "pos": "n"
+    },
+    {
+     "en": "space",
+     "uz": "bo'sh joy; koinot",
+     "example": "There is no space for another chair.",
+     "pos": "n"
+    },
+    {
+     "en": "stair",
+     "uz": "zinapoya pog'onasi (stairs - zinapoya)",
+     "example": "He ran up the stairs.",
+     "pos": "n"
+    },
+    {
+     "en": "symbol",
+     "uz": "belgi, ramz",
+     "example": "The dove is a symbol of peace.",
+     "pos": "n"
+    },
+    {
+     "en": "thin",
+     "uz": "ingichka, ozg'in",
+     "example": "The book has thin pages.",
+     "pos": "adj"
+    }
+   ]
+  },
+  {
+   "number": 13,
+   "title": "Unit 13",
+   "words": [
+    {
+     "en": "blood",
+     "uz": "qon",
+     "example": "The nurse took a little blood from my arm.",
+     "pos": "n"
+    },
+    {
+     "en": "burn",
+     "uz": "yonmoq, kuydirmoq",
+     "example": "Be careful, the hot pan can burn you.",
+     "pos": "v"
+    },
+    {
+     "en": "cell",
+     "uz": "hujayra; kamera",
+     "example": "The human body has billions of cells.",
+     "pos": "n"
+    },
+    {
+     "en": "contain",
+     "uz": "o'z ichiga olmoq, saqlamoq",
+     "example": "This box contains old photos.",
+     "pos": "v"
+    },
+    {
+     "en": "correct",
+     "uz": "to'g'ri",
+     "example": "Your answer is correct.",
+     "pos": "adj"
+    },
+    {
+     "en": "crop",
+     "uz": "hosil, ekin",
+     "example": "Rice is the main crop in this area.",
+     "pos": "n"
+    },
+    {
+     "en": "demand",
+     "uz": "talab qilmoq",
+     "example": "The workers demanded higher pay.",
+     "pos": "v"
+    },
+    {
+     "en": "equal",
+     "uz": "teng",
+     "example": "Cut the bread into two equal parts.",
+     "pos": "adj"
+    },
+    {
+     "en": "feed",
+     "uz": "ovqatlantirmoq, boqmoq",
+     "example": "Don't forget to feed the fish.",
+     "pos": "v"
+    },
+    {
+     "en": "hole",
+     "uz": "teshik, chuqur",
+     "example": "There is a hole in my sock.",
+     "pos": "n"
+    },
+    {
+     "en": "increase",
+     "uz": "oshirmoq, ko'paymoq",
+     "example": "The number of students increased this year.",
+     "pos": "v"
+    },
+    {
+     "en": "lord",
+     "uz": "lord, xo'jayin, janob",
+     "example": "The lord lived in a big house on the hill.",
+     "pos": "n"
+    },
+    {
+     "en": "owe",
+     "uz": "qarzdor bo'lmoq",
+     "example": "I owe you ten dollars.",
+     "pos": "v"
+    },
+    {
+     "en": "position",
+     "uz": "holat, joy, lavozim",
+     "example": "Put the chair back in its position.",
+     "pos": "n"
+    },
+    {
+     "en": "raise",
+     "uz": "ko'tarmoq",
+     "example": "Raise your hand if you know the answer.",
+     "pos": "v"
+    },
+    {
+     "en": "responsible",
+     "uz": "mas'uliyatli, javobgar",
+     "example": "She is responsible for the class plants.",
+     "pos": "adj"
+    },
+    {
+     "en": "sight",
+     "uz": "ko'rish qobiliyati; manzara",
+     "example": "My grandmother has poor sight.",
+     "pos": "n"
+    },
+    {
+     "en": "spot",
+     "uz": "dog'; joy",
+     "example": "There is a spot of paint on your shirt.",
+     "pos": "n"
+    },
+    {
+     "en": "structure",
+     "uz": "tuzilish, inshoot",
+     "example": "The bridge is a strong structure.",
+     "pos": "n"
+    },
+    {
+     "en": "whole",
+     "uz": "butun, to'liq",
+     "example": "He ate the whole pizza by himself.",
+     "pos": "adj"
+    }
+   ]
+  },
+  {
+   "number": 14,
+   "title": "Unit 14",
+   "words": [
+    {
+     "en": "coach",
+     "uz": "murabbiy",
+     "example": "Our coach trains us every day.",
+     "pos": "n"
+    },
+    {
+     "en": "control",
+     "uz": "boshqarmoq, nazorat qilmoq",
+     "example": "She can control the robot with her phone.",
+     "pos": "v"
+    },
+    {
+     "en": "description",
+     "uz": "tavsif",
+     "example": "Give me a description of the man you saw.",
+     "pos": "n"
+    },
+    {
+     "en": "direct",
+     "uz": "to'g'ridan-to'g'ri",
+     "example": "Is there a direct flight to London?",
+     "pos": "adj"
+    },
+    {
+     "en": "exam",
+     "uz": "imtihon",
+     "example": "I have a math exam tomorrow.",
+     "pos": "n"
+    },
+    {
+     "en": "example",
+     "uz": "misol",
+     "example": "Can you give me an example?",
+     "pos": "n"
+    },
+    {
+     "en": "limit",
+     "uz": "chegara, cheklov",
+     "example": "The speed limit here is 60 kilometers per hour.",
+     "pos": "n"
+    },
+    {
+     "en": "local",
+     "uz": "mahalliy",
+     "example": "We buy vegetables at the local market.",
+     "pos": "adj"
+    },
+    {
+     "en": "magical",
+     "uz": "sehrli",
+     "example": "The story is about a magical horse.",
+     "pos": "adj"
+    },
+    {
+     "en": "mail",
+     "uz": "pochta, xat",
+     "example": "Did we get any mail today?",
+     "pos": "n"
+    },
+    {
+     "en": "novel",
+     "uz": "roman",
+     "example": "She is reading a long novel.",
+     "pos": "n"
+    },
+    {
+     "en": "outline",
+     "uz": "reja, qisqacha bayon",
+     "example": "Write an outline before you start the essay.",
+     "pos": "n"
+    },
+    {
+     "en": "poet",
+     "uz": "shoir",
+     "example": "Alisher Navoi was a great poet.",
+     "pos": "n"
+    },
+    {
+     "en": "print",
+     "uz": "chop etmoq",
+     "example": "Can you print this page for me?",
+     "pos": "v"
+    },
+    {
+     "en": "scene",
+     "uz": "sahna, manzara",
+     "example": "The last scene of the film was very sad.",
+     "pos": "n"
+    },
+    {
+     "en": "sheet",
+     "uz": "varaq; choyshab",
+     "example": "Take a sheet of paper and write your name.",
+     "pos": "n"
+    },
+    {
+     "en": "silly",
+     "uz": "ahmoqona, kulgili",
+     "example": "Stop making silly faces.",
+     "pos": "adj"
+    },
+    {
+     "en": "store",
+     "uz": "do'kon",
+     "example": "I bought milk at the store.",
+     "pos": "n"
+    },
+    {
+     "en": "suffer",
+     "uz": "azob chekmoq",
+     "example": "Many people suffer from headaches.",
+     "pos": "v"
+    },
+    {
+     "en": "technology",
+     "uz": "texnologiya",
+     "example": "Modern technology makes life easier.",
+     "pos": "n"
+    }
+   ]
+  },
+  {
+   "number": 15,
+   "title": "Unit 15",
+   "words": [
+    {
+     "en": "across",
+     "uz": "bo'ylab, narigi tomonga",
+     "example": "We walked across the bridge.",
+     "pos": "prep"
+    },
+    {
+     "en": "breathe",
+     "uz": "nafas olmoq",
+     "example": "Breathe deeply and relax.",
+     "pos": "v"
+    },
+    {
+     "en": "characteristic",
+     "uz": "xususiyat, belgi",
+     "example": "Kindness is her best characteristic.",
+     "pos": "n"
+    },
+    {
+     "en": "consume",
+     "uz": "iste'mol qilmoq",
+     "example": "Big cars consume a lot of fuel.",
+     "pos": "v"
+    },
+    {
+     "en": "excite",
+     "uz": "hayajonlantirmoq",
+     "example": "The news of the trip excited the children.",
+     "pos": "v"
+    },
+    {
+     "en": "extreme",
+     "uz": "haddan tashqari, o'ta",
+     "example": "The desert has extreme heat in summer.",
+     "pos": "adj"
+    },
+    {
+     "en": "fear",
+     "uz": "qo'rquv",
+     "example": "He has a fear of high places.",
+     "pos": "n"
+    },
+    {
+     "en": "fortunate",
+     "uz": "omadli, baxtli",
+     "example": "We are fortunate to have such good friends.",
+     "pos": "adj"
+    },
+    {
+     "en": "happen",
+     "uz": "sodir bo'lmoq, yuz bermoq",
+     "example": "What happened to your arm?",
+     "pos": "v"
+    },
+    {
+     "en": "length",
+     "uz": "uzunlik",
+     "example": "What is the length of this table?",
+     "pos": "n"
+    },
+    {
+     "en": "mistake",
+     "uz": "xato",
+     "example": "I made a mistake in my homework.",
+     "pos": "n"
+    },
+    {
+     "en": "observe",
+     "uz": "kuzatmoq",
+     "example": "We observed the stars through a telescope.",
+     "pos": "v"
+    },
+    {
+     "en": "opportunity",
+     "uz": "imkoniyat",
+     "example": "This job is a great opportunity for me.",
+     "pos": "n"
+    },
+    {
+     "en": "prize",
+     "uz": "mukofot, sovrin",
+     "example": "She won first prize in the contest.",
+     "pos": "n"
+    },
+    {
+     "en": "race",
+     "uz": "poyga, musobaqa",
+     "example": "He won the race easily.",
+     "pos": "n"
+    },
+    {
+     "en": "realize",
+     "uz": "anglamoq, tushunib yetmoq",
+     "example": "I realized that I had left my keys at home.",
+     "pos": "v"
+    },
+    {
+     "en": "respond",
+     "uz": "javob bermoq, munosabat bildirmoq",
+     "example": "He did not respond to my question.",
+     "pos": "v"
+    },
+    {
+     "en": "risk",
+     "uz": "xavf, tavakkal",
+     "example": "Driving fast is a big risk.",
+     "pos": "n"
+    },
+    {
+     "en": "wonder",
+     "uz": "qiziqmoq, hayron bo'lmoq",
+     "example": "I wonder where she is now.",
+     "pos": "v"
+    },
+    {
+     "en": "yet",
+     "uz": "hali, hanuz",
+     "example": "I haven't finished my homework yet.",
+     "pos": "adv"
+    }
+   ]
+  },
+  {
+   "number": 16,
+   "title": "Unit 16",
+   "words": [
+    {
+     "en": "academy",
+     "uz": "akademiya",
+     "example": "He studies music at the academy.",
+     "pos": "n"
+    },
+    {
+     "en": "ancient",
+     "uz": "qadimiy",
+     "example": "We visited an ancient city in Egypt.",
+     "pos": "adj"
+    },
+    {
+     "en": "board",
+     "uz": "taxta, doska",
+     "example": "The teacher wrote the date on the board.",
+     "pos": "n"
+    },
+    {
+     "en": "century",
+     "uz": "asr",
+     "example": "This castle was built in the 15th century.",
+     "pos": "n"
+    },
+    {
+     "en": "clue",
+     "uz": "ishora, kalit (topishmoq uchun)",
+     "example": "The detective found an important clue.",
+     "pos": "n"
+    },
+    {
+     "en": "concert",
+     "uz": "konsert",
+     "example": "We went to a rock concert last night.",
+     "pos": "n"
+    },
+    {
+     "en": "county",
+     "uz": "okrug, tuman",
+     "example": "He is the best doctor in the county.",
+     "pos": "n"
+    },
+    {
+     "en": "dictionary",
+     "uz": "lug'at",
+     "example": "Look up the new word in the dictionary.",
+     "pos": "n"
+    },
+    {
+     "en": "exist",
+     "uz": "mavjud bo'lmoq",
+     "example": "Do you think dragons ever existed?",
+     "pos": "v"
+    },
+    {
+     "en": "flat",
+     "uz": "tekis, yassi",
+     "example": "The land here is very flat.",
+     "pos": "adj"
+    },
+    {
+     "en": "gentleman",
+     "uz": "janob, olijanob kishi",
+     "example": "The old gentleman opened the door for me.",
+     "pos": "n"
+    },
+    {
+     "en": "hidden",
+     "uz": "yashirin, yashirilgan",
+     "example": "They found a hidden room behind the wall.",
+     "pos": "adj"
+    },
+    {
+     "en": "maybe",
+     "uz": "balki",
+     "example": "Maybe it will snow tomorrow.",
+     "pos": "adv"
+    },
+    {
+     "en": "officer",
+     "uz": "ofitser, xodim (politsiya)",
+     "example": "A police officer helped us find the way.",
+     "pos": "n"
+    },
+    {
+     "en": "original",
+     "uz": "asl, birinchi; o'ziga xos",
+     "example": "This is the original painting, not a copy.",
+     "pos": "adj"
+    },
+    {
+     "en": "pound",
+     "uz": "urmoq, taqillatmoq",
+     "example": "Someone was pounding on the door.",
+     "pos": "v"
+    },
+    {
+     "en": "process",
+     "uz": "jarayon",
+     "example": "Learning a language is a long process.",
+     "pos": "n"
+    },
+    {
+     "en": "publish",
+     "uz": "nashr qilmoq",
+     "example": "The writer published her first book last year.",
+     "pos": "v"
+    },
+    {
+     "en": "theater",
+     "uz": "teatr",
+     "example": "We watched a play at the theater.",
+     "pos": "n"
+    },
+    {
+     "en": "wealth",
+     "uz": "boylik",
+     "example": "He used his wealth to help poor people.",
+     "pos": "n"
+    }
+   ]
+  },
+  {
+   "number": 17,
+   "title": "Unit 17",
+   "words": [
+    {
+     "en": "appreciate",
+     "uz": "qadrlamoq, minnatdor bo'lmoq",
+     "example": "I really appreciate your help.",
+     "pos": "v"
+    },
+    {
+     "en": "available",
+     "uz": "mavjud, bo'sh (foydalanish mumkin)",
+     "example": "Is this seat available?",
+     "pos": "adj"
+    },
+    {
+     "en": "beat",
+     "uz": "yengmoq; urmoq",
+     "example": "Our team beat them 3 to 1.",
+     "pos": "v"
+    },
+    {
+     "en": "bright",
+     "uz": "yorqin",
+     "example": "The sun is very bright today.",
+     "pos": "adj"
+    },
+    {
+     "en": "celebrate",
+     "uz": "nishonlamoq",
+     "example": "We celebrated her birthday with a big cake.",
+     "pos": "v"
+    },
+    {
+     "en": "determine",
+     "uz": "aniqlamoq",
+     "example": "The doctor will determine what is wrong.",
+     "pos": "v"
+    },
+    {
+     "en": "disappear",
+     "uz": "g'oyib bo'lmoq",
+     "example": "The sun disappeared behind the clouds.",
+     "pos": "v"
+    },
+    {
+     "en": "else",
+     "uz": "boshqa",
+     "example": "Would you like anything else?",
+     "pos": "adj"
+    },
+    {
+     "en": "fair",
+     "uz": "adolatli, halol",
+     "example": "The game was not fair.",
+     "pos": "adj"
+    },
+    {
+     "en": "flow",
+     "uz": "oqmoq",
+     "example": "The river flows into the sea.",
+     "pos": "v"
+    },
+    {
+     "en": "forward",
+     "uz": "oldinga",
+     "example": "Take one step forward.",
+     "pos": "adv"
+    },
+    {
+     "en": "hill",
+     "uz": "tepalik",
+     "example": "Our house is on top of a hill.",
+     "pos": "n"
+    },
+    {
+     "en": "level",
+     "uz": "daraja, sath",
+     "example": "She speaks English at a high level.",
+     "pos": "n"
+    },
+    {
+     "en": "lone",
+     "uz": "yolg'iz, yakka",
+     "example": "A lone tree stood in the field.",
+     "pos": "adj"
+    },
+    {
+     "en": "puddle",
+     "uz": "ko'lmak",
+     "example": "The children jumped in the puddles.",
+     "pos": "n"
+    },
+    {
+     "en": "response",
+     "uz": "javob, munosabat",
+     "example": "I am still waiting for a response to my email.",
+     "pos": "n"
+    },
+    {
+     "en": "season",
+     "uz": "fasl, mavsum",
+     "example": "Spring is my favorite season.",
+     "pos": "n"
+    },
+    {
+     "en": "solution",
+     "uz": "yechim",
+     "example": "We need to find a solution to this problem.",
+     "pos": "n"
+    },
+    {
+     "en": "waste",
+     "uz": "isrof qilmoq, behuda sarflamoq",
+     "example": "Don't waste water.",
+     "pos": "v"
+    },
+    {
+     "en": "whether",
+     "uz": "-mi yo'qmi (whether ... or not)",
+     "example": "I don't know whether he will come.",
+     "pos": "conj"
+    }
+   ]
+  },
+  {
+   "number": 18,
+   "title": "Unit 18",
+   "words": [
+    {
+     "en": "argue",
+     "uz": "bahslashmoq, tortishmoq",
+     "example": "My brothers often argue about small things.",
+     "pos": "v"
+    },
+    {
+     "en": "communicate",
+     "uz": "muloqot qilmoq",
+     "example": "We communicate by email.",
+     "pos": "v"
+    },
+    {
+     "en": "crowd",
+     "uz": "olomon, to'da",
+     "example": "A large crowd watched the game.",
+     "pos": "n"
+    },
+    {
+     "en": "depend",
+     "uz": "bog'liq bo'lmoq, ishonmoq",
+     "example": "Our plans depend on the weather.",
+     "pos": "v"
+    },
+    {
+     "en": "dish",
+     "uz": "taom; idish (likopcha)",
+     "example": "Plov is a famous Uzbek dish.",
+     "pos": "n"
+    },
+    {
+     "en": "empty",
+     "uz": "bo'sh",
+     "example": "The fridge is empty.",
+     "pos": "adj"
+    },
+    {
+     "en": "exact",
+     "uz": "aniq",
+     "example": "What is the exact time?",
+     "pos": "adj"
+    },
+    {
+     "en": "fresh",
+     "uz": "yangi, toza",
+     "example": "I bought fresh bread this morning.",
+     "pos": "adj"
+    },
+    {
+     "en": "gather",
+     "uz": "yig'moq, to'planmoq",
+     "example": "People gathered in the square.",
+     "pos": "v"
+    },
+    {
+     "en": "indicate",
+     "uz": "ko'rsatmoq, bildirmoq",
+     "example": "The sign indicates the way to the station.",
+     "pos": "v"
+    },
+    {
+     "en": "item",
+     "uz": "narsa, buyum, band",
+     "example": "There are ten items on my shopping list.",
+     "pos": "n"
+    },
+    {
+     "en": "offer",
+     "uz": "taklif qilmoq",
+     "example": "He offered me a cup of tea.",
+     "pos": "v"
+    },
+    {
+     "en": "price",
+     "uz": "narx",
+     "example": "The price of this phone is too high.",
+     "pos": "n"
+    },
+    {
+     "en": "product",
+     "uz": "mahsulot",
+     "example": "This shop sells only local products.",
+     "pos": "n"
+    },
+    {
+     "en": "property",
+     "uz": "mulk",
+     "example": "This land is private property.",
+     "pos": "n"
+    },
+    {
+     "en": "purchase",
+     "uz": "sotib olmoq, xarid qilmoq",
+     "example": "You can purchase tickets online.",
+     "pos": "v"
+    },
+    {
+     "en": "recommend",
+     "uz": "tavsiya qilmoq",
+     "example": "Can you recommend a good restaurant?",
+     "pos": "v"
+    },
+    {
+     "en": "select",
+     "uz": "tanlamoq",
+     "example": "Select one answer from the list.",
+     "pos": "v"
+    },
+    {
+     "en": "tool",
+     "uz": "asbob, qurol",
+     "example": "A hammer is a useful tool.",
+     "pos": "n"
+    },
+    {
+     "en": "treat",
+     "uz": "muomala qilmoq; davolamoq",
+     "example": "Treat others the way you want to be treated.",
+     "pos": "v"
+    }
+   ]
+  },
+  {
+   "number": 19,
+   "title": "Unit 19",
+   "words": [
+    {
+     "en": "alive",
+     "uz": "tirik",
+     "example": "The fish is still alive.",
+     "pos": "adj"
+    },
+    {
+     "en": "bone",
+     "uz": "suyak",
+     "example": "The dog is chewing a bone.",
+     "pos": "n"
+    },
+    {
+     "en": "bother",
+     "uz": "bezovta qilmoq",
+     "example": "Please don't bother me while I am working.",
+     "pos": "v"
+    },
+    {
+     "en": "captain",
+     "uz": "kapitan",
+     "example": "The captain is the leader of the team.",
+     "pos": "n"
+    },
+    {
+     "en": "conclusion",
+     "uz": "xulosa",
+     "example": "What is your conclusion?",
+     "pos": "n"
+    },
+    {
+     "en": "doubt",
+     "uz": "shubha",
+     "example": "There is no doubt that she will win.",
+     "pos": "n"
+    },
+    {
+     "en": "explore",
+     "uz": "o'rganmoq, kashf qilib yurmoq",
+     "example": "We explored the old town on foot.",
+     "pos": "v"
+    },
+    {
+     "en": "foreign",
+     "uz": "chet ellik, xorijiy",
+     "example": "Do you speak any foreign languages?",
+     "pos": "adj"
+    },
+    {
+     "en": "glad",
+     "uz": "xursand, mamnun",
+     "example": "I am glad to see you.",
+     "pos": "adj"
+    },
+    {
+     "en": "however",
+     "uz": "biroq, ammo",
+     "example": "It was cold; however, we went swimming.",
+     "pos": "adv"
+    },
+    {
+     "en": "injustice",
+     "uz": "adolatsizlik",
+     "example": "They fought against injustice.",
+     "pos": "n"
+    },
+    {
+     "en": "international",
+     "uz": "xalqaro",
+     "example": "This is an international school.",
+     "pos": "adj"
+    },
+    {
+     "en": "lawyer",
+     "uz": "advokat, huquqshunos",
+     "example": "My aunt works as a lawyer.",
+     "pos": "n"
+    },
+    {
+     "en": "mention",
+     "uz": "eslatib o'tmoq, tilga olmoq",
+     "example": "He didn't mention his new job.",
+     "pos": "v"
+    },
+    {
+     "en": "policy",
+     "uz": "siyosat, qoida",
+     "example": "The school has a no-phone policy.",
+     "pos": "n"
+    },
+    {
+     "en": "social",
+     "uz": "ijtimoiy",
+     "example": "Humans are social animals.",
+     "pos": "adj"
+    },
+    {
+     "en": "speech",
+     "uz": "nutq",
+     "example": "The president gave a long speech.",
+     "pos": "n"
+    },
+    {
+     "en": "staff",
+     "uz": "xodimlar, shtat",
+     "example": "The hotel staff were very kind.",
+     "pos": "n"
+    },
+    {
+     "en": "toward",
+     "uz": "tomon, sari",
+     "example": "The dog ran toward me.",
+     "pos": "prep"
+    },
+    {
+     "en": "wood",
+     "uz": "yog'och",
+     "example": "The table is made of wood.",
+     "pos": "n"
+    }
+   ]
+  },
+  {
+   "number": 20,
+   "title": "Unit 20",
+   "words": [
+    {
+     "en": "achieve",
+     "uz": "erishmoq",
+     "example": "She worked hard to achieve her dream.",
+     "pos": "v"
+    },
+    {
+     "en": "advise",
+     "uz": "maslahat bermoq",
+     "example": "The doctor advised me to rest.",
+     "pos": "v"
+    },
+    {
+     "en": "already",
+     "uz": "allaqachon",
+     "example": "I have already eaten lunch.",
+     "pos": "adv"
+    },
+    {
+     "en": "basic",
+     "uz": "asosiy, oddiy",
+     "example": "You need basic computer skills for this job.",
+     "pos": "adj"
+    },
+    {
+     "en": "bit",
+     "uz": "bir oz, bo'lakcha",
+     "example": "Can I have a bit of cake?",
+     "pos": "n"
+    },
+    {
+     "en": "consider",
+     "uz": "o'ylab ko'rmoq, hisobga olmoq",
+     "example": "Please consider my idea.",
+     "pos": "v"
+    },
+    {
+     "en": "destroy",
+     "uz": "vayron qilmoq, yo'q qilmoq",
+     "example": "The fire destroyed the old building.",
+     "pos": "v"
+    },
+    {
+     "en": "entertain",
+     "uz": "ko'ngil ochmoq",
+     "example": "The clown entertained the children.",
+     "pos": "v"
+    },
+    {
+     "en": "extra",
+     "uz": "qo'shimcha",
+     "example": "Bring an extra pair of socks.",
+     "pos": "adj"
+    },
+    {
+     "en": "goal",
+     "uz": "maqsad; gol",
+     "example": "My goal is to learn English this year.",
+     "pos": "n"
+    },
+    {
+     "en": "lie",
+     "uz": "yolg'on gapirmoq",
+     "example": "Never lie to your parents.",
+     "pos": "v"
+    },
+    {
+     "en": "meat",
+     "uz": "go'sht",
+     "example": "I don't eat red meat.",
+     "pos": "n"
+    },
+    {
+     "en": "opinion",
+     "uz": "fikr",
+     "example": "What is your opinion about this book?",
+     "pos": "n"
+    },
+    {
+     "en": "real",
+     "uz": "haqiqiy",
+     "example": "Is that a real diamond?",
+     "pos": "adj"
+    },
+    {
+     "en": "reflect",
+     "uz": "aks ettirmoq",
+     "example": "The lake reflects the mountains.",
+     "pos": "v"
+    },
+    {
+     "en": "regard",
+     "uz": "hisoblamoq, deb qaramoq",
+     "example": "I regard him as my best friend.",
+     "pos": "v"
+    },
+    {
+     "en": "serve",
+     "uz": "xizmat qilmoq; tortmoq (ovqat)",
+     "example": "The waiter served our food quickly.",
+     "pos": "v"
+    },
+    {
+     "en": "vegetable",
+     "uz": "sabzavot",
+     "example": "Eat more fruit and vegetables.",
+     "pos": "n"
+    },
+    {
+     "en": "war",
+     "uz": "urush",
+     "example": "Many people lost their homes in the war.",
+     "pos": "n"
+    },
+    {
+     "en": "worth",
+     "uz": "arziydigan, qiymatga ega",
+     "example": "This old book is worth a lot of money.",
+     "pos": "adj"
+    }
+   ]
+  },
+  {
+   "number": 21,
+   "title": "Unit 21",
+   "words": [
+    {
+     "en": "appear",
+     "uz": "paydo bo'lmoq, ko'rinmoq",
+     "example": "A rainbow appeared after the rain.",
+     "pos": "v"
+    },
+    {
+     "en": "base",
+     "uz": "asos, poydevor",
+     "example": "The base of the lamp is made of metal.",
+     "pos": "n"
+    },
+    {
+     "en": "brain",
+     "uz": "miya",
+     "example": "The brain controls the whole body.",
+     "pos": "n"
+    },
+    {
+     "en": "career",
+     "uz": "kasb, martaba",
+     "example": "She wants a career in medicine.",
+     "pos": "n"
+    },
+    {
+     "en": "clerk",
+     "uz": "kotib, xizmatchi (do'kon, idora)",
+     "example": "The clerk helped me find the right size.",
+     "pos": "n"
+    },
+    {
+     "en": "effort",
+     "uz": "harakat, kuch, urinish",
+     "example": "Learning English takes a lot of effort.",
+     "pos": "n"
+    },
+    {
+     "en": "enter",
+     "uz": "kirmoq",
+     "example": "Please knock before you enter the room.",
+     "pos": "v"
+    },
+    {
+     "en": "excellent",
+     "uz": "a'lo, ajoyib",
+     "example": "You did an excellent job!",
+     "pos": "adj"
+    },
+    {
+     "en": "hero",
+     "uz": "qahramon",
+     "example": "The firefighter was a real hero.",
+     "pos": "n"
+    },
+    {
+     "en": "hurry",
+     "uz": "shoshilmoq",
+     "example": "Hurry up, or we will miss the bus.",
+     "pos": "v"
+    },
+    {
+     "en": "inform",
+     "uz": "xabar bermoq",
+     "example": "Please inform me if you can't come.",
+     "pos": "v"
+    },
+    {
+     "en": "later",
+     "uz": "keyinroq",
+     "example": "I will call you later.",
+     "pos": "adv"
+    },
+    {
+     "en": "leave",
+     "uz": "ketmoq, tark etmoq",
+     "example": "What time do you leave for work?",
+     "pos": "v"
+    },
+    {
+     "en": "locate",
+     "uz": "joylashuvini topmoq",
+     "example": "Can you locate our city on the map?",
+     "pos": "v"
+    },
+    {
+     "en": "nurse",
+     "uz": "hamshira",
+     "example": "The nurse gave me some medicine.",
+     "pos": "n"
+    },
+    {
+     "en": "operation",
+     "uz": "operatsiya, jarrohlik",
+     "example": "He needs an operation on his knee.",
+     "pos": "n"
+    },
+    {
+     "en": "pain",
+     "uz": "og'riq",
+     "example": "I have a pain in my back.",
+     "pos": "n"
+    },
+    {
+     "en": "refuse",
+     "uz": "rad etmoq",
+     "example": "He refused to answer the question.",
+     "pos": "v"
+    },
+    {
+     "en": "though",
+     "uz": "garchi, -sa ham",
+     "example": "Though it was late, we kept working.",
+     "pos": "conj"
+    },
+    {
+     "en": "various",
+     "uz": "turli, har xil",
+     "example": "The shop sells various kinds of tea.",
+     "pos": "adj"
+    }
+   ]
+  },
+  {
+   "number": 22,
+   "title": "Unit 22",
+   "words": [
+    {
+     "en": "actual",
+     "uz": "haqiqiy, aslidagi",
+     "example": "The actual price was higher than I thought.",
+     "pos": "adj"
+    },
+    {
+     "en": "amaze",
+     "uz": "hayratda qoldirmoq",
+     "example": "The magician amazed everyone.",
+     "pos": "v"
+    },
+    {
+     "en": "charge",
+     "uz": "to'lov, narx",
+     "example": "There is no charge for children under five.",
+     "pos": "n"
+    },
+    {
+     "en": "comfort",
+     "uz": "tasalli bermoq, yupatmoq",
+     "example": "She comforted her crying friend.",
+     "pos": "v"
+    },
+    {
+     "en": "contact",
+     "uz": "bog'lanmoq",
+     "example": "Contact me if you need help.",
+     "pos": "v"
+    },
+    {
+     "en": "customer",
+     "uz": "xaridor, mijoz",
+     "example": "The shop has many customers on Saturdays.",
+     "pos": "n"
+    },
+    {
+     "en": "deliver",
+     "uz": "yetkazib bermoq",
+     "example": "The post office will deliver the package tomorrow.",
+     "pos": "v"
+    },
+    {
+     "en": "earn",
+     "uz": "ishlab topmoq",
+     "example": "He earns money by teaching English.",
+     "pos": "v"
+    },
+    {
+     "en": "gate",
+     "uz": "darvoza",
+     "example": "Please close the gate behind you.",
+     "pos": "n"
+    },
+    {
+     "en": "include",
+     "uz": "o'z ichiga olmoq, kiritmoq",
+     "example": "The price includes breakfast.",
+     "pos": "v"
+    },
+    {
+     "en": "manage",
+     "uz": "boshqarmoq; uddalamoq",
+     "example": "She manages a small hotel.",
+     "pos": "v"
+    },
+    {
+     "en": "mystery",
+     "uz": "sir, jumboq",
+     "example": "How the money disappeared is still a mystery.",
+     "pos": "n"
+    },
+    {
+     "en": "occur",
+     "uz": "sodir bo'lmoq",
+     "example": "The accident occurred at night.",
+     "pos": "v"
+    },
+    {
+     "en": "opposite",
+     "uz": "qarama-qarshi tomon; teskari",
+     "example": "Hot is the opposite of cold.",
+     "pos": "n"
+    },
+    {
+     "en": "plate",
+     "uz": "tarelka, likopcha",
+     "example": "Put the cake on a plate.",
+     "pos": "n"
+    },
+    {
+     "en": "receive",
+     "uz": "olmoq, qabul qilmoq",
+     "example": "I received a letter from my uncle.",
+     "pos": "v"
+    },
+    {
+     "en": "reward",
+     "uz": "mukofot",
+     "example": "The dog got a treat as a reward.",
+     "pos": "n"
+    },
+    {
+     "en": "set",
+     "uz": "qo'ymoq, o'rnatmoq",
+     "example": "Set the glasses on the table.",
+     "pos": "v"
+    },
+    {
+     "en": "steal",
+     "uz": "o'g'irlamoq",
+     "example": "Never steal from other people.",
+     "pos": "v"
+    },
+    {
+     "en": "thief",
+     "uz": "o'g'ri",
+     "example": "The police caught the thief.",
+     "pos": "n"
+    }
+   ]
+  },
+  {
+   "number": 23,
+   "title": "Unit 23",
+   "words": [
+    {
+     "en": "advance",
+     "uz": "oldinga siljimoq, rivojlanmoq",
+     "example": "The army advanced toward the city.",
+     "pos": "v"
+    },
+    {
+     "en": "athlete",
+     "uz": "sportchi",
+     "example": "He is a famous athlete.",
+     "pos": "n"
+    },
+    {
+     "en": "average",
+     "uz": "o'rtacha",
+     "example": "The average age in our class is twelve.",
+     "pos": "adj"
+    },
+    {
+     "en": "behavior",
+     "uz": "xulq, xatti-harakat",
+     "example": "His behavior in class was very good.",
+     "pos": "n"
+    },
+    {
+     "en": "behind",
+     "uz": "orqasida",
+     "example": "The cat is hiding behind the sofa.",
+     "pos": "prep"
+    },
+    {
+     "en": "course",
+     "uz": "kurs; yo'nalish",
+     "example": "I am taking a cooking course.",
+     "pos": "n"
+    },
+    {
+     "en": "lower",
+     "uz": "pasaytirmoq, tushirmoq",
+     "example": "Please lower your voice.",
+     "pos": "v"
+    },
+    {
+     "en": "match",
+     "uz": "mos kelmoq",
+     "example": "Your shoes match your bag.",
+     "pos": "v"
+    },
+    {
+     "en": "member",
+     "uz": "a'zo",
+     "example": "He is a member of the chess club.",
+     "pos": "n"
+    },
+    {
+     "en": "mental",
+     "uz": "aqliy, ruhiy",
+     "example": "Mental health is as important as physical health.",
+     "pos": "adj"
+    },
+    {
+     "en": "passenger",
+     "uz": "yo'lovchi",
+     "example": "The bus has twenty passengers.",
+     "pos": "n"
+    },
+    {
+     "en": "personality",
+     "uz": "shaxsiyat, xarakter",
+     "example": "She has a warm personality.",
+     "pos": "n"
+    },
+    {
+     "en": "poem",
+     "uz": "she'r",
+     "example": "I wrote a poem for my mother.",
+     "pos": "n"
+    },
+    {
+     "en": "pole",
+     "uz": "ustun, xoda; qutb",
+     "example": "The flag is on top of a tall pole.",
+     "pos": "n"
+    },
+    {
+     "en": "remove",
+     "uz": "olib tashlamoq",
+     "example": "Please remove your shoes at the door.",
+     "pos": "v"
+    },
+    {
+     "en": "safety",
+     "uz": "xavfsizlik",
+     "example": "Wear a helmet for your safety.",
+     "pos": "n"
+    },
+    {
+     "en": "shoot",
+     "uz": "otmoq, o'q uzmoq",
+     "example": "He likes to shoot the ball from far away.",
+     "pos": "v"
+    },
+    {
+     "en": "sound",
+     "uz": "tuyulmoq, eshitilmoq",
+     "example": "That sounds like a good idea.",
+     "pos": "v"
+    },
+    {
+     "en": "swim",
+     "uz": "suzmoq",
+     "example": "I swim in the pool every morning.",
+     "pos": "v"
+    },
+    {
+     "en": "web",
+     "uz": "to'r (o'rgimchak to'ri); internet",
+     "example": "A spider made a web in the corner.",
+     "pos": "n"
+    }
+   ]
+  },
+  {
+   "number": 24,
+   "title": "Unit 24",
+   "words": [
+    {
+     "en": "block",
+     "uz": "blok; mavze (ko'cha bo'lagi)",
+     "example": "The bank is two blocks from here.",
+     "pos": "n"
+    },
+    {
+     "en": "cheer",
+     "uz": "olqishlamoq, qo'llab-quvvatlab baqirmoq",
+     "example": "The fans cheered for their team.",
+     "pos": "v"
+    },
+    {
+     "en": "complex",
+     "uz": "murakkab",
+     "example": "This is a complex math problem.",
+     "pos": "adj"
+    },
+    {
+     "en": "critic",
+     "uz": "tanqidchi",
+     "example": "The film critic liked the new movie.",
+     "pos": "n"
+    },
+    {
+     "en": "event",
+     "uz": "voqea, tadbir",
+     "example": "The concert was the biggest event of the year.",
+     "pos": "n"
+    },
+    {
+     "en": "exercise",
+     "uz": "mashq qilmoq",
+     "example": "I exercise for thirty minutes every day.",
+     "pos": "v"
+    },
+    {
+     "en": "fit",
+     "uz": "mos kelmoq, sig'moq",
+     "example": "These jeans don't fit me anymore.",
+     "pos": "v"
+    },
+    {
+     "en": "friendship",
+     "uz": "do'stlik",
+     "example": "Their friendship lasted many years.",
+     "pos": "n"
+    },
+    {
+     "en": "guide",
+     "uz": "yo'lboshchi, gid",
+     "example": "Our guide showed us the old city.",
+     "pos": "n"
+    },
+    {
+     "en": "lack",
+     "uz": "yetishmovchilik, kamlik",
+     "example": "He failed because of a lack of practice.",
+     "pos": "n"
+    },
+    {
+     "en": "passage",
+     "uz": "parcha (matndan); yo'lak",
+     "example": "Read the passage and answer the questions.",
+     "pos": "n"
+    },
+    {
+     "en": "perform",
+     "uz": "ijro etmoq, bajarmoq",
+     "example": "The children performed a song on stage.",
+     "pos": "v"
+    },
+    {
+     "en": "pressure",
+     "uz": "bosim",
+     "example": "She works well under pressure.",
+     "pos": "n"
+    },
+    {
+     "en": "probable",
+     "uz": "ehtimoliy",
+     "example": "Rain is probable this evening.",
+     "pos": "adj"
+    },
+    {
+     "en": "public",
+     "uz": "ommaviy, jamoat",
+     "example": "This is a public park.",
+     "pos": "adj"
+    },
+    {
+     "en": "strike",
+     "uz": "urmoq",
+     "example": "Lightning can strike tall trees.",
+     "pos": "v"
+    },
+    {
+     "en": "support",
+     "uz": "qo'llab-quvvatlamoq",
+     "example": "My family always supports me.",
+     "pos": "v"
+    },
+    {
+     "en": "task",
+     "uz": "vazifa",
+     "example": "Cleaning the kitchen is a hard task.",
+     "pos": "n"
+    },
+    {
+     "en": "term",
+     "uz": "atama; muddat",
+     "example": "What does this term mean?",
+     "pos": "n"
+    },
+    {
+     "en": "unite",
+     "uz": "birlashmoq, birlashtirmoq",
+     "example": "The people united to help the town.",
+     "pos": "v"
+    }
+   ]
+  },
+  {
+   "number": 25,
+   "title": "Unit 25",
+   "words": [
+    {
+     "en": "associate",
+     "uz": "bog'lamoq, aloqador deb bilmoq",
+     "example": "I associate summer with ice cream.",
+     "pos": "v"
+    },
+    {
+     "en": "environment",
+     "uz": "atrof-muhit",
+     "example": "We must protect the environment.",
+     "pos": "n"
+    },
+    {
+     "en": "factory",
+     "uz": "zavod, fabrika",
+     "example": "My father works in a car factory.",
+     "pos": "n"
+    },
+    {
+     "en": "feature",
+     "uz": "xususiyat, jihat",
+     "example": "This phone has many new features.",
+     "pos": "n"
+    },
+    {
+     "en": "instance",
+     "uz": "misol, holat (for instance - masalan)",
+     "example": "I love fruit, for instance apples and pears.",
+     "pos": "n"
+    },
+    {
+     "en": "involve",
+     "uz": "jalb qilmoq, o'z ichiga olmoq",
+     "example": "The job involves a lot of travel.",
+     "pos": "v"
+    },
+    {
+     "en": "medicine",
+     "uz": "dori; tibbiyot",
+     "example": "Take this medicine twice a day.",
+     "pos": "n"
+    },
+    {
+     "en": "mix",
+     "uz": "aralashma",
+     "example": "Add the cake mix to the milk.",
+     "pos": "n"
+    },
+    {
+     "en": "organize",
+     "uz": "tashkil qilmoq",
+     "example": "Who organized the party?",
+     "pos": "v"
+    },
+    {
+     "en": "period",
+     "uz": "davr, muddat",
+     "example": "He lived in Japan for a short period.",
+     "pos": "n"
+    },
+    {
+     "en": "populate",
+     "uz": "aholi yashamoq, joylashmoq",
+     "example": "Many birds populate this island.",
+     "pos": "v"
+    },
+    {
+     "en": "produce",
+     "uz": "ishlab chiqarmoq",
+     "example": "This farm produces milk and cheese.",
+     "pos": "v"
+    },
+    {
+     "en": "range",
+     "uz": "doira, diapazon, qator",
+     "example": "The shop has a wide range of shoes.",
+     "pos": "n"
+    },
+    {
+     "en": "recognize",
+     "uz": "tanimoq",
+     "example": "I didn't recognize you with short hair.",
+     "pos": "v"
+    },
+    {
+     "en": "regular",
+     "uz": "muntazam, odatiy",
+     "example": "Regular exercise is good for you.",
+     "pos": "adj"
+    },
+    {
+     "en": "sign",
+     "uz": "belgi, ishora",
+     "example": "The sign says \"No parking\".",
+     "pos": "n"
+    },
+    {
+     "en": "tip",
+     "uz": "uch, uchi; maslahat",
+     "example": "The tip of the pencil is broken.",
+     "pos": "n"
+    },
+    {
+     "en": "tradition",
+     "uz": "an'ana",
+     "example": "Eating sumalak is a Navruz tradition.",
+     "pos": "n"
+    },
+    {
+     "en": "trash",
+     "uz": "axlat",
+     "example": "Please take out the trash.",
+     "pos": "n"
+    },
+    {
+     "en": "wide",
+     "uz": "keng",
+     "example": "The river is very wide here.",
+     "pos": "adj"
+    }
+   ]
+  },
+  {
+   "number": 26,
+   "title": "Unit 26",
+   "words": [
+    {
+     "en": "advice",
+     "uz": "maslahat",
+     "example": "My teacher gave me good advice.",
+     "pos": "n"
+    },
+    {
+     "en": "along",
+     "uz": "bo'ylab",
+     "example": "We walked along the river.",
+     "pos": "prep"
+    },
+    {
+     "en": "attention",
+     "uz": "diqqat, e'tibor",
+     "example": "Pay attention to the teacher.",
+     "pos": "n"
+    },
+    {
+     "en": "attract",
+     "uz": "jalb qilmoq, o'ziga tortmoq",
+     "example": "Flowers attract bees.",
+     "pos": "v"
+    },
+    {
+     "en": "climb",
+     "uz": "tirmashib chiqmoq",
+     "example": "The boys climbed the tree.",
+     "pos": "v"
+    },
+    {
+     "en": "drop",
+     "uz": "tushirib yubormoq",
+     "example": "Don't drop the glass!",
+     "pos": "v"
+    },
+    {
+     "en": "final",
+     "uz": "yakuniy, oxirgi",
+     "example": "This is the final question.",
+     "pos": "adj"
+    },
+    {
+     "en": "further",
+     "uz": "qo'shimcha, keyingi; uzoqroq",
+     "example": "For further information, call this number.",
+     "pos": "adj"
+    },
+    {
+     "en": "imply",
+     "uz": "nazarda tutmoq, ishora qilmoq",
+     "example": "His smile implied that he was happy.",
+     "pos": "v"
+    },
+    {
+     "en": "maintain",
+     "uz": "saqlab turmoq, qo'llab turmoq",
+     "example": "It is hard to maintain an old car.",
+     "pos": "v"
+    },
+    {
+     "en": "neither",
+     "uz": "ikkalasi ham emas (neither ... nor)",
+     "example": "Neither my mother nor my father likes coffee.",
+     "pos": "adv"
+    },
+    {
+     "en": "otherwise",
+     "uz": "aks holda",
+     "example": "Hurry up, otherwise you will be late.",
+     "pos": "adv"
+    },
+    {
+     "en": "physical",
+     "uz": "jismoniy",
+     "example": "Swimming is good physical exercise.",
+     "pos": "adj"
+    },
+    {
+     "en": "prove",
+     "uz": "isbotlamoq",
+     "example": "Can you prove that you are right?",
+     "pos": "v"
+    },
+    {
+     "en": "react",
+     "uz": "munosabat bildirmoq, javob qaytarmoq",
+     "example": "How did she react to the news?",
+     "pos": "v"
+    },
+    {
+     "en": "ride",
+     "uz": "minmoq (velosiped, ot), haydamoq",
+     "example": "I ride my bike to school.",
+     "pos": "v"
+    },
+    {
+     "en": "situated",
+     "uz": "joylashgan",
+     "example": "The hotel is situated near the beach.",
+     "pos": "adj"
+    },
+    {
+     "en": "society",
+     "uz": "jamiyat",
+     "example": "Teachers play an important role in society.",
+     "pos": "n"
+    },
+    {
+     "en": "standard",
+     "uz": "standart, me'yor",
+     "example": "The food here is of a high standard.",
+     "pos": "n"
+    },
+    {
+     "en": "suggest",
+     "uz": "taklif qilmoq, maslahat bermoq",
+     "example": "I suggest we take a taxi.",
+     "pos": "v"
+    }
+   ]
+  },
+  {
+   "number": 27,
+   "title": "Unit 27",
+   "words": [
+    {
+     "en": "actually",
+     "uz": "aslida, haqiqatan",
+     "example": "I thought he was ten, but actually he is twelve.",
+     "pos": "adv"
+    },
+    {
+     "en": "bite",
+     "uz": "tishlam, luqma",
+     "example": "Can I have a bite of your apple?",
+     "pos": "n"
+    },
+    {
+     "en": "coast",
+     "uz": "qirg'oq, sohil",
+     "example": "They live on the coast.",
+     "pos": "n"
+    },
+    {
+     "en": "deal",
+     "uz": "kelishuv, bitim",
+     "example": "We made a deal to share the cake.",
+     "pos": "n"
+    },
+    {
+     "en": "desert",
+     "uz": "cho'l, sahro",
+     "example": "It rarely rains in the desert.",
+     "pos": "n"
+    },
+    {
+     "en": "earthquake",
+     "uz": "zilzila, yer qimirlashi",
+     "example": "The earthquake shook the whole city.",
+     "pos": "n"
+    },
+    {
+     "en": "effective",
+     "uz": "samarali",
+     "example": "This medicine is very effective.",
+     "pos": "adj"
+    },
+    {
+     "en": "examine",
+     "uz": "tekshirmoq, ko'zdan kechirmoq",
+     "example": "The doctor examined my throat.",
+     "pos": "v"
+    },
+    {
+     "en": "false",
+     "uz": "yolg'on, noto'g'ri",
+     "example": "Is this sentence true or false?",
+     "pos": "adj"
+    },
+    {
+     "en": "gift",
+     "uz": "sovg'a",
+     "example": "Thank you for the lovely gift.",
+     "pos": "n"
+    },
+    {
+     "en": "hunger",
+     "uz": "ochlik",
+     "example": "Many people in the world suffer from hunger.",
+     "pos": "n"
+    },
+    {
+     "en": "imagine",
+     "uz": "tasavvur qilmoq",
+     "example": "Imagine you are on a beach.",
+     "pos": "v"
+    },
+    {
+     "en": "journey",
+     "uz": "sayohat, safar",
+     "example": "The journey to Samarkand took four hours.",
+     "pos": "n"
+    },
+    {
+     "en": "puzzle",
+     "uz": "boshqotirma, jumboq",
+     "example": "I like doing puzzles on rainy days.",
+     "pos": "n"
+    },
+    {
+     "en": "quite",
+     "uz": "ancha, juda",
+     "example": "The test was quite easy.",
+     "pos": "adv"
+    },
+    {
+     "en": "rather",
+     "uz": "ancha, birmuncha; afzal (rather than)",
+     "example": "It is rather cold today.",
+     "pos": "adv"
+    },
+    {
+     "en": "specific",
+     "uz": "aniq, muayyan",
+     "example": "Can you give me a specific example?",
+     "pos": "adj"
+    },
+    {
+     "en": "tour",
+     "uz": "sayohat, ekskursiya",
+     "example": "We took a tour of the old city.",
+     "pos": "n"
+    },
+    {
+     "en": "trip",
+     "uz": "sayohat, safar",
+     "example": "We went on a school trip to the museum.",
+     "pos": "n"
+    },
+    {
+     "en": "value",
+     "uz": "qiymat, qadr",
+     "example": "The value of the house has increased.",
+     "pos": "n"
+    }
+   ]
+  },
+  {
+   "number": 28,
+   "title": "Unit 28",
+   "words": [
+    {
+     "en": "band",
+     "uz": "guruh (musiqa)",
+     "example": "My brother plays guitar in a band.",
+     "pos": "n"
+    },
+    {
+     "en": "barely",
+     "uz": "zo'rg'a, arang",
+     "example": "I could barely see in the dark.",
+     "pos": "adv"
+    },
+    {
+     "en": "boring",
+     "uz": "zerikarli",
+     "example": "The movie was long and boring.",
+     "pos": "adj"
+    },
+    {
+     "en": "cancel",
+     "uz": "bekor qilmoq",
+     "example": "The game was canceled because of rain.",
+     "pos": "v"
+    },
+    {
+     "en": "driveway",
+     "uz": "uy oldidagi yo'lak (mashina uchun)",
+     "example": "Dad parked the car in the driveway.",
+     "pos": "n"
+    },
+    {
+     "en": "garbage",
+     "uz": "axlat, chiqindi",
+     "example": "Put the garbage in the bin.",
+     "pos": "n"
+    },
+    {
+     "en": "instrument",
+     "uz": "cholg'u asbobi; asbob",
+     "example": "The piano is my favorite instrument.",
+     "pos": "n"
+    },
+    {
+     "en": "list",
+     "uz": "ro'yxat",
+     "example": "Make a list of things to buy.",
+     "pos": "n"
+    },
+    {
+     "en": "magic",
+     "uz": "sehr, sehrgarlik",
+     "example": "The children loved the magic show.",
+     "pos": "n"
+    },
+    {
+     "en": "message",
+     "uz": "xabar",
+     "example": "I sent you a message this morning.",
+     "pos": "n"
+    },
+    {
+     "en": "notice",
+     "uz": "payqamoq, sezib qolmoq",
+     "example": "Did you notice her new haircut?",
+     "pos": "v"
+    },
+    {
+     "en": "own",
+     "uz": "egalik qilmoq",
+     "example": "They own a small shop.",
+     "pos": "v"
+    },
+    {
+     "en": "predict",
+     "uz": "bashorat qilmoq",
+     "example": "Nobody can predict the future.",
+     "pos": "v"
+    },
+    {
+     "en": "professor",
+     "uz": "professor",
+     "example": "The professor teaches history at the university.",
+     "pos": "n"
+    },
+    {
+     "en": "rush",
+     "uz": "shoshilmoq, yugurib bormoq",
+     "example": "Don't rush, we have plenty of time.",
+     "pos": "v"
+    },
+    {
+     "en": "schedule",
+     "uz": "jadval, reja",
+     "example": "What is your schedule for tomorrow?",
+     "pos": "n"
+    },
+    {
+     "en": "share",
+     "uz": "bo'lishmoq, baham ko'rmoq",
+     "example": "Please share your toys with your sister.",
+     "pos": "v"
+    },
+    {
+     "en": "stage",
+     "uz": "sahna; bosqich",
+     "example": "The singer came onto the stage.",
+     "pos": "n"
+    },
+    {
+     "en": "storm",
+     "uz": "bo'ron",
+     "example": "The storm knocked down many trees.",
+     "pos": "n"
+    },
+    {
+     "en": "within",
+     "uz": "ichida, doirasida",
+     "example": "I will finish the work within an hour.",
+     "pos": "prep"
+    }
+   ]
+  },
+  {
+   "number": 29,
+   "title": "Unit 29",
+   "words": [
+    {
+     "en": "advertise",
+     "uz": "reklama qilmoq",
+     "example": "They advertise their new phone on TV.",
+     "pos": "v"
+    },
+    {
+     "en": "assign",
+     "uz": "topshirmoq, belgilamoq",
+     "example": "The teacher assigned us a lot of homework.",
+     "pos": "v"
+    },
+    {
+     "en": "audience",
+     "uz": "tomoshabinlar",
+     "example": "The audience clapped loudly.",
+     "pos": "n"
+    },
+    {
+     "en": "breakfast",
+     "uz": "nonushta",
+     "example": "I have eggs for breakfast.",
+     "pos": "n"
+    },
+    {
+     "en": "competition",
+     "uz": "musobaqa, tanlov",
+     "example": "She won the singing competition.",
+     "pos": "n"
+    },
+    {
+     "en": "cool",
+     "uz": "salqin; zo'r",
+     "example": "The evening air is cool.",
+     "pos": "adj"
+    },
+    {
+     "en": "gain",
+     "uz": "qo'lga kiritmoq, ortib bormoq",
+     "example": "He gained a lot of experience at his job.",
+     "pos": "v"
+    },
+    {
+     "en": "importance",
+     "uz": "ahamiyat",
+     "example": "Never forget the importance of family.",
+     "pos": "n"
+    },
+    {
+     "en": "knowledge",
+     "uz": "bilim",
+     "example": "Reading books increases your knowledge.",
+     "pos": "n"
+    },
+    {
+     "en": "major",
+     "uz": "asosiy, katta, muhim",
+     "example": "Traffic is a major problem in big cities.",
+     "pos": "adj"
+    },
+    {
+     "en": "mean",
+     "uz": "qo'pol, ziqna, yomon niyatli",
+     "example": "Don't be mean to your little brother.",
+     "pos": "adj"
+    },
+    {
+     "en": "prefer",
+     "uz": "afzal ko'rmoq",
+     "example": "I prefer tea to coffee.",
+     "pos": "v"
+    },
+    {
+     "en": "president",
+     "uz": "prezident",
+     "example": "The president visited our school.",
+     "pos": "n"
+    },
+    {
+     "en": "progress",
+     "uz": "rivojlanish, o'sish",
+     "example": "You are making good progress in English.",
+     "pos": "n"
+    },
+    {
+     "en": "respect",
+     "uz": "hurmat",
+     "example": "Show respect to older people.",
+     "pos": "n"
+    },
+    {
+     "en": "rich",
+     "uz": "boy",
+     "example": "He became rich after selling his company.",
+     "pos": "adj"
+    },
+    {
+     "en": "skill",
+     "uz": "mahorat, ko'nikma",
+     "example": "Typing is a useful skill.",
+     "pos": "n"
+    },
+    {
+     "en": "somehow",
+     "uz": "qandaydir yo'l bilan",
+     "example": "Somehow, he found my phone number.",
+     "pos": "adv"
+    },
+    {
+     "en": "strength",
+     "uz": "kuch, quvvat",
+     "example": "He lifted the box with all his strength.",
+     "pos": "n"
+    },
+    {
+     "en": "vote",
+     "uz": "ovoz bermoq",
+     "example": "We will vote for a new class leader.",
+     "pos": "v"
+    }
+   ]
+  },
+  {
+   "number": 30,
+   "title": "Unit 30",
+   "words": [
+    {
+     "en": "above",
+     "uz": "tepasida, yuqorisida",
+     "example": "A plane flew above the clouds.",
+     "pos": "prep"
+    },
+    {
+     "en": "ahead",
+     "uz": "oldinda, oldinga",
+     "example": "Go straight ahead and turn left.",
+     "pos": "adv"
+    },
+    {
+     "en": "amount",
+     "uz": "miqdor",
+     "example": "Add a small amount of salt.",
+     "pos": "n"
+    },
+    {
+     "en": "belief",
+     "uz": "e'tiqod, ishonch",
+     "example": "It is a common belief that black cats bring bad luck.",
+     "pos": "n"
+    },
+    {
+     "en": "center",
+     "uz": "markaz",
+     "example": "There is a fountain in the center of the park.",
+     "pos": "n"
+    },
+    {
+     "en": "common",
+     "uz": "keng tarqalgan, umumiy",
+     "example": "This is a common mistake.",
+     "pos": "adj"
+    },
+    {
+     "en": "cost",
+     "uz": "turmoq (narxi), qimmatga tushmoq",
+     "example": "How much does this jacket cost?",
+     "pos": "v"
+    },
+    {
+     "en": "demonstrate",
+     "uz": "ko'rsatib bermoq, namoyish qilmoq",
+     "example": "The teacher demonstrated how to use the machine.",
+     "pos": "v"
+    },
+    {
+     "en": "different",
+     "uz": "boshqacha, har xil",
+     "example": "We have different ideas.",
+     "pos": "adj"
+    },
+    {
+     "en": "evidence",
+     "uz": "dalil",
+     "example": "The police found evidence at the scene.",
+     "pos": "n"
+    },
+    {
+     "en": "honesty",
+     "uz": "halollik, rostgo'ylik",
+     "example": "Honesty is the best policy.",
+     "pos": "n"
+    },
+    {
+     "en": "idiom",
+     "uz": "ibora, idioma",
+     "example": "\"Piece of cake\" is an English idiom.",
+     "pos": "n"
+    },
+    {
+     "en": "independent",
+     "uz": "mustaqil",
+     "example": "She is a very independent girl.",
+     "pos": "adj"
+    },
+    {
+     "en": "inside",
+     "uz": "ichki qism",
+     "example": "The inside of the box was painted red.",
+     "pos": "n"
+    },
+    {
+     "en": "master",
+     "uz": "usta, ustoz",
+     "example": "He is a master of chess.",
+     "pos": "n"
+    },
+    {
+     "en": "memory",
+     "uz": "xotira",
+     "example": "I have a good memory for faces.",
+     "pos": "n"
+    },
+    {
+     "en": "proper",
+     "uz": "to'g'ri, munosib",
+     "example": "Wear proper shoes for running.",
+     "pos": "adj"
+    },
+    {
+     "en": "scan",
+     "uz": "ko'zdan kechirmoq; skanerlash",
+     "example": "She scanned the list for her name.",
+     "pos": "v"
+    },
+    {
+     "en": "section",
+     "uz": "bo'lim, qism",
+     "example": "The children's books are in this section.",
+     "pos": "n"
+    },
+    {
+     "en": "surface",
+     "uz": "yuza, sirt",
+     "example": "The surface of the table is smooth.",
+     "pos": "n"
+    }
+   ]
+  }
+ ]
+}
