@@ -1,7 +1,7 @@
 /* AzWord · admin uchun ma'lumot amallari */
 import {
   db, collection, doc, getDoc, getDocs, setDoc, updateDoc, addDoc, deleteDoc, query, where, orderBy, limit,
-  serverTimestamp, increment, writeBatch, getCountFromServer, Timestamp, getDocFromServer
+  serverTimestamp, increment, writeBatch, getCountFromServer, Timestamp, getDocFromServer, deleteField
 } from './firebase.js';
 import { leaderboardData } from './data.js';
 
@@ -88,8 +88,18 @@ export async function saveSettings(patch) {
   await setDoc(doc(db, 'settings', 'main'), patch, { merge: true });
 }
 export async function readSettings() {
-  const s = await getDoc(doc(db, 'settings', 'main'));
-  return s.exists() ? s.data() : {};
+  const [s, a] = await Promise.all([getDoc(doc(db, 'settings', 'main')), getDoc(doc(db, 'settings', 'admins'))]);
+  const main = s.exists() ? s.data() : {};
+  const emails = a.exists() && Array.isArray(a.data().emails) ? a.data().emails : [];
+  const legacy = Array.isArray(main.admins) ? main.admins : [];
+  return { ...main, admins: [...new Set([...emails, ...legacy])] };
+}
+/* Adminlar ro'yxati yopiq hujjatda saqlanadi (settings/main hammaga ochiq) */
+export async function saveAdmins(emails) {
+  const b = writeBatch(db);
+  b.set(doc(db, 'settings', 'admins'), { emails });
+  b.set(doc(db, 'settings', 'main'), { admins: deleteField() }, { merge: true });
+  await b.commit();
 }
 export { serverTimestamp, Timestamp };
 

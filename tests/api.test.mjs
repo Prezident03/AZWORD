@@ -132,6 +132,21 @@ test('so\'z generatori: urinish bittaga kamayadi', async () => {
   await env.withSecurityRulesDisabled(async c => { left = (await getDoc(doc(c.firestore(), 'users', u.uid))).data().aiGeneratorUses; });
   assert.equal(left, 2);
 });
+test('so\'z generatori: bir vaqtdagi so\'rovlar bitta urinishni ikki marta ishlata olmaydi', async () => {
+  const u = await signUp('t6@x.com');
+  await env.withSecurityRulesDisabled(c => setDoc(doc(c.firestore(), 'users', u.uid), { uid: u.uid, email: 't6@x.com', aiGeneratorUses: 1 }));
+  const rs = await Promise.all([1, 2, 3].map(() => call({ task: 'words', topic: 'travel', level: 'A2', count: 10 }, u.token)));
+  const ok = rs.filter(r => r.status === 200).length;
+  assert.equal(ok, 1, JSON.stringify(rs.map(r => [r.status, r.data && r.data.code])));
+  assert.ok(rs.every(r => r.status === 200 || r.status === 402 || r.status === 409));
+  let left;
+  await env.withSecurityRulesDisabled(async c => { left = (await getDoc(doc(c.firestore(), 'users', u.uid))).data().aiGeneratorUses; });
+  assert.equal(left, 0);
+});
+test('noto\'g\'ri JSON — 400', async () => {
+  const r = await call('{bad json');
+  assert.equal(r.status, 400);
+});
 test('chat', async () => {
   const u = await signUp('t5@x.com');
   const r = await call({ task: 'chat', messages: [{ role: 'user', content: 'Salom' }] }, u.token);

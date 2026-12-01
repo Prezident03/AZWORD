@@ -99,10 +99,15 @@ async function signUp(email, password = 'secret123') {
   });
   return r.json();
 }
-await signUp('abdurasul1406z@gmail.com');
+/* Admin emaili tasdiqlangan bo'lishi shart (firestore.rules: isAdmin) — emulatorda tasdiqlaymiz */
+const ownerAcc = await signUp('abdurasul1406z@gmail.com');
+await fetch(`http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/projects/${PROJECT}/accounts:update`, {
+  method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer owner' },
+  body: JSON.stringify({ localId: ownerAcc.localId, emailVerified: true })
+});
 
 /* ── Brauzer ── */
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 const problems = [];
 async function newPage(viewport = { width: 1366, height: 860 }) {
   const context = await browser.newContext({ viewport, locale: 'uz-UZ' });

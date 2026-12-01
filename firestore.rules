@@ -15,12 +15,15 @@ service cloud.firestore {
     function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
     function ownerEmail() { return 'abdurasul1406z@gmail.com'; }
     function settingsPath() { return /databases/$(database)/documents/settings/main; }
+    // Adminlar ro'yxati alohida, faqat adminlar o'qiy oladigan hujjatda (settings/admins.emails).
+    // settings/main.admins — eski joy (admin panel ochilganda avtomatik ko'chiriladi).
+    function adminsPath() { return /databases/$(database)/documents/settings/admins; }
     function isAdmin() {
-      return signedIn() && (
-        request.auth.token.get('email', '') == ownerEmail() ||
-        (request.auth.token.get('email_verified', false) == true &&
-         exists(settingsPath()) &&
-         get(settingsPath()).data.get('admins', []).hasAny([request.auth.token.get('email', '')]))
+      let email = request.auth.token.get('email', '');
+      return signedIn() && request.auth.token.get('email_verified', false) == true && (
+        email == ownerEmail() ||
+        (exists(adminsPath()) && get(adminsPath()).data.get('emails', []).hasAny([email])) ||
+        (exists(settingsPath()) && get(settingsPath()).data.get('admins', []).hasAny([email]))
       );
     }
     function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
@@ -40,8 +43,7 @@ service cloud.firestore {
       return ['displayName', 'photoBase64', 'photoThumb', 'settings', 'lastSeen', 'updatedAt', 'email', 'uid'];
     }
     // Faqat o'zgargan maydonlar tekshiriladi (eski hujjatlardagi qiymatlar to'sqinlik qilmasin)
-    function profileValid() {
-      let ch = changed();
+    function profileValid(ch) {
       return (!ch.hasAny(['displayName']) || shortString(newVal('displayName', ''), 40))
         && (!ch.hasAny(['photoBase64']) || shortString(newVal('photoBase64', ''), 90000))
         && (!ch.hasAny(['photoThumb']) || shortString(newVal('photoThumb', ''), 12000))
@@ -52,7 +54,29 @@ service cloud.firestore {
     function sessionKeys() {
       return ['stars', 'coins', 'weeklyStars', 'weekKey', 'streakDays', 'longestStreak', 'lastStudyDate',
               'todayWordsLearned', 'todayDate', 'totalWordsLearned', 'totalPerfectWords', 'wordsMastered',
-              'studyTimeMinutes', 'sessionsCount', 'lastRewardAt', 'streakFreezes'];
+              'studyTimeMinutes', 'sessionsCount', 'lastRewardAt', 'streakFreezes', 'lastSessionAt'];
+    }
+    // Ketma-ket mashg'ulotlar orasida kamida 10 soniya (hisoblagichlarni skript bilan oshirishga qarshi)
+    function sessionCooldownOk() {
+      return !('lastSessionAt' in resource.data)
+        || !(resource.data.lastSessionAt is timestamp)
+        || request.time > resource.data.lastSessionAt + duration.value(10, 's');
+    }
+    // lastStudyDate faqat oldinga siljiydi; streak faqat yangi kun bilan oshadi — u sana
+    // server vaqti bo'yicha "bugun" bo'lishi kerak (UTC-12..UTC+14 mintaqalari uchun oraliq)
+    // yoki 0 → 1 bo'lib oshadi
+    function dateIsToday(nd) {
+      let mid = timestamp.value(nd + 'T00:00:00Z');
+      return mid >= request.time - duration.value(37, 'h') && mid <= request.time + duration.value(15, 'h');
+    }
+    function streakOk() {
+      let nd = request.resource.data.get('lastStudyDate', '');
+      let od = resource.data.get('lastStudyDate', '');
+      let ns = request.resource.data.get('streakDays', 0);
+      let os = resource.data.get('streakDays', 0);
+      let osn = os is number ? os : 0;
+      return (nd == od || (nd is string && nd.size() == 10 && (!(od is string) || nd > od)))
+        && (ns <= osn || (ns == 1 && osn == 0) || (nd != od && dateIsToday(nd)));
     }
     function rewardCooldownOk() {
       return !('lastRewardAt' in resource.data)
@@ -60,24 +84,32 @@ service cloud.firestore {
         || request.time > resource.data.lastRewardAt + duration.value(45, 's');
     }
     // Mashg'ulot yakuni: o'sish chegaralangan, yulduz = yangi o'zlashtirilgan so'zlar
-    function validSession() {
-      let ch = changed();
+    function validSession(ch) {
+      let dStars = d2(ch, 'stars');
+      let dCoins = d2(ch, 'coins');
+      let dSess = d2(ch, 'sessionsCount');
+      let ns = newVal('streakDays', 0);
+      let ol = oldNum('longestStreak');
+      let sameWeek = newVal('weekKey', '') == oldVal('weekKey', '');
       return ch.hasOnly(sessionKeys().concat(profileKeys()))
-        && profileValid()
-        && between(d2(ch, 'stars'), 0, 100)
-        && between(d2(ch, 'coins'), 0, 200)
-        && d2(ch, 'wordsMastered') == d2(ch, 'stars')
-        && ((d2(ch, 'stars') == 0 && d2(ch, 'coins') == 0 && !ch.hasAny(['lastRewardAt']))
+        && profileValid(ch)
+        && between(dStars, 0, 100)
+        && between(dCoins, 0, 200)
+        && d2(ch, 'wordsMastered') == dStars
+        && ((dStars == 0 && dCoins == 0 && !ch.hasAny(['lastRewardAt']))
             || (newVal('lastRewardAt', null) == request.time && rewardCooldownOk()))
         && between(d2(ch, 'totalWordsLearned'), 0, 200)
         && between(d2(ch, 'totalPerfectWords'), 0, 200)
         && between(d2(ch, 'studyTimeMinutes'), 0, 240)
-        && between(d2(ch, 'sessionsCount'), 0, 1)
+        && between(dSess, 0, 1)
+        && (dSess == 0
+              ? !ch.hasAny(['lastSessionAt'])
+              : (newVal('lastSessionAt', null) == request.time && sessionCooldownOk()))
         && between(newVal('todayWordsLearned', 0), 0, 100000)
-        && ((newVal('weekKey', '') == oldVal('weekKey', '') && d2(ch, 'weeklyStars') == d2(ch, 'stars'))
-            || (newVal('weekKey', '') != oldVal('weekKey', '') && newVal('weeklyStars', 0) == d2(ch, 'stars')))
-        && between(newVal('streakDays', 0), 0, oldNum('streakDays') + 1)
-        && newVal('longestStreak', 0) == (newVal('streakDays', 0) > oldNum('longestStreak') ? newVal('streakDays', 0) : oldNum('longestStreak'))
+        && (sameWeek ? d2(ch, 'weeklyStars') == dStars : newVal('weeklyStars', 0) == dStars)
+        && between(ns, 0, oldNum('streakDays') + 1)
+        && streakOk()
+        && newVal('longestStreak', 0) == (ns > ol ? ns : ol)
         && between(d2(ch, 'streakFreezes'), -1, 0)
         && num(newVal('streakFreezes', 0)) >= 0;
     }
@@ -138,12 +170,13 @@ service cloud.firestore {
       let ch = changed();
       return newVal('blocked', false) == oldVal('blocked', false)
         && oldVal('blocked', false) != true
-        && (ch.hasOnly(profileKeys()) ? profileValid()
+        && (ch.hasOnly(profileKeys()) ? profileValid(ch)
+          : ch.hasAny(['sessionsCount', 'streakDays', 'totalWordsLearned']) ? validSession(ch)
           : ch.hasAny(['achievements']) ? validAchievement()
           : ch.hasOnly(['equippedItems', 'updatedAt']) ? validEquip()
           : ch.hasOnly(['aiGeneratorUses']) ? validAiUse()
           : (ch.hasAny(['coins']) && !ch.hasAny(['stars', 'sessionsCount'])) ? validPurchase()
-          : validSession());
+          : validSession(ch));
     }
     function validUserCreate(uid) {
       return request.resource.data.keys().hasOnly(profileKeys().concat(['createdAt', 'stars', 'coins', 'weeklyStars', 'blocked']))
@@ -175,9 +208,19 @@ service cloud.firestore {
         allow create: if isOwner(uid);
         allow delete: if isAdmin();
       }
+      // So'z bo'yicha o'zlashtirish belgisi: bir xil so'z boshqa bo'limda qayta yulduz bermasin
+      match /mastered/{id} {
+        allow read, create: if isOwner(uid);
+        allow read: if isAdmin();
+      }
       match /purchases/{id} {
         allow read: if isOwner(uid) || isAdmin();
-        allow create: if isOwner(uid) && request.resource.data.price is number;
+        allow create: if isOwner(uid)
+          && request.resource.data.keys().hasOnly(['itemId', 'itemName', 'icon', 'price', 'purchasedAt'])
+          && request.resource.data.price is number
+          && shortString(request.resource.data.get('itemId', ''), 120)
+          && shortString(request.resource.data.get('itemName', ''), 80)
+          && shortString(request.resource.data.get('icon', ''), 40);
         allow delete: if isAdmin();
       }
     }
@@ -243,7 +286,13 @@ service cloud.firestore {
       }
       match /topics/{topicId} {
         allow read: if canReadFolder(folderId);
-        allow write: if canWriteFolder(folderId);
+        // Oddiy foydalanuvchi: faqat ma'lum maydonlar va qisqa nom (admin — cheklovsiz)
+        allow create, update: if isAdmin() || (canWriteFolder(folderId)
+          && request.resource.data.keys().hasOnly(['title', 'description', 'emoji', 'order', 'wordCount', 'imageUrl', 'createdAt', 'updatedAt'])
+          && shortString(request.resource.data.get('title', ''), 80)
+          && shortString(request.resource.data.get('description', ''), 300)
+          && shortString(request.resource.data.get('imageUrl', ''), 500));
+        allow delete: if canWriteFolder(folderId);
         match /words/{wordId} {
           allow read: if canReadFolder(folderId);
           allow create, update: if canWriteFolder(folderId) && wordValid();
@@ -280,8 +329,11 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
     // Sozlamalar: texnik ishlar rejimini kirishdan oldin ham tekshirish uchun hammaga ochiq
+    match /settings/admins {
+      allow read, write: if isAdmin();
+    }
     match /settings/{docId} {
-      allow read: if true;
+      allow read: if docId != 'admins';
       allow write: if isAdmin();
     }
 

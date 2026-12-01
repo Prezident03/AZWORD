@@ -2,11 +2,12 @@
    Sahifalar Firestore yo'llarini bilishi shart emas — hammasi shu yerda. */
 import {
   db, collection, doc, getDoc, getDocs, getDocFromServer, setDoc, updateDoc, addDoc,
-  query, where, orderBy, limit, serverTimestamp, increment, writeBatch, runTransaction, Timestamp
+  query, where, orderBy, limit, serverTimestamp, increment, writeBatch, runTransaction, Timestamp, deleteField
 } from './firebase.js';
 import {
   dateKey, weekKey, nextStreak, computeRewards, nextBox, dueDate, sourceKey, wordStatKey,
-  REWARD_COOLDOWN_SEC, MAX_SESSION_STARS, AI_GEN_ITEM, STREAK_FREEZE_ITEM, achievementReady
+  REWARD_COOLDOWN_SEC, SESSION_COOLDOWN_SEC, MAX_SESSION_STARS, AI_GEN_ITEM, STREAK_FREEZE_ITEM, achievementReady,
+  addDays, masteredKey
 } from './game.js';
 
 export const OWNER_EMAIL = 'abdurasul1406z@gmail.com';
@@ -32,10 +33,31 @@ export async function getSettings() {
     return s.exists() ? s.data() : {};
   } catch (e) { return {}; }
 }
-export function isAdminUser(user, settings = {}) {
-  if (!user || !user.email) return false;
+/* Adminlar ro'yxati (settings/admins) — faqat adminlar o'qiy oladi; boshqalar uchun bo'sh */
+export async function getAdminEmails(user) {
+  if (!user || !user.email || !user.emailVerified) return [];
+  try {
+    const s = await getDoc(doc(db, 'settings', 'admins'));
+    return s.exists() && Array.isArray(s.data().emails) ? s.data().emails : [];
+  } catch (e) { return []; }
+}
+/* Eski joydan (hammaga ochiq settings/main.admins) yopiq settings/admins ga ko'chirish — faqat admin bajaradi */
+export async function migrateAdminList(settings = {}, adminEmails = []) {
+  if (!Array.isArray(settings.admins)) return adminEmails;
+  const emails = [...new Set([...adminEmails, ...settings.admins.filter(e => typeof e === 'string' && e)])];
+  const b = writeBatch(db);
+  b.set(doc(db, 'settings', 'admins'), { emails }, { merge: true });
+  b.update(doc(db, 'settings', 'main'), { admins: deleteField() });
+  await b.commit();
+  delete settings.admins;
+  return emails;
+}
+/* firestore.rules dagi isAdmin() bilan bir xil: email tasdiqlangan bo'lishi shart */
+export function isAdminUser(user, settings = {}, adminEmails = []) {
+  if (!user || !user.email || !user.emailVerified) return false;
   if (user.email === OWNER_EMAIL) return true;
-  return !!user.emailVerified && Array.isArray(settings.admins) && settings.admins.includes(user.email);
+  const legacy = Array.isArray(settings.admins) ? settings.admins : [];
+  return adminEmails.includes(user.email) || legacy.includes(user.email);
 }
 
 /* ── Foydalanuvchi hujjati ─────────────────────────────── */
@@ -312,13 +334,24 @@ export function saveErrorText(e) {
   return (e && e.message ? String(e.message).slice(0, 160) : "Noma'lum xato");
 }
 /* Qayta urinsa o'tishi mumkin bo'lgan xatolar — natija qurilmada saqlanib, keyin yuboriladi */
-const RETRYABLE = ['unavailable', 'deadline-exceeded', 'permission-denied', 'resource-exhausted', 'aborted', 'failed-precondition', 'internal', 'unknown', 'unauthenticated'];
+const RETRYABLE = ['session-cooldown', 'unavailable', 'deadline-exceeded', 'permission-denied', 'resource-exhausted', 'aborted', 'failed-precondition', 'internal', 'unknown', 'unauthenticated'];
 const isRetryable = (e) => navigator.onLine === false || RETRYABLE.includes(e && e.code);
 
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+/* Mashg'ulotlar orasidagi cooldown (rules) tugashini kutib saqlaydi */
+async function runSessionWithWait(uid, payload) {
+  for (let i = 0; ; i++) {
+    try { return await runSessionTx(uid, payload); }
+    catch (e) {
+      if (!(e && e.code === 'session-cooldown') || i >= 2) throw e;
+      await sleep(e.waitMs);
+    }
+  }
+}
 export async function completeSession(uid, payload) {
   let lastErr;
   for (let attempt = 0; attempt < 2; attempt++) {
-    try { return await runSessionTx(uid, payload); }
+    try { return await runSessionWithWait(uid, payload); }
     catch (e) {
       lastErr = e;
       console.error('[completeSession]', e && e.code, e);
@@ -351,15 +384,21 @@ export async function flushPending(uid) {
   const rest = [];
   let sent = 0;
   const weekAgo = Date.now() - 7 * 86400e3;
+  /* Har bir natijadan keyin navbat darhol yangilanadi — sahifa yopilsa ham
+     yuborilgan natija qayta yuborilmaydi (dublikat bo'lmaydi) */
+  const save = (i) => {
+    try { localStorage.setItem(PENDING_KEY, JSON.stringify(rest.concat(list.slice(i)))); } catch (e) { /* ignore */ }
+  };
   try {
-    for (const item of list) {
+    for (let i = 0; i < list.length; i++) {
+      const item = list[i];
       if (item.uid !== uid) { rest.push(item); continue; }
-      try { await runSessionTx(uid, item.payload); sent++; }
+      try { await runSessionWithWait(uid, item.payload); sent++; }
       catch (e) { if (isRetryable(e) && (item.at || Date.now()) > weekAgo) rest.push(item); }
+      save(i + 1);
     }
   } finally {
     flushing = false;
-    try { localStorage.setItem(PENDING_KEY, JSON.stringify(rest)); } catch (e) { /* ignore */ }
   }
   return sent;
 }
@@ -378,6 +417,7 @@ const n = (v) => (typeof v === 'number' && isFinite(v) ? v : 0);
 
 async function sessionTx(uid, payload) {
   const { src, words, results, mode = 'study' } = payload;
+  const countSession = payload.countSession !== false;
   const today = payload.dateKey || dateKey();
   const wk = payload.weekKey || weekKey();
   const minutes = Math.max(0, Math.min(240, Math.round(payload.minutes || 0)));
@@ -391,6 +431,11 @@ async function sessionTx(uid, payload) {
     const statSnaps = [];
     for (const r of statRefs) statSnaps.push(await tx.get(r));
 
+    /* Mashg'ulotlar orasidagi cooldown (firestore.rules: 10 soniya) — tugashini kutamiz */
+    const lastSession = u.lastSessionAt && u.lastSessionAt.toMillis ? u.lastSessionAt.toMillis() : 0;
+    const waitMs = lastSession + (SESSION_COOLDOWN_SEC + 2) * 1000 - Date.now();
+    if (countSession && waitMs > 0) throw Object.assign(new Error('session cooldown'), { code: 'session-cooldown', waitMs: Math.min(waitMs, 15000) });
+
     const perfectIds = list.filter(w => results[w.id] && results[w.id].mistakes.length === 0).map(w => w.id);
     const perfect = perfectIds.length;
 
@@ -398,15 +443,30 @@ async function sessionTx(uid, payload) {
     const lastReward = u.lastRewardAt && u.lastRewardAt.toMillis ? u.lastRewardAt.toMillis() : 0;
     const cooldownOk = Date.now() - lastReward > (REWARD_COOLDOWN_SEC + 5) * 1000;
     let masterIds = [];
+    const knownIds = []; // boshqa bo'limda allaqachon o'zlashtirilgan — yulduz berilmaydi
+    const masteredNew = []; // [ref, en]
     if (mode === 'study' && cooldownOk) {
-      masterIds = list.filter((w, i) => perfectIds.includes(w.id) && !(statSnaps[i].exists() && statSnaps[i].data().mastered))
-        .map(w => w.id).slice(0, MAX_SESSION_STARS);
+      const candidates = list.filter((w, i) => perfectIds.includes(w.id) && !(statSnaps[i].exists() && statSnaps[i].data().mastered));
+      const seen = new Set();
+      for (const w of candidates) {
+        const key = masteredKey(w.en);
+        if (!key) continue;
+        if (seen.has(key)) { knownIds.push(w.id); continue; }
+        seen.add(key);
+        const ref = doc(db, 'users', uid, 'mastered', key);
+        const ms = await tx.get(ref);
+        if (ms.exists()) { knownIds.push(w.id); continue; }
+        if (masterIds.length >= MAX_SESSION_STARS) continue;
+        masterIds.push(w.id);
+        masteredNew.push([ref, w]);
+      }
     }
     const rewards = computeRewards({ newlyMastered: masterIds.length, perfect: mode === 'study' && cooldownOk ? perfect : 0 });
     const gotReward = rewards.stars > 0 || rewards.coins > 0;
 
-    /* Kechikib yuborilgan (offline) natija — streak va "bugun" hisobini buzmaydi */
-    const stale = typeof u.lastStudyDate === 'string' && u.lastStudyDate > today;
+    /* Kechikib yuborilgan (offline) natija — streak va "bugun" hisobini buzmaydi.
+       Kechadan eski sana ham streakni o'zgartirmaydi (rules streakni faqat bugungi sana bilan oshiradi). */
+    const stale = (typeof u.lastStudyDate === 'string' && u.lastStudyDate > today) || today < addDays(dateKey(), -1);
     const st = stale
       ? { streakDays: n(u.streakDays), longestStreak: Math.max(n(u.longestStreak), n(u.streakDays)), usedFreeze: false }
       : nextStreak(u, today);
@@ -421,10 +481,11 @@ async function sessionTx(uid, payload) {
       totalWordsLearned: (n(u.totalWordsLearned)) + list.length,
       totalPerfectWords: (n(u.totalPerfectWords)) + perfect,
       studyTimeMinutes: (n(u.studyTimeMinutes)) + minutes,
-      sessionsCount: (n(u.sessionsCount)) + 1,
+      sessionsCount: (n(u.sessionsCount)) + (countSession ? 1 : 0),
       weekKey: stale && u.weekKey ? u.weekKey : wk,
       weeklyStars: (sameWeek || (stale && u.weekKey) ? n(u.weeklyStars) : 0) + rewards.stars
     };
+    if (countSession) upd.lastSessionAt = serverTimestamp();
     if (st.usedFreeze) upd.streakFreezes = (n(u.streakFreezes)) - 1;
     if (gotReward) {
       upd.stars = (n(u.stars)) + rewards.stars;
@@ -448,17 +509,20 @@ async function sessionTx(uid, payload) {
         correct: (prev.correct || 0) + (ok ? 1 : 0),
         wrong: (prev.wrong || 0) + (ok ? 0 : 1),
         mistakeCount: (prev.mistakeCount || 0) + (results[w.id] ? results[w.id].mistakes.length : 0),
-        mastered: !!prev.mastered || masterIds.includes(w.id),
+        mastered: !!prev.mastered || masterIds.includes(w.id) || knownIds.includes(w.id),
         lastSeen: serverTimestamp()
       };
       tx.set(statRefs[i], data);
     });
+    for (const [ref, w] of masteredNew) {
+      tx.set(ref, { en: String(w.en || '').slice(0, 120), srcKind: src.kind, srcId: src.containerId, at: serverTimestamp() });
+    }
 
     /* Mavzu/bo'lim progressi */
     const pct = list.length ? Math.round((perfect / list.length) * 100) : 0;
     const pRef = doc(db, 'users', uid, 'progress', sourceKey(src));
     if (mode === 'study') {
-      const mastered = list.filter((w, i) => (statSnaps[i].exists() && statSnaps[i].data().mastered) || masterIds.includes(w.id)).length;
+      const mastered = list.filter((w, i) => (statSnaps[i].exists() && statSnaps[i].data().mastered) || masterIds.includes(w.id) || knownIds.includes(w.id)).length;
       tx.set(pRef, {
         kind: src.kind, containerId: src.containerId, topicId: src.topicId || null, title: String(src.title || '').slice(0, 80),
         total: list.length, lastPerfect: perfect, lastPct: pct, mastered,
@@ -568,8 +632,16 @@ export async function listAnnouncements(n = 5) {
   return snapList(snap);
 }
 export async function weeklyLeaders(wk = weekKey()) {
-  const snap = await getDocs(query(collection(db, 'leaderboard'), where('weekKey', '==', wk), limit(500)));
-  return snapList(snap).filter(x => x.weeklyStars > 0).sort((a, b) => b.weeklyStars - a.weeklyStars);
+  let snap;
+  try {
+    /* Server tomonda saralanadi (firestore.indexes.json: weekKey + weeklyStars indeksi) */
+    snap = await getDocs(query(collection(db, 'leaderboard'), where('weekKey', '==', wk), orderBy('weeklyStars', 'desc'), limit(100)));
+  } catch (e) {
+    if (!(e && e.code === 'failed-precondition')) throw e;
+    /* Indeks hali yaratilmagan — eski usul */
+    snap = await getDocs(query(collection(db, 'leaderboard'), where('weekKey', '==', wk), limit(1000)));
+  }
+  return snapList(snap).filter(x => x.weeklyStars > 0).sort((a, b) => b.weeklyStars - a.weeklyStars).slice(0, 100);
 }
 export async function allTimeLeaders(n = 100) {
   const snap = await getDocs(query(collection(db, 'leaderboard'), orderBy('stars', 'desc'), limit(n)));

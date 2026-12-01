@@ -8,7 +8,7 @@ import {
 } from '../data.js';
 import {
   counts, listUsers, adminUpdateUser, saveContainer, saveTopic, recount, listCol, saveDoc, removeDoc,
-  saveSettings, readSettings, serverTimestamp, migrateUsers, leaderboardCount, checkRules } from '../admin-data.js';
+  saveSettings, saveAdmins, readSettings, serverTimestamp, migrateUsers, leaderboardCount, checkRules } from '../admin-data.js';
 import { ACH_TYPES, levelInfo, streakState } from '../game.js';
 import { icon, iconName, PICKER_ICONS } from '../icons.js';
 import {
@@ -610,11 +610,11 @@ async function settings() {
     const email = $('#adm-email').value.trim().toLowerCase();
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return toastError("Email noto'g'ri");
     if (email === OWNER_EMAIL || admins.includes(email)) return toastError('Bu email allaqachon admin');
-    try { await saveSettings({ admins: [...admins, email] }); toast("Admin qo'shildi"); route(); } catch (err) { toastError("Saqlab bo'lmadi"); }
+    try { await saveAdmins([...admins, email]); toast("Admin qo'shildi"); route(); } catch (err) { toastError("Saqlab bo'lmadi"); }
   };
   $$('[data-adm-del]').forEach(b => b.onclick = async () => {
     if (!await confirmDialog({ title: 'Adminni olib tashlash', message: b.dataset.admDel, confirmText: 'Olib tashlash', danger: true })) return;
-    try { await saveSettings({ admins: admins.filter(x => x !== b.dataset.admDel) }); route(); } catch (err) { toastError("Saqlab bo'lmadi"); }
+    try { await saveAdmins(admins.filter(x => x !== b.dataset.admDel)); route(); } catch (err) { toastError("Saqlab bo'lmadi"); }
   });
 }
 

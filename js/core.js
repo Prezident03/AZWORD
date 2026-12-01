@@ -6,7 +6,7 @@
    - PWA, oflayn banner va kutilayotgan mashg'ulotlarni sinxronlaydi */
 import { auth, onAuthStateChanged, signOut } from './firebase.js';
 import {
-  loadUserDoc, getSettings, isAdminUser, touchLastSeen, syncLeaderboard, flushPending, updateProfileDoc,
+  loadUserDoc, getSettings, getAdminEmails, migrateAdminList, isAdminUser, touchLastSeen, syncLeaderboard, flushPending, updateProfileDoc,
   listMyFolders, listBooks, listPublicFolders, countDue
 } from './data.js';
 import { levelInfo, streakState } from './game.js';
@@ -85,8 +85,9 @@ export async function initPage({ title = '', active = '', admin = false, shell =
     return new Promise(() => {});
   }
 
-  const [settings, u] = await Promise.all([getSettings(), loadUserDoc(user).catch(() => null)]);
-  const isAdmin = isAdminUser(user, settings);
+  const [settings, u, adminEmails] = await Promise.all([getSettings(), loadUserDoc(user).catch(() => null), getAdminEmails(user)]);
+  const isAdmin = isAdminUser(user, settings, adminEmails);
+  if (isAdmin && Array.isArray(settings.admins)) migrateAdminList(settings, adminEmails).catch(e => console.warn('[admins migrate]', e && e.code));
   const profile = u || { displayName: user.displayName || '', email: user.email };
 
   if (profile.blocked && !isAdmin) {

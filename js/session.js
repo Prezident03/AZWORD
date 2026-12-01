@@ -52,8 +52,9 @@ export async function loadReview(uid, n = 20) {
   }));
 }
 
-export function finishPayload({ src, words, results, startedAt, mode }) {
+export function finishPayload({ src, words, results, startedAt, mode, countSession = true }) {
   return {
+    countSession,
     src,
     words: words.map(w => ({ id: w.id, en: w.en, uz: w.uz, example: w.example || '' })),
     results,
@@ -77,7 +78,7 @@ export async function saveGrouped(uid, words, results, startedAt, mode) {
   for (const g of groups.values()) {
     const groupResults = {};
     g.words.forEach(w => { groupResults[w.id] = results[w.key || w.id] || { mistakes: [] }; });
-    const res = await completeSession(uid, finishPayload({ src: g.src, words: g.words, results: groupResults, startedAt: first ? startedAt : Date.now(), mode }));
+    const res = await completeSession(uid, finishPayload({ src: g.src, words: g.words, results: groupResults, startedAt: first ? startedAt : Date.now(), mode, countSession: first }));
     first = false;
     out.push(res);
   }
