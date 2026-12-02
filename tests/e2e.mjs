@@ -129,7 +129,10 @@ const base = `http://127.0.0.1:${PORT}/`;
 const shot = (page, name) => page.screenshot({ path: join(SHOTS, name + '.png'), fullPage: true });
 const step = async (name, fn) => {
   try { await fn(); console.log('  ✓', name); }
-  catch (e) { problems.push(`[step] ${name} :: ${e.message.split('\n')[0]}`); console.log('  ✗', name, '—', e.message.split('\n')[0]); }
+  catch (e) {
+    problems.push(`[step] ${name} :: ${e.message.split('\n')[0]}`); console.log('  ✗', name, '—', e.message.split('\n')[0]);
+    try { await page.screenshot({ path: join(SHOTS, 'fail-' + name.replace(/[^a-z0-9]+/gi, '_') + '.png') }); console.log('    url:', page.url()); } catch (e2) { /* ignore */ }
+  }
 };
 const settle = (page) => page.waitForFunction(() => !document.querySelector('.boot') || document.querySelector('.boot.done'), null, { timeout: 15000 }).then(() => page.waitForTimeout(900));
 

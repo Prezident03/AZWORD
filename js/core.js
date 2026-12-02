@@ -102,7 +102,9 @@ export async function logout() {
 }
 
 /* ── Asosiy kirish nuqtasi ─────────────────────────────── */
-export async function initPage({ title = '', active = '', admin = false, shell = true, back = null } = {}) {
+/* fresh: true — sahifa tanga, urinishlar, yutuqlar kabi aniq bo'lishi shart bo'lgan qiymatlarni ko'rsatadi,
+   shuning uchun keshdagi nusxa emas, server javobi kutiladi (internet yo'q bo'lsa — baribir keshdan) */
+export async function initPage({ title = '', active = '', admin = false, shell = true, back = null, fresh = false } = {}) {
   const user = await waitForUser();
   if (!user) {
     const next = location.pathname.split('/').pop() + location.search;
@@ -112,7 +114,7 @@ export async function initPage({ title = '', active = '', admin = false, shell =
 
   /* Qurilmada saqlangan ma'lumot bo'lsa — sahifa darhol chiziladi, server javobi fonda tekshiriladi */
   const boot = bootData(user);
-  const cached = await boot.cached;
+  const cached = fresh || admin ? null : await boot.cached;
   const first = cached || await boot.fresh;
   const { settings, u, adminEmails } = first;
   const isAdmin = isAdminUser(user, settings, adminEmails);
