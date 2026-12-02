@@ -15,7 +15,7 @@ import { aiExample, aiWords } from '../ai.js';
 
 const folderId = params().get('id');
 if (!folderId) { location.replace('folders.html'); await new Promise(() => {}); }
-const ctx = await initPage({ title: "Bo'lim", active: 'learn', back: 'folders.html' });
+const ctx = await initPage({ title: "Bo'lim", active: 'learn', back: 'folders.html', fresh: true });
 const { user, isAdmin } = ctx;
 
 let folder = null;

@@ -5,7 +5,7 @@ import { levelInfo, streakState } from '../game.js';
 import { icon, iconName, starIcon } from '../icons.js';
 import { $, html, raw, ic, setHTML, ring, animateRings, avatar, fmtNum, fmtDate, toast, toastError, withLoading, confirmDialog } from '../ui.js';
 
-const ctx = await initPage({ title: 'Profil', active: 'profile' });
+const ctx = await initPage({ title: 'Profil', active: 'profile', fresh: true });
 const { user } = ctx;
 let u = ctx.u;
 let badgeItem = null;

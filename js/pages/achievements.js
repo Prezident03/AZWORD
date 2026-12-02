@@ -5,7 +5,7 @@ import { iconName, starIcon } from '../icons.js';
 import { $, html, raw, ic, setHTML, ring, animateRings, emptyState, errorState, skeletonCards, fmtNum, toast } from '../ui.js';
 import { playSound, confetti } from '../fx.js';
 
-const ctx = await initPage({ title: 'Yutuqlar', active: 'achievements' });
+const ctx = await initPage({ title: 'Yutuqlar', active: 'achievements', fresh: true });
 const { user } = ctx;
 let u = ctx.u;
 let all = [];

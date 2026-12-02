@@ -109,6 +109,13 @@ Eski versiyada adminlar ro'yxati hammaga ochiq `settings/main.admins` maydonida 
 
 Mavjud foydalanuvchilar, kitoblar, bo'limlar, do'kon va yutuqlar o'zgarishsiz ishlaydi. Har bir foydalanuvchi keyingi kirishida reyting (`leaderboard`) hujjati avtomatik yaratiladi. Eski "rank" turidagi yutuqlar endi qo'llanmaydi — admin paneldan boshqa turga o'zgartiring.
 
+## Tezlik
+
+- Har bir sahifada `<link rel="modulepreload">` ro'yxati bor — skriptlar zanjir bo'lib emas, bir vaqtda yuklanadi. Importlar o'zgarganda yangilang: `node scripts/gen-preload.mjs`
+- Kitoblar, mavzular, so'zlar, do'kon, yutuqlar va progress avval qurilmadagi Firestore keshidan ko'rsatiladi, fonda serverdan yangilanadi (`fastDocs` — `js/data.js`).
+- Chrome'da menyu havolalari bosilishidan oldin sahifa fonda tayyorlanadi (Speculation Rules — `js/core.js`).
+- O'lchash: `FLOWS=study,perf npm run test:e2e` (mobil internet: 100 ms, 4 Mbit/s).
+
 ## Testlar
 
 ```bash

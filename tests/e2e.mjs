@@ -111,7 +111,7 @@ const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePa
 const problems = [];
 async function newPage(viewport = { width: 1366, height: 860 }, extra = {}) {
   const context = await browser.newContext({ viewport, locale: 'uz-UZ', ...extra });
-  await context.addInitScript(() => { window.__AZ_EMULATOR__ = { host: '127.0.0.1', auth: 9099, firestore: 8080 }; });
+  await context.addInitScript((persistent) => { window.__AZ_EMULATOR__ = { host: '127.0.0.1', auth: 9099, firestore: 8080, persistent }; }, process.env.E2E_PERSIST === '1');
   await context.route('https://www.gstatic.com/firebasejs/10.12.0/*', (route) => {
     const name = route.request().url().split('/').pop();
     route.fulfill({ status: 200, contentType: 'text/javascript', body: readFileSync(join(SDK_DIR, name)) });
@@ -129,7 +129,10 @@ const base = `http://127.0.0.1:${PORT}/`;
 const shot = (page, name) => page.screenshot({ path: join(SHOTS, name + '.png'), fullPage: true });
 const step = async (name, fn) => {
   try { await fn(); console.log('  ✓', name); }
-  catch (e) { problems.push(`[step] ${name} :: ${e.message.split('\n')[0]}`); console.log('  ✗', name, '—', e.message.split('\n')[0]); }
+  catch (e) {
+    problems.push(`[step] ${name} :: ${e.message.split('\n')[0]}`); console.log('  ✗', name, '—', e.message.split('\n')[0]);
+    try { await page.screenshot({ path: join(SHOTS, 'fail-' + name.replace(/[^a-z0-9]+/gi, '_') + '.png') }); console.log('    url:', page.url()); } catch (e2) { /* ignore */ }
+  }
 };
 const settle = (page) => page.waitForFunction(() => !document.querySelector('.boot') || document.querySelector('.boot.done'), null, { timeout: 15000 }).then(() => page.waitForTimeout(900));
 

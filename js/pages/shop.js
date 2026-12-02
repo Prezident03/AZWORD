@@ -5,7 +5,7 @@ import { $, html, raw, ic, setHTML, openModal, emptyState, errorState, skeletonC
 import { playSound, confetti } from '../fx.js';
 import { setAccent } from '../prefs.js';
 
-const ctx = await initPage({ title: "Do'kon", active: 'shop' });
+const ctx = await initPage({ title: "Do'kon", active: 'shop', fresh: true });
 const { user } = ctx;
 let u = ctx.u;
 let items = [];

@@ -719,3 +719,77 @@ export async function mobileAudit({ newPage, base, settle, shot }) {
   }
   writeFileSync(new URL('./screenshots/mobile-audit.json', import.meta.url), JSON.stringify(report, null, 1));
 }
+
+/* Tezlik o'lchovi: mobil internet (100ms kechikish, 4 Mbit/s) bilan sahifalar orasida o'tish.
+   Har bir sahifa uchun: HTML yuklangan → sahifa ko'rindi (boot yopildi) → asosiy ma'lumot chizildi. */
+export async function perf({ newPage, base, settle }) {
+  const { page, context } = await newPage({ width: 390, height: 844 }, { isMobile: true, hasTouch: true });
+  /* Haqiqiy brauzerdagidek doimiy (IndexedDB) kesh bilan o'lchaymiz */
+  if (process.env.PERF_PERSIST !== '0') await context.addInitScript(() => { window.__AZ_EMULATOR__.persistent = true; });
+  const cdp = await context.newCDPSession(page);
+  await page.goto(base + 'index.html');
+  await page.fill('#login-email', 'student@test.uz');
+  await page.fill('#login-password', 'secret123');
+  await page.click('#form-login button[type=submit]');
+  await page.waitForURL(/dashboard\.html/);
+  await settle(page);
+  await cdp.send('Network.enable');
+  await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 100, downloadThroughput: 4e6 / 8, uploadThroughput: 2e6 / 8 });
+  const ROUTE = [['dashboard.html', '#books .book-card'], ['book.html?id=b1', '.topic-card'], ['folders.html', '#books .book-card'], ['vocabulary.html', '#list'], ['leaderboard.html', '#list, .podium, .lb-row'], ['dashboard.html', '#books .book-card']];
+  const rows = [];
+  for (let round = 0; round < 2; round++) {
+    for (const [url, sel] of ROUTE) {
+      let reqs = 0;
+      const onReq = () => reqs++;
+      page.on('request', onReq);
+      const t0 = Date.now();
+      await page.goto(base + url, { waitUntil: 'domcontentloaded' });
+      const tDom = Date.now() - t0;
+      await page.waitForFunction(() => !document.querySelector('.boot') || document.querySelector('.boot.done'), null, { timeout: 30000 });
+      const tShell = Date.now() - t0;
+      await page.waitForSelector(sel, { timeout: 30000 }).catch(() => {});
+      const tData = Date.now() - t0;
+      page.off('request', onReq);
+      rows.push({ round, url, dom: tDom, shell: tShell, data: tData, reqs });
+    }
+  }
+  console.table(rows);
+  await context.close();
+}
+
+/* Oldindan tayyorlash (prerender): havola ustiga kursor kelgach sahifa fonda ochiladi */
+export async function prerender({ newPage, base, settle }) {
+  const { page, context } = await newPage();
+  await context.addInitScript(() => { window.__AZ_EMULATOR__.persistent = true; });
+  const cdp = await context.newCDPSession(page);
+  await page.goto(base + 'index.html');
+  await page.fill('#login-email', 'student@test.uz');
+  await page.fill('#login-password', 'secret123');
+  await page.click('#form-login button[type=submit]');
+  await page.waitForURL(/dashboard\.html/);
+  await settle(page);
+  await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 100, downloadThroughput: 4e6 / 8, uploadThroughput: 2e6 / 8 });
+  const supported = await page.evaluate(() => !!(HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) + ' rules=' + document.querySelectorAll('script[type=speculationrules]').length);
+  console.log('    speculationrules:', supported);
+  try {
+    await cdp.send('Preload.enable');
+    cdp.on('Preload.prerenderStatusUpdated', (e) => console.log('    prerender', e.key && e.key.url, e.status, e.prerenderStatus || '', e.disallowedMojoInterface || ''));
+    cdp.on('Preload.preloadEnabledStateUpdated', (e) => console.log('    preload state', JSON.stringify(e)));
+  } catch (e) { console.log('    Preload CDP yo\'q:', e.message); }
+  const rows = [];
+  for (const [href, sel] of [['leaderboard.html', '#list, .podium, .lb-row'], ['folders.html', '#books .book-card'], ['dashboard.html', '#books .book-card']]) {
+    const link = page.locator(`.sidebar a[href="${href}"]`).first();
+    await link.hover();
+    await page.waitForTimeout(2500); // foydalanuvchi o'ylab turgan vaqt
+    const t0 = Date.now();
+    await link.click();
+    await page.waitForURL(new RegExp(href.replace('.', '\\.')));
+    await page.waitForSelector(sel, { timeout: 30000 }).catch(() => {});
+    const ms = Date.now() - t0;
+    const activation = await page.evaluate(() => { const n = performance.getEntriesByType('navigation')[0]; return n ? Math.round(n.activationStart || 0) : -1; });
+    rows.push({ href, ms, prerendered: activation > 0 });
+    await page.mouse.move(5, 5);
+  }
+  console.table(rows);
+  await context.close();
+}

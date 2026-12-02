@@ -1,7 +1,7 @@
 /* AzWord · Firestore ma'lumotlar qatlami.
    Sahifalar Firestore yo'llarini bilishi shart emas — hammasi shu yerda. */
 import {
-  db, collection, doc, getDoc, getDocs, getDocFromServer, setDoc, updateDoc, addDoc,
+  db, persistentCache, collection, doc, getDoc, getDocs, getDocFromServer, getDocFromCache, getDocsFromCache, setDoc, updateDoc, addDoc,
   query, where, orderBy, limit, serverTimestamp, increment, writeBatch, runTransaction, Timestamp, deleteField,
   getCountFromServer
 } from './firebase.js';
@@ -142,25 +142,95 @@ export async function syncLeaderboard(uid, u) {
   } catch (e) { console.warn('leaderboard sync:', e.code || e.message); }
 }
 
+/* ── Tezkor o'qish: avval qurilmadagi keshdan, keyin fonda serverdan ──────────
+   Sahifa darhol keshdagi ma'lumot bilan chiziladi; fondagi server so'rovi keshni yangilaydi
+   (keyingi ochilishda eng so'nggi holat). Keshga faqat shu so'rov avval serverdan TO'LIQ
+   olingan bo'lsa ishoniladi — aks holda chala ro'yxat chiqib qolishi mumkin. */
+const QC_KEY = 'az:qc';
+const QC_TTL = 7 * 86400e3;
+let qcMem = null;
+function qcLoad() {
+  if (qcMem) return qcMem;
+  try { qcMem = JSON.parse(localStorage.getItem(QC_KEY) || '{}'); } catch (e) { qcMem = {}; }
+  return qcMem;
+}
+function qcMark(key) {
+  const m = qcLoad();
+  m[key] = Date.now();
+  try { localStorage.setItem(QC_KEY, JSON.stringify(m)); } catch (e) { /* ignore */ }
+}
+const qcFresh = (key) => { if (!persistentCache) return false; const t = qcLoad()[key]; return t && Date.now() - t < QC_TTL; };
+const offline = () => typeof navigator !== 'undefined' && navigator.onLine === false;
+async function fastDocs(key, q) {
+  if (qcFresh(key)) {
+    try {
+      const snap = await getDocsFromCache(q);
+      /* Bo'sh natija — kesh tozalangan bo'lishi mumkin: serverdan so'raymiz */
+      if (!snap.empty) {
+        if (!offline()) getDocs(q).then(() => qcMark(key)).catch(() => {});
+        return snap;
+      }
+    } catch (e) { /* keshda yo'q */ }
+  }
+  const snap = await getDocs(q);
+  if (!snap.metadata.fromCache) qcMark(key);
+  return snap;
+}
+async function fastDoc(key, ref) {
+  if (qcFresh(key)) {
+    try {
+      const snap = await getDocFromCache(ref);
+      if (!offline()) getDoc(ref).then(() => qcMark(key)).catch(() => {});
+      return snap;
+    } catch (e) { /* keshda yo'q yoki hujjat yo'q */ }
+  }
+  const snap = await getDoc(ref);
+  if (!snap.metadata.fromCache) qcMark(key);
+  return snap;
+}
+
+/* Sahifa yadrosi uchun: profil, sozlamalar va adminlar ro'yxati.
+   cached — qurilmadagi keshdan darhol (bo'lmasa null), fresh — serverdan (fonda). */
+export function bootData(user) {
+  const fresh = Promise.all([getSettings(), loadUserDoc(user).catch(() => null), getAdminEmails(user)])
+    .then(([settings, u, adminEmails]) => {
+      if (!offline()) { qcMark('boot/' + user.uid); }
+      return { settings, u, adminEmails };
+    });
+  const cached = (async () => {
+    if (!qcFresh('boot/' + user.uid)) return null;
+    try {
+      const [s, u] = await Promise.all([getDocFromCache(doc(db, 'settings', 'main')), getDocFromCache(userRef(user.uid))]);
+      if (!u.exists()) return null;
+      let adminEmails = [];
+      if (user.email && user.emailVerified) {
+        try { const a = await getDocFromCache(doc(db, 'settings', 'admins')); adminEmails = a.exists() && Array.isArray(a.data().emails) ? a.data().emails : []; } catch (e) { /* yo'q */ }
+      }
+      return { settings: s.exists() ? s.data() : {}, u: u.data(), adminEmails };
+    } catch (e) { return null; }
+  })();
+  return { cached, fresh };
+}
+
 /* ── Kitoblar va bo'limlar ─────────────────────────────── */
 export async function listBooks() {
-  const snap = await getDocs(collection(db, 'books'));
+  const snap = await fastDocs('books', collection(db, 'books'));
   return snapList(snap).sort(byOrder);
 }
 export async function getBook(id) {
-  const s = await getDoc(doc(db, 'books', id));
+  const s = await fastDoc('book/' + id, doc(db, 'books', id));
   return s.exists() ? { id: s.id, ...s.data() } : null;
 }
 export async function listPublicFolders() {
-  const snap = await getDocs(query(collection(db, 'folders'), where('isAdmin', '==', true)));
+  const snap = await fastDocs('pubfolders', query(collection(db, 'folders'), where('isAdmin', '==', true)));
   return snapList(snap).sort(byOrder);
 }
 export async function listMyFolders(uid) {
-  const snap = await getDocs(query(collection(db, 'folders'), where('uid', '==', uid), where('isAdmin', '==', false)));
+  const snap = await fastDocs('myfolders/' + uid, query(collection(db, 'folders'), where('uid', '==', uid), where('isAdmin', '==', false)));
   return snapList(snap).sort((a, b) => tsMillis(b.createdAt) - tsMillis(a.createdAt));
 }
 export async function getFolder(id) {
-  const s = await getDoc(doc(db, 'folders', id));
+  const s = await fastDoc('folder/' + id, doc(db, 'folders', id));
   return s.exists() ? { id: s.id, ...s.data() } : null;
 }
 export async function getContainer(kind, id) {
@@ -169,11 +239,11 @@ export async function getContainer(kind, id) {
 const containerCol = (kind) => (kind === 'book' ? 'books' : 'folders');
 
 export async function listTopics(kind, id) {
-  const snap = await getDocs(collection(db, containerCol(kind), id, 'topics'));
+  const snap = await fastDocs(`topics/${kind}/${id}`, collection(db, containerCol(kind), id, 'topics'));
   return snapList(snap).sort(byOrder);
 }
 export async function getTopic(kind, id, topicId) {
-  const s = await getDoc(doc(db, containerCol(kind), id, 'topics', topicId));
+  const s = await fastDoc(`topic/${kind}/${id}/${topicId}`, doc(db, containerCol(kind), id, 'topics', topicId));
   return s.exists() ? { id: s.id, ...s.data() } : null;
 }
 export function wordsCol(src) {
@@ -182,7 +252,7 @@ export function wordsCol(src) {
     : collection(db, containerCol(src.kind), src.containerId, 'words');
 }
 export async function listWords(src) {
-  const snap = await getDocs(wordsCol(src));
+  const snap = await fastDocs(`words/${src.kind}/${src.containerId}/${src.topicId || '_'}`, wordsCol(src));
   return snapList(snap).sort((a, b) => tsMillis(a.createdAt) - tsMillis(b.createdAt));
 }
 /* Manba sarlavhasi: "Kitob · Mavzu" */
@@ -280,7 +350,7 @@ export async function myWordSet(uid) {
 
 /* ── Progress va statistika ───────────────────────────── */
 export async function listProgress(uid) {
-  const snap = await getDocs(collection(db, 'users', uid, 'progress'));
+  const snap = await fastDocs('progress/' + uid, collection(db, 'users', uid, 'progress'));
   const map = {};
   snap.forEach(d => { map[d.id] = d.data(); });
   return map;
@@ -580,7 +650,7 @@ async function sessionTx(uid, payload) {
 
 /* ── Do'kon ─────────────────────────────────────────── */
 export async function listShop() {
-  const snap = await getDocs(collection(db, 'shop'));
+  const snap = await fastDocs('shop', collection(db, 'shop'));
   return snapList(snap).sort((a, b) => (a.price || 0) - (b.price || 0));
 }
 export async function listPurchases(uid, n = 15) {
@@ -627,7 +697,7 @@ export async function equip(uid, category, itemId, u) {
 
 /* ── Yutuqlar ───────────────────────────────────────── */
 export async function listAchievements() {
-  const snap = await getDocs(collection(db, 'achievements'));
+  const snap = await fastDocs('achievements', collection(db, 'achievements'));
   return snapList(snap).sort((a, b) => (a.threshold || 0) - (b.threshold || 0));
 }
 /* Bajarilgan, lekin hali olinmagan yutuqlarni birma-bir ochadi */
@@ -659,7 +729,7 @@ export async function claimAchievements(uid, achievements) {
 
 /* ── E'lonlar va reyting ─────────────────────────────── */
 export async function listAnnouncements(n = 5) {
-  const snap = await getDocs(query(collection(db, 'announcements'), orderBy('createdAt', 'desc'), limit(n)));
+  const snap = await fastDocs('announcements/' + n, query(collection(db, 'announcements'), orderBy('createdAt', 'desc'), limit(n)));
   return snapList(snap);
 }
 export async function weeklyLeaders(wk = weekKey()) {

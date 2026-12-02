@@ -14,6 +14,20 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="css/app.css">
   <script>try{var p=JSON.parse(localStorage.getItem('az:prefs')||'{}'),t=p.theme||'dark';if(t==='system')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;if(p.effects===false)document.documentElement.classList.add('no-motion')}catch(e){}</script>
+  <!-- modulepreload:start -->
+  <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js" crossorigin>
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js" crossorigin>
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js" crossorigin>
+  <link rel="modulepreload" href="js/firebase.js">
+  <link rel="modulepreload" href="js/core.js">
+  <link rel="modulepreload" href="js/data.js">
+  <link rel="modulepreload" href="js/game.js">
+  <link rel="modulepreload" href="js/icons.js">
+  <link rel="modulepreload" href="js/icon-paths.js">
+  <link rel="modulepreload" href="js/ui.js">
+  <link rel="modulepreload" href="js/prefs.js">
+  <!-- modulepreload:end -->
   <script type="module" src="js/pages/index.js"></script>
 </head>
 <body>

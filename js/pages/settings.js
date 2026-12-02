@@ -5,7 +5,7 @@ import { $, html, raw, ic, setHTML, toast, toastError, confirmDialog } from '../
 import { getPrefs, setPrefs } from '../prefs.js';
 import { speak, canSpeak, playSound, TTS_VOICES, resetSpeech } from '../fx.js';
 
-const ctx = await initPage({ title: 'Sozlamalar', active: 'settings' });
+const ctx = await initPage({ title: 'Sozlamalar', active: 'settings', fresh: true });
 const { user } = ctx;
 let u = ctx.u;
 const p = getPrefs();
