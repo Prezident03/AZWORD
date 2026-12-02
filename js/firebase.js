@@ -10,7 +10,7 @@ import {
 import {
   initializeFirestore, persistentLocalCache, persistentMultipleTabManager, memoryLocalCache,
   connectFirestoreEmulator,
-  collection, doc, getDoc, getDocs, getDocFromServer, setDoc, updateDoc, addDoc, deleteDoc,
+  collection, doc, getDoc, getDocs, getDocFromServer, getDocFromCache, getDocsFromCache, setDoc, updateDoc, addDoc, deleteDoc,
   query, where, orderBy, limit, startAfter, serverTimestamp, increment, arrayUnion,
   writeBatch, runTransaction, Timestamp, documentId, getCountFromServer, deleteField
 } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
@@ -33,10 +33,14 @@ export const auth = getAuth(app);
 
 /* Oflayn kesh: oxirgi ko'rilgan bo'limlar va so'zlar internet bo'lmasa ham ochiladi */
 let localCache;
+/* Doimiy (IndexedDB) kesh yoqildimi — tezkor o'qish (data.js) faqat shunda keshga ishonadi */
+export let persistentCache = false;
 try {
-  localCache = EMU ? memoryLocalCache() : persistentLocalCache({ tabManager: persistentMultipleTabManager() });
+  if (EMU && !EMU.persistent) localCache = memoryLocalCache();
+  else { localCache = persistentLocalCache({ tabManager: persistentMultipleTabManager() }); persistentCache = true; }
 } catch (e) {
   localCache = memoryLocalCache();
+  persistentCache = false;
 }
 export const db = initializeFirestore(app, { localCache });
 
@@ -48,7 +52,7 @@ if (EMU) {
 export {
   onAuthStateChanged, signOut, signInWithEmailAndPassword, createUserWithEmailAndPassword,
   GoogleAuthProvider, signInWithPopup, updateProfile, sendPasswordResetEmail, sendEmailVerification,
-  collection, doc, getDoc, getDocs, getDocFromServer, setDoc, updateDoc, addDoc, deleteDoc,
+  collection, doc, getDoc, getDocs, getDocFromServer, getDocFromCache, getDocsFromCache, setDoc, updateDoc, addDoc, deleteDoc,
   query, where, orderBy, limit, startAfter, serverTimestamp, increment, arrayUnion,
   writeBatch, runTransaction, Timestamp, documentId, getCountFromServer, deleteField
 };

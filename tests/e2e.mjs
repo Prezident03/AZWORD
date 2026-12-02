@@ -111,7 +111,7 @@ const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePa
 const problems = [];
 async function newPage(viewport = { width: 1366, height: 860 }, extra = {}) {
   const context = await browser.newContext({ viewport, locale: 'uz-UZ', ...extra });
-  await context.addInitScript(() => { window.__AZ_EMULATOR__ = { host: '127.0.0.1', auth: 9099, firestore: 8080 }; });
+  await context.addInitScript((persistent) => { window.__AZ_EMULATOR__ = { host: '127.0.0.1', auth: 9099, firestore: 8080, persistent }; }, process.env.E2E_PERSIST === '1');
   await context.route('https://www.gstatic.com/firebasejs/10.12.0/*', (route) => {
     const name = route.request().url().split('/').pop();
     route.fulfill({ status: 200, contentType: 'text/javascript', body: readFileSync(join(SDK_DIR, name)) });

@@ -54,13 +54,17 @@ function renderHeroStats() {
 renderHeroStats();
 
 const last = getLast();
-const due = await countDue(user.uid);
-setHTML('hero-actions', html`
+/* Takrorlash soni serverdan keladi — sahifani kutdirmaymiz, kelganda tugma yangilanadi */
+function renderHeroActions(due) {
+  setHTML('hero-actions', html`
   ${last
     ? html`<a class="btn btn-gradient btn-lg" href="study.html?${raw(sourceQuery(last))}">${ic('play', 18)} Davom ettirish${last.title ? html`<span class="truncate" style="max-width:180px;opacity:.85;font-weight:500">· ${last.title}</span>` : ''}</a>`
     : html`<a class="btn btn-gradient btn-lg" href="folders.html">${ic('play', 18)} O'rganishni boshlash</a>`}
   ${due ? html`<a class="btn btn-lg" href="review.html">${ic('repeat', 18)} Takrorlash · ${due}</a>` : html`<a class="btn btn-lg" href="quiz.html">${ic('zap', 18)} Mashq</a>`}
 `);
+}
+renderHeroActions(0);
+countDue(user.uid).then(n => { if (n) renderHeroActions(n); }).catch(() => {});
 
 /* ── Kunlik maqsad ── */
 function renderGoal() {
@@ -141,9 +145,9 @@ async function loadContent() {
   setHTML('books', skeletonCards(4));
   setHTML('public', skeletonCards(4));
   setHTML('mine', skeletonCards(3));
-  try { progress = await listProgress(user.uid); } catch (e) { progress = {}; }
-
-  listBooks().then(books => {
+  const progressP = listProgress(user.uid).catch(() => ({}));
+  Promise.all([listBooks(), progressP]).then(([books, p]) => {
+    progress = p;
     if (!books.length) { $('#books-section').hidden = true; return; }
     setHTML('books', raw(books.slice(0, 8).map(b => bookCard(b, bookProgress(b, progress)).value).join('')));
   }).catch(() => errorState('books', loadContent));
@@ -153,7 +157,7 @@ async function loadContent() {
     setHTML('public', raw(list.slice(0, 8).map(f => publicFolderCard(f).value).join('')));
   }).catch(() => errorState('public', loadContent));
 
-  loadMine();
+  progressP.then(p => { progress = p; loadMine(); });
 }
 let myFolders = [];
 async function loadMine() {

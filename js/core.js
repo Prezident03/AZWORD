@@ -6,7 +6,7 @@
    - PWA, oflayn banner va kutilayotgan mashg'ulotlarni sinxronlaydi */
 import { auth, onAuthStateChanged, signOut } from './firebase.js';
 import {
-  loadUserDoc, getSettings, getAdminEmails, migrateAdminList, isAdminUser, touchLastSeen, syncLeaderboard, flushPending, updateProfileDoc,
+  bootData, migrateAdminList, isAdminUser, touchLastSeen, syncLeaderboard, flushPending, updateProfileDoc,
   listMyFolders, listBooks, listPublicFolders, countDue
 } from './data.js';
 import { levelInfo, streakState } from './game.js';
@@ -72,6 +72,31 @@ function fullScreenMessage({ iconName, title, text, actions = '' }) {
   if (out) out.onclick = logout;
 }
 
+/* Bloklangan foydalanuvchi, texnik ishlar rejimi va admin sahifasi tekshiruvi. true — sahifa to'xtatildi */
+function gate({ settings, profile, isAdmin, admin }) {
+  if (profile.blocked && !isAdmin) {
+    fullScreenMessage({
+      iconName: 'ban', title: 'Hisobingiz bloklangan',
+      text: "Hisobingiz administrator tomonidan vaqtincha cheklangan. Savollar bo'lsa, administrator bilan bog'laning.",
+      actions: raw(`<button class="btn" data-logout>${icon('log-out', 16)} Chiqish</button>`)
+    });
+    return true;
+  }
+  if (settings.maintenance && !isAdmin) {
+    fullScreenMessage({
+      iconName: 'settings', title: 'Texnik ishlar olib borilmoqda',
+      text: settings.maintenanceText || "AzWord tez orada qaytadi. Iltimos, birozdan so'ng qayta kiring.",
+      actions: raw(`<button class="btn" onclick="location.reload()">${icon('refresh', 16)} Qayta tekshirish</button><button class="btn btn-ghost" data-logout>Chiqish</button>`)
+    });
+    return true;
+  }
+  if (admin && !isAdmin) {
+    location.replace('dashboard.html');
+    return true;
+  }
+  return false;
+}
+
 export async function logout() {
   try { await signOut(auth); } finally { location.href = 'index.html'; }
 }
@@ -85,31 +110,23 @@ export async function initPage({ title = '', active = '', admin = false, shell =
     return new Promise(() => {});
   }
 
-  const [settings, u, adminEmails] = await Promise.all([getSettings(), loadUserDoc(user).catch(() => null), getAdminEmails(user)]);
+  /* Qurilmada saqlangan ma'lumot bo'lsa — sahifa darhol chiziladi, server javobi fonda tekshiriladi */
+  const boot = bootData(user);
+  const cached = await boot.cached;
+  const first = cached || await boot.fresh;
+  const { settings, u, adminEmails } = first;
   const isAdmin = isAdminUser(user, settings, adminEmails);
-  if (isAdmin && Array.isArray(settings.admins)) migrateAdminList(settings, adminEmails).catch(e => console.warn('[admins migrate]', e && e.code));
   const profile = u || { displayName: user.displayName || '', email: user.email };
-
-  if (profile.blocked && !isAdmin) {
-    fullScreenMessage({
-      iconName: 'ban', title: 'Hisobingiz bloklangan',
-      text: "Hisobingiz administrator tomonidan vaqtincha cheklangan. Savollar bo'lsa, administrator bilan bog'laning.",
-      actions: raw(`<button class="btn" data-logout>${icon('log-out', 16)} Chiqish</button>`)
-    });
-    return new Promise(() => {});
-  }
-  if (settings.maintenance && !isAdmin) {
-    fullScreenMessage({
-      iconName: 'settings', title: 'Texnik ishlar olib borilmoqda',
-      text: settings.maintenanceText || "AzWord tez orada qaytadi. Iltimos, birozdan so'ng qayta kiring.",
-      actions: raw(`<button class="btn" onclick="location.reload()">${icon('refresh', 16)} Qayta tekshirish</button><button class="btn btn-ghost" data-logout>Chiqish</button>`)
-    });
-    return new Promise(() => {});
-  }
-  if (admin && !isAdmin) {
-    location.replace('dashboard.html');
-    return new Promise(() => {});
-  }
+  if (gate({ settings, profile, isAdmin, admin })) return new Promise(() => {});
+  const applyFresh = (fresh) => {
+    const freshAdmin = isAdminUser(user, fresh.settings, fresh.adminEmails);
+    if (freshAdmin && Array.isArray(fresh.settings.admins)) migrateAdminList(fresh.settings, fresh.adminEmails).catch(e => console.warn('[admins migrate]', e && e.code));
+    if (!cached) return;
+    const fp = fresh.u || profile;
+    if (gate({ settings: fresh.settings, profile: fp, isAdmin: freshAdmin, admin })) return;
+    if (state) { state.settings = fresh.settings; state.isAdmin = freshAdmin; if (fresh.u) { state.u = { ...state.u, ...fresh.u }; renderStats(); } }
+  };
+  boot.fresh.then(applyFresh).catch(() => {});
 
   state = { user, u: profile, settings, isAdmin, active };
   if (title) document.title = `${title} · AzWord`;
@@ -235,10 +252,31 @@ async function refreshDueBadge() {
 
 /* ── Global: PWA, tarmoq, klaviatura ───────────────────── */
 let globalsReady = false;
+/* Sahifalarni oldindan tayyorlash (Chrome Speculation Rules): havolaga barmoq tekkanda yoki kursor
+   ustida turganda sahifa fonda to'liq ochiladi — bosilganda darhol ko'rinadi. Boshqa brauzerlar
+   bu qoidani e'tiborsiz qoldiradi. Mashq, natija, admin va kirish sahifalari oldindan ochilmaydi. */
+const PRERENDER_PAGES = ['dashboard', 'folders', 'book', 'folder', 'quiz', 'review', 'vocabulary', 'stats', 'streak',
+  'achievements', 'leaderboard', 'shop', 'profile', 'settings', 'ai'];
+function addSpeculationRules() {
+  if (!(HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules'))) return;
+  if (navigator.connection && navigator.connection.saveData) return;
+  const base = location.pathname.replace(/[^/]*$/, '');
+  const s = document.createElement('script');
+  s.type = 'speculationrules';
+  s.textContent = JSON.stringify({
+    prerender: [{
+      where: { or: PRERENDER_PAGES.map(p => ({ href_matches: { pathname: `${base}${p}.html` } })) },
+      eagerness: 'moderate'
+    }]
+  });
+  document.head.appendChild(s);
+}
+
 function setupGlobal() {
   if (globalsReady) return;
   globalsReady = true;
   registerSW();
+  addSpeculationRules();
   const banner = document.createElement('div');
   banner.className = 'net-banner';
   banner.setAttribute('role', 'status');
